@@ -1188,7 +1188,7 @@ $\pmast 3 \pmcdot 12 \pmthm \pmdott \pmnot p \pmdot \pmor \pmdot \pmnot q \pmdot
 
 *3.12 AANpNqKpq
 
-PM Version with parentheses
+PM Version with parentheses - My program fails
 
 $\pmast 3 \pmcdot 13 \pmthm \pmdott \pmnot ( p \pmand q ) \pmdot \pmimp \pmdot   \pmnot p \pmor \pmnot q   $
 
@@ -1200,7 +1200,7 @@ $\pmast 3 \pmcdot 13 \pmthm \pmdottt \pmnot \pmdott p \pmand q \pmdott \pmimp \p
 
 *3.13 CNKpqANpNq
 
-PM Version with parentheses
+PM Version with parentheses - My program fails
 
 $\pmast 3 \pmcdot 14 \pmthm \pmdott \pmnot p \pmor \pmnot q \pmdot \pmimp \pmdot \pmnot ( p \pmand q )     $
 
@@ -1225,7 +1225,7 @@ $\pmast 3 \pmcdot 22 \pmthm \pmdott p \pmand q \pmdot \pmimp \pmdot q \pmand p  
 
 *3.22 CKpqKqp
 
-PM Version with parentheses
+PM Version with parentheses - My program fails
 
 $\pmast 3 \pmcdot 24 \pmthm \pmdot \pmnot ( p \pmand \pmnot p) $
 
@@ -1233,7 +1233,7 @@ $\pmast 3 \pmcdot 24 \pmthm \pmdot \pmnot ( p \pmand \pmnot p) $
 
 My Version with dots
 
-$\pmast 3 \pmcdot 24 \pmthm \pmdott \pmnot \pmdot p \pmand \pmnot p $
+$\pmast 3 \pmcdot 24 \pmthm \pmdott \pmnot \pmdott p \pmand \pmnot p $
 
 *3.24 NKpNp
 
@@ -1255,27 +1255,11 @@ $\pmast 3 \pmcdot 31 \pmthm \pmdottt p \pmdot \pmimp \pmdot q \pmimp r \pmdott \
 
 I now think that some number (N) of dots around  dyadic truth function extends to either an equal (N) or greater than (N) number of dots around another dyadic truth or N + 1 (or greater than N + 1) number of dots representing a conjunction. An negation (in my added dot notation) followed by (N) dots  should extend to an an equal (N) or greater than (N) number of dots around another dyadic truth or N + 1 (or greater than N + 1) number of dots representing a conjunction. N may be zero. I'm not sure of this yet. This fixes at least *3.33. I have not checked everything yet.
 
-PM Version fails
-
 $\pmast 3 \pmcdot 33 \pmthm \pmdott p \pmimp q \pmand q \pmimp r \pmdot \pmimp \pmdot p \pmimp r   $
 
 *3.33 CKCpqCqrCpr Syll
 
-My Version works
-
-$\pmast 3 \pmcdot 33 \pmthm \pmdottt p \pmimp q \pmandd q \pmimp r \pmdot \pmimp \pmdot p \pmimp r   $
-
-*3.33 CKCpqCqrCpr Syll
-
-PM Version fails
-
 $\pmast 3 \pmcdot 34 \pmthm \pmdott q \pmimp r \pmand p \pmimp q \pmdot \pmimp \pmdot p \pmimp r   $
-
-*3.34 CKCqrCpqCpr Syll
-
-My Version works
-
-$\pmast 3 \pmcdot 34 \pmthm \pmdottt q \pmimp r \pmandd p \pmimp q \pmdot \pmimp \pmdot p \pmimp r   $
 
 *3.34 CKCqrCpqCpr Syll
 
@@ -1291,26 +1275,11 @@ $\pmast 3 \pmcdot 42 \pmthm \pmdottt q \pmimp r \pmdot \pmimp \pmdott p \pmand q
 
 *3.42 CCqrCKpqr
 
-PM Version fails
-
 $\pmast 3 \pmcdot 43 \pmthm \pmdottt p \pmimp q \pmand p \pmimp r \pmdot \pmimp  \pmdott p \pmdot \pmimp \pmdot q \pmand r  $
 
 *3.43 CKCpqCprCpKqr Comp
 
-My Version works
-
-$\pmast 3 \pmcdot 43 \pmthm \pmdottt p \pmimp q \pmandd p \pmimp r \pmdott \pmimp  \pmdott p \pmdot \pmimp \pmdot q \pmand r  $
-
-*3.43 CKCpqCprCpKqr Comp
-
-PM Version fails
-
 $\pmast 3 \pmcdot 44 \pmthm \pmdottt q \pmimp p \pmand r \pmimp p \pmdot \pmimp  \pmdott q \pmor r \pmdot \pmimp \pmdot p   $
-
-*3.44 CKCqpCrpCAqrp
-My Version works
-
-$\pmast 3 \pmcdot 44 \pmthm \pmdottt q \pmimp p \pmandd r \pmimp p \pmdot \pmimp  \pmdott q \pmor r \pmdot \pmimp \pmdot p   $
 
 *3.44 CKCqpCrpCAqrp
 
@@ -1318,27 +1287,11 @@ $\pmast 3 \pmcdot 45 \pmthm \pmdottt p \pmimp q \pmdot \pmimp \pmdott p \pmand r
 
 *3.45 CCpqCKprKqr Fact
 
-PM Version Fails
-
 $\pmast 3 \pmcdot 47 \pmthm \pmdottt p \pmimp r \pmand q \pmimp s \pmdot \pmimp \pmdott p \pmand q \pmdot \pmimp \pmdot r \pmand s $
 
 *3.47 CKCprCqsCKpqKrs
 
-My Version works
-
-$\pmast 3 \pmcdot 47 \pmthm \pmdottt p \pmimp r \pmandd q \pmimp s \pmdot \pmimp \pmdott p \pmand q \pmdot \pmimp \pmdot r \pmand s $
-
-*3.47 CKCprCqsCKpqKrs
-
-PM Version Fails
-
 $\pmast 3 \pmcdot 48 \pmthm \pmdottt p \pmimp r \pmand q \pmimp s \pmdot \pmimp \pmdott p \pmor q \pmdot \pmimp \pmdot r \pmor s $
-
-*3.48 CKCprCqsCApqArs
-
-My Version works
-
-$\pmast 3 \pmcdot 48 \pmthm \pmdottt p \pmimp r \pmandd q \pmimp s \pmdot \pmimp \pmdott p \pmor q \pmdot \pmimp \pmdot r \pmor s $
 
 *3.48 CKCprCqsCApqArs
 
@@ -1385,15 +1338,7 @@ $\pmast 4 \pmcdot 21 \pmthm \pmdott p \pmiff q \pmdot \pmiff \pmdot q \pmiff p $
 
 *4.21 EEpqEqp
 
-PM Version Fails
-
 $\pmast 4 \pmcdot 22 \pmthm \pmdott p \pmiff q \pmand q \pmiff r \pmdot \pmimp \pmdot p \pmiff r$
-
-*4.22 CKEpqEqrEpr
-
-My Version Works
-
-$\pmast 4 \pmcdot 22 \pmthm \pmdott p \pmiff q \pmandd q \pmiff r \pmdot \pmimp \pmdot p \pmiff r$
 
 *4.22 CKEpqEqrEpr
 
@@ -1446,60 +1391,19 @@ $\pmast 4 \pmcdot 37 \pmthm \pmdottt p \pmiff q \pmdot \pmimp \pmdott p \pmor r 
 
 *4.37 CEpqEAprAqr
 
-PM Version fails
-
 $\pmast 4 \pmcdot 38 \pmthm \pmdottt p \pmiff r \pmand q \pmiff s \pmdot \pmimp \pmdott p \pmand q \pmdot \pmiff \pmdot r \pmand s    $
 
 *4.38 CKEprEqsEKpqKrs
-
-My Version workd
-
-$\pmast 4 \pmcdot 38 \pmthm \pmdottt p \pmiff r \pmandd q \pmiff s \pmdot \pmimp \pmdott p \pmand q \pmdot \pmiff \pmdot r \pmand s    $
-
-*4.38 CKEprEqsEKpqKrs
-
-PM Version fails
 
 $\pmast 4 \pmcdot 39 \pmthm \pmdottt p \pmiff r \pmand q \pmiff s \pmdot \pmimp \pmdott p \pmor q \pmdot \pmiff \pmdot r \pmor s    $
 
 *4.39 CKEprEqsEApqArs
 
-My Version workd
-
-$\pmast 4 \pmcdot 39 \pmthm \pmdottt p \pmiff r \pmandd q \pmiff s \pmdot \pmimp \pmdott p \pmor q \pmdot \pmiff \pmdot r \pmor s    $
-
-*4.39 CKEprEqsEApqArs
-
-
-
-
-
-
-
-
-PM Version fails
-
 $\pmast 4 \pmcdot 4 \pmthm \pmdottt p \pmand q \pmor r \pmdot \pmiff \pmdott p \pmand q \pmdot \pmor \pmdot p \pmand r      $
 
 *4.4 EKpAqrAKpqKpr
 
-My Version works
-
-$\pmast 4 \pmcdot 4 \pmthm \pmdottt p \pmandd q \pmor r \pmdott \pmiff \pmdott p \pmand q \pmdot \pmor \pmdot p \pmand r      $
-
-*4.4 EKpAqrAKpqKpr
-
-
-
-PM Version fails
-
 $\pmast 4 \pmcdot 41 \pmthm \pmdottt p \pmdot \pmor \pmdot q \pmand r \pmdott \pmiff \pmdot p \pmor q \pmand p \pmor r$
-
-*4.41 EApKqrKApqApr
-
-My Version Works
-
-$\pmast 4 \pmcdot 41 \pmthm \pmdottt p \pmdot \pmor \pmdot q \pmand r \pmdott \pmiff \pmdot p \pmor q \pmandd p \pmor r$
 
 *4.41 EApKqrKApqApr
 
@@ -1507,26 +1411,7 @@ $\pmast 4 \pmcdot 42 \pmthm \pmdottt p \pmdot \pmiff \pmdott p \pmand q \pmdot \
 
 *4.42 EpAKpqKpNq
 
-
-
-
-
-
-
-
-
-
-PM Version fails
-
 $\pmast 4 \pmcdot 43 \pmthm \pmdottt p \pmdot \pmiff \pmdott p \pmor q \pmand p \pmor \pmnot q$
-
-*4.43 EpKApqApNq
-
-
-My Version works
-
-$\pmast 4 \pmcdot 43 \pmthm \pmdottt p \pmdot \pmiff \pmdott p \pmor q \pmandd p \pmor \pmnot q$
-
 
 *4.43 EpKApqApNq
 
@@ -1534,15 +1419,7 @@ $\pmast 4 \pmcdot 44 \pmthm \pmdottt p \pmdot \pmiff \pmdott p \pmdot \pmor \pmd
 
 *4.44 EpApKpq
 
-PM Version fails
-
 $\pmast 4 \pmcdot 45 \pmthm \pmdott p \pmdot \pmiff \pmdot p \pmand p \pmor q$
-
-*4.45 EpKpApq
-
-My Version works
-
-$\pmast 4 \pmcdot 45 \pmthm \pmdott p \pmdot \pmiff \pmdot p \pmandd p \pmor q$
 
 *4.45 EpKpApq
 
@@ -1632,27 +1509,11 @@ $\pmast 4 \pmcdot 74 \pmthm \pmdottt  \pmnot p \pmdot \pmimp \pmdott q \pmdot \p
 
 *4.74 CNpEqApq
 
-PM Version fails
-
 $\pmast 4 \pmcdot 76 \pmthm \pmdottt p \pmimp q \pmand p \pmimp r \pmdot \pmiff \pmdott p \pmdot \pmimp \pmdot q \pmand r   $
 
 *4.76 EKCpqCprCpKqr
 
-My Version works
-
-$\pmast 4 \pmcdot 76 \pmthm \pmdottt p \pmimp q \pmandd p \pmimp r \pmdot \pmiff \pmdott p \pmdot \pmimp \pmdot q \pmand r   $
-
-*4.76 EKCpqCprCpKqr
-
-PM Version fails
-
 $\pmast 4 \pmcdot 77 \pmthm \pmdottt q \pmimp p \pmand r \pmimp p \pmdot \pmiff \pmdott q \pmor r \pmdot \pmimp \pmdot p   $
-
-*4.77 EKCqpCrpCAqrp
-
-My Version works
-
-$\pmast 4 \pmcdot 77 \pmthm \pmdottt q \pmimp p \pmandd r \pmimp p \pmdot \pmiff \pmdott q \pmor r \pmdot \pmimp \pmdot p   $
 
 *4.77 EKCqpCrpCAqrp
 
@@ -1672,27 +1533,11 @@ $\pmast 4 \pmcdot 81 \pmthm \pmdott \pmnot p \pmimp p \pmdot \pmiff \pmdot p $
 
 *4.81 ECNppp
 
-PM Version fails
-
 $\pmast 4 \pmcdot 82 \pmthm \pmdott p \pmimp q \pmand p \pmimp \pmnot q \pmdot \pmiff \pmdot \pmnot p $
 
 *4.82 EKCpqCpNqNp
 
-My Version works
-
-$\pmast 4 \pmcdot 82 \pmthm \pmdott p \pmimp q \pmandd p \pmimp \pmnot q \pmdot \pmiff \pmdot \pmnot p $
-
-*4.82 EKCpqCpNqNp
-
-PM Version fails
-
 $\pmast 4 \pmcdot 83 \pmthm \pmdott p \pmimp q \pmand \pmnot p \pmimp q \pmdot \pmiff \pmdot q $
-
-*4.83 EKCpqCNpqq
-
-My Version works
-
-$\pmast 4 \pmcdot 83 \pmthm \pmdott p \pmimp q \pmandd \pmnot p \pmimp q \pmdot \pmiff \pmdot q $
 
 *4.83 EKCpqCNpqq
 
@@ -1736,19 +1581,11 @@ $\pmast 5 \pmcdot 15 \pmthm \pmdott p \pmiff q \pmdot \pmor \pmdot p \pmiff \pmn
 
 *5.15 AEpqEpNq
 
-PM Version fails
-
 $\pmast 5 \pmcdot 16 \pmthm \pmdottt \pmnot \pmdott p \pmiff q \pmand p \pmiff \pmnot q $
 
 *5.16 NKEpqEpNq
 
-My Version works
-
-$\pmast 5 \pmcdot 16 \pmthm \pmdottt \pmnot \pmdott p \pmiff q \pmandd p \pmiff \pmnot q $
-
-*5.16 NKEpqEpNq
-
-PM Version with parentheses
+PM Version with parentheses - My program fails
 
 $\pmast 5 \pmcdot 17 \pmthm \pmdott p \pmor q \pmand \pmnot ( p \pmand q ) \pmdot \pmiff \pmdot p \pmiff \pmnot q     $
 
@@ -1780,7 +1617,9 @@ $\pmast 5 \pmcdot 23 \pmthm \pmdottt p \pmiff q \pmdot \pmiff \pmdott p \pmand q
 
 *5.23 EEpqAKpqKNpNq
 
-$\pmast 5 \pmcdot 24 \pmthm \pmdotttt \pmnot \pmdott p \pmandd q \pmdot \pmor \pmdot \pmnot p \pmand \pmnot q \pmdottt \pmiff \pmdott p \pmand \pmnot q \pmdot \pmor \pmdot q \pmand \pmnot p  $
+Next needs further study - my conversion to dots 
+
+$\pmast 5 \pmcdot 24 \pmthm \pmdotttt \pmnot \pmdotttt  p \pmand q \pmdot \pmor \pmdot \pmnot p \pmand \pmnot q \pmdottt \pmiff \pmdott p \pmand \pmnot q \pmdot \pmor \pmdot q \pmand \pmnot p  $
 
 *5.24 ENAKpqKNpNqAKpNqKqNp
 
@@ -1792,15 +1631,7 @@ $\pmast 5 \pmcdot 3 \pmthm \pmdottt p \pmand q \pmdot \pmimp \pmdot r \pmdott \p
 
 *5.3 ECKpqrCKpqKpr
 
-PM Version fails
-
 $\pmast 5 \pmcdot 31 \pmthm \pmdottt r \pmand p \pmimp q \pmdott \pmimp \pmdott p \pmdot \pmimp \pmdot q \pmand r   $
-
-*5.31 CKrCpqCpKqr
-
-My Version works
-
-$\pmast 5 \pmcdot 31 \pmthm \pmdottt r \pmandd p \pmimp q \pmdott \pmimp \pmdott p \pmdot \pmimp \pmdot q \pmand r   $
 
 *5.31 CKrCpqCpKqr
 
@@ -1808,43 +1639,18 @@ $\pmast 5 \pmcdot 32 \pmthm \pmdottt p \pmdot \pmimp \pmdot q \pmiff r \pmdott \
 
 *5.32 ECpEqrEKpqKpr
 
-PM Version fails
+PM Version fails to match Dan's
 
 $\pmast 5 \pmcdot 33 \pmthm \pmdottt p \pmand q \pmimp r \pmdot \pmiff \pmdott p \pmandd p \pmand q \pmdot \pmimp \pmdot r $
 
-*5.33 EKpCqrKpCKpqr
-
-I don't understand W and R's intent
-I had trouble, but made to match Dan's
-
-$\pmast 5 \pmcdot 33 \pmthm \pmdottt p \pmandd q \pmimp r \pmdot \pmiff \pmdott p \pmandd p \pmand q \pmimp r    $
 
 *5.33 EKpCqrKpCKpqr
-
-PM Version fails
 
 $\pmast 5 \pmcdot 35 \pmthm \pmdottt p \pmimp q \pmand p \pmimp r \pmdot \pmimp \pmdott p \pmdot \pmimp \pmdot q \pmiff r    $
 
-
 *5.35 CKCpqCprCpEqr
-
-My version works
-
-$\pmast 5 \pmcdot 35 \pmthm \pmdottt p \pmimp q \pmandd p \pmimp r \pmdot \pmimp \pmdott p \pmdot \pmimp \pmdot q \pmiff r    $
-
-
-*5.35 CKCpqCprCpEqr
-
-
-PM Version fails
 
 $\pmast 5 \pmcdot 36 \pmthm \pmdott p \pmand p \pmiff q \pmdot \pmiff \pmdot q \pmand p \pmiff q  $
-
-*5.36 EKpEpqKqEpq
-
-My Version works
-
-$\pmast 5 \pmcdot 36 \pmthm \pmdott p \pmandd p \pmiff q \pmdot \pmiff \pmdot q \pmandd p \pmiff q  $
 
 *5.36 EKpEpqKqEpq
 
@@ -1875,15 +1681,7 @@ $\pmast 5 \pmcdot 501 \pmthm \pmdottt p \pmdot \pmimp \pmdott q \pmdot \pmiff \p
 The order of evaluation under PM rules ambiguous without the definitions
 *2.33 and *4.34 (which Greg Landini pointed out to me), which my program didn't account for at first. Now Fixed.
 
-PM Version fails
-
 $\pmast 5 \pmcdot 53 \pmthm \pmdottt p \pmor q \pmor r \pmdot \pmimp \pmdot s \pmdott \pmiff \pmdott p \pmimp s \pmand q \pmimp s \pmand r \pmimp s $
-
-*5.53 ECAApqrsKKCpsCqsCrs
-
-My Version works
-
-$\pmast 5 \pmcdot 53 \pmthm \pmdottt p \pmor q \pmor r \pmdot \pmimp \pmdot s \pmdott \pmiff \pmdott p \pmimp s \pmandd q \pmimp s \pmandd r \pmimp s $
 
 *5.53 ECAApqrsKKCpsCqsCrs
 
@@ -1933,7 +1731,7 @@ $\pmast 5 \pmcdot 74 \pmthm \pmdottt p \pmdot \pmimp \pmdot q \pmiff r \pmdott \
 
 *5.74 ECpEqrECpqCpr
 
-Seems PM *5.75 differs from Dan's
+Seems PM *5.75 fails to match Dan's
 
 PM Version Entered carefully
 
