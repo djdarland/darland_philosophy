@@ -45,10 +45,15 @@ case $select in
 06) ./t3;;
 07) $EDITOR d2p_old.sh;;
 08) $EDITOR d2pl.sh;;
-09) $EDITOR dbg.txt;;
 11) $EDITOR pm_phil_logic.tex;;
+12) $EDITOR d2p_sav01.icn;;
 22) ./d2p.sh pm_phil_logic ;;
 33) ./d2p_short.sh pm_phil_logic ;;
+44) $EDITOR dbg.txt;;
+55) $EDITOR dbg2.txt;;
+66) $EDITOR djd2;;
+
+
 91) $EDITOR dot_to_paren.icn;;
 95) ./t4;;
 97) $EDITOR d2p.sh;;
