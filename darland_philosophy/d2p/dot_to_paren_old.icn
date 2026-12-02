@@ -24,9 +24,9 @@ procedure init()
    write(dbg2, "Started Debugging")
    max_iter := MAX_LOOP
    max_exe := 10000000
-   nextra := 0
-   lextra := 0
-   qextra := 0
+   nextra := 4
+   lextra := 2
+   qextra := 2
    active := 1
    delim_l2 := ' abcdefghijklmnopqrstuvwxyz$\\'
    delim_q2 := ' abcdefghijklmnopqrstuvwxyz$\\'
@@ -245,12 +245,12 @@ procedure process2(linein)
    
    # Next change dots associated with conjunction to ";"
    # Group III on page 9 to *56
-   linein := sub_dot(linein, andddddd, ";;;;;; \\land ::::::")
-   linein := sub_dot(linein, anddddd,  ";;;;; \\land :::::")
-   linein := sub_dot(linein, andddd,   ";;;; \\land ::::")
-   linein := sub_dot(linein, anddd,    ";;; \\land :::")
-   linein := sub_dot(linein, andd,     ";; \\land ::")
-   linein := sub_dot(linein, and,      "; \\land :")
+   linein := sub_dot(linein, andddddd, ";;;;;;; \\land :::::::")
+   linein := sub_dot(linein, anddddd,  ";;;;;; \\land ::::::")
+   linein := sub_dot(linein, andddd,   ";;;;; \\land :::::")
+   linein := sub_dot(linein, anddd,    ";;;; \\land ::::")
+   linein := sub_dot(linein, andd,     ";;; \\land :::")
+   linein := sub_dot(linein, and,      ";; \\land ::")
    #         # write("% POST06 linein after and = ", linein)
    linein := front || linein
    linein := sub_ndot(linein, qneg, dotttttt,   (" " || repl("!",6 + nextra) || " "))
@@ -283,25 +283,40 @@ procedure process2(linein)
    
    # finally remove as many paren from left and right as possibe
    # we will have started with more opening paren than needed
-   # lineout := trim_excess(lineout)
+   lineout := trim_excess(lineout)
    av := 1
    while av <= *sno_s do {
       restore_avoided(linein,sno_s[av],val_s[av]) # avoid should not occur in line
       av +:= 1
       }
-   lineout_sav := lineout
-   len_in := *lineout
-   i := 1
-   lineout := ""
-   while (i <= len_in) do {
-      lineout ||:= fix_paren(lineout_sav[i])
-      i +:= 1
+   while (lineout ? ((p1 := tab(find("["))) & (p1a := tab(find(")"))) & (tab(many(") "))) & (r1 := tab(0))))
+   do {
+      write(dbg2, "p1 = ",p1)
+      write(dbg2, "p1a = ",p1a)
+      write(dbg2, "r1 = ",r1)
+      lineout := p1 || fix_paren_str2(p1a) || r1
       }
+   lineout := reverse(lineout)
+   while (lineout ? ((p2 := tab(find("]"))) & (p2a := tab(find("("))) & (tab(many("( "))) & (r2 := tab(0))))
+   do {
+      write(dbg2, "p2a = ",p2a)
+      write(dbg2, "p2 = ",p2)
+      write(dbg2, "r2 = ",r2)
+      lineout := p2 || fix_paren_str2(p2a) || r2
+      }
+   lineout := reverse(lineout)
+   write(dbg2, "LINEOUT [ fix = ", lineout)
+   #   lineout_sav := lineout
+   lineout := fix_paren_str(lineout)
+   write(dbg2, "LINEOUT [ fix2 = ", lineout)
+   lineout_sav := lineout
+#   lineout := trim_excess_trailing(lineout)
    lineout_sav := lineout
 
-   if active == 1 then {
-      write(lineout)
-      }
+# original parentheses version before Polish
+#   if active == 1 then {
+#      write(lineout)
+#      }
    write("")
    if (POLISH_INCLUDED = 1) then {
       to_Polish(lineout_sav)
@@ -405,22 +420,22 @@ procedure sub_qdot(linein, quant , dot_str, dots_out)
                       write(&errout, "PART5 = ", part5)
                       max_exe -:= 1
                       if max_exe <= 0 then exit()
-                      if part6 := sub_ldot2(part5, dotttttt, (" " || repl("%", 6 + qextra) || " "))  then
+                      if part6 := sub_qdot2(part5, dotttttt, (" " || repl("%", 6 + qextra) || " "))  then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
-                      else if part6 := sub_ldot2(part5, dottttt,  (" " || repl("%", 5 + qextra) || " " )) then
+                      else if part6 := sub_qdot2(part5, dottttt,  (" " || repl("%", 5 + qextra) || " " )) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
                       
-                      else if part6 := sub_ldot2(part5, dotttt, (" " || repl("%", 4 + qextra) || " ")) then
+                      else if part6 := sub_qdot2(part5, dotttt, (" " || repl("%", 4 + qextra) || " ")) then
                          linein := "part0 || part2 || TEMP" || part3 || part4 || part6
-                      else if  part6 := sub_ldot2(part5, dottt, (" " || repl("%", 3 + qextra) || " ")) then
+                      else if  part6 := sub_qdot2(part5, dottt, (" " || repl("%", 3 + qextra) || " ")) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
                       
-                      else if part6 := sub_ldot2(part5, dott,  (" " || repl("%",2 + qextra) || " ")) then
+                      else if part6 := sub_qdot2(part5, dott,  (" " || repl("%",2 + qextra) || " ")) then
                          linein := part0 || part2 ||  "TEMP" || part3 || part4 || part6
                       
-                      else if part6 := sub_ldot2(part5, dot,  (" " || repl("%", 1 + qextra) || " " )) then
+                      else if part6 := sub_qdot2(part5, dot,  (" " || repl("%", 1 + qextra) || " " )) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
-                      else if part6 := sub_ldot2(part5, " ",  (" " || repl("%", qextra) || " " )) then
+                      else if part6 := sub_qdot2(part5, " ",  (" " || repl("%", qextra) || " " )) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
                       write(&errout, "BOTTOM linein = ", linein)
                       }
@@ -453,7 +468,7 @@ procedure sub_qdot2(part, dot_str, dots_out)
    fail
 end
 # for group II
-procedure sub_ldot(linein, log_conn , dot_str, dots_out)
+procedure sub_ldot_OLD_OLD(linein, log_conn , dot_str, dots_out)
    write(&errout, " SUB_LDOT")
    write(&errout, " linein = ",linein)
    write(&errout, " symbol = ", log_conn)
@@ -510,7 +525,7 @@ procedure sub_ldot(linein, log_conn , dot_str, dots_out)
    return linein
 end 
 
-procedure sub_ldot2(part, dot_str, dots_out)
+procedure sub_ldot2_OLD_OLD(part, dot_str, dots_out)
    write(&errout, "SUB_LDOT2")
    write(&errout, "SUB_LDOT2 part = ", part)
    write(&errout, "SUB_LDOT2 dot_str = ", dot_str)
@@ -606,9 +621,29 @@ end
 
 procedure fix_paren(charin)
    it := charin
-   if it == "[" then return "("
-   if it == "]" then return ")"
+   if it == "{" then return "("
+   if it == "}" then return ")"
    return it
+end
+
+procedure fix_paren2(charin)
+   it := charin
+   if it == "[" then return "{"
+   if it == "]" then return "}"
+   return it
+end
+
+procedure trim_excess_trailing(in)
+   paren_cnt := 0
+   out := ""
+   in_sz := *in
+   i := 1
+   while i <= in_sz do {
+      if in[i] == "(" then paren_cnt +:= 1
+      if in[i] == ")" then paren_cnt -:= 1
+      if (paren_cnt >= 0) then out ||:= in[i]
+      }
+   return out
 end
 
 procedure append_lineout(lineout, str)
@@ -1122,7 +1157,7 @@ procedure analyze0(linein, first_dots)
    dots := first_dots
    ddd := find("^", linein) 
    linein ? ((front1  := tab(ddd)) & (linework := tab(0)))
-   linein := repl("(",first_dots) || linework
+   linein := repl("^",first_dots) || linework
    return linein
 end
 
@@ -1172,7 +1207,7 @@ procedure analyze1(linein, first_dots)
                write(dbg2,"Analyze1 linein recur = ", linein)
                }
             else {
-               linein := "[" || partA1 || "[" || inner2 || "]" || partA2 || "]"
+               linein := partA1 || "[" || inner2 || "]" || partA2
                write(dbg2,"Analyze1 linein done = ", linein)
                partA1 := ""
                partA2 := ""
@@ -1250,4 +1285,114 @@ procedure scan2(linein)
       i +:= 1
       }    
    return (tot_dots)
+end
+procedure fix_paren_str(in)
+   i := 1
+   out := ""
+   len_in := *in
+   while (i <= len_in) do {
+     out ||:= fix_paren(in[i])
+      i +:= 1
+      }
+   return out
+end
+procedure fix_paren_str2(in)
+   i := 1
+   out := ""
+   len_in := *in
+   while (i <= len_in) do {
+     out ||:= fix_paren2(in[i])
+      i +:= 1
+      }
+   return out
+end
+# for group II
+procedure sub_ldot(linein, log_conn , dot_str, dots_out)
+   write(&errout, " SUB_LDOT")
+   write(&errout, " linein = ",linein)
+   write(&errout, " symbol = ", log_conn)
+   write(&errout, " dot_str = ", dot_str)
+   write(&errout, " dots_out = ", dots_out)
+   # immediately before connective
+   linein := reverse(linein)
+   write(dbg2, "LDOT linein = ",linein)
+   while linein ? (
+                   (if dot_str ~== " " then {
+                      ((tab(many(' '))| tab(match(""))) &
+                       part2 := tab(match(reverse(log_conn))) & 
+                       part0 := tab(find(dot_str))  &
+                       part1 := tab(match(dot_str)))
+                      write(dbg2, "LDOT part2 = ", part2)
+                      write(dbg2, "LDOT part0 = ", part0)
+                      write(dbg2, "LDOT part1 = ", part1)
+                         }
+                   else {
+                         ((part2 := tab(match(log_conn))) &
+                           (part0 := tab(many(' ')) | tab(match(""))) &
+                           part1 := "")
+                      }) & 
+                      write(&errout, "% part1 (dot_str) = ", part1) &
+                      write(&errout, "% part2 (dot_str) = ", part2) &
+                      bad := (tab(many(' ')) | tab(match(""))) &
+                      write(&errout,"% BAD  = |", bad, "|") &
+                      #                   bad2 := tab(0) &
+                      #                   # write("% BAD2  = ", bad2) &
+                      #                   part2 := tab(match(log_conn)) & 
+                      # write("% part2 (log_conn) = ", part2, "part2 = ", part2) &
+                      part5 := tab(0)) do {
+                         part5 := reverse(part5)
+                         max_exe -:= 1
+                         if max_exe <= 0 then exit()
+                         write(&errout, "part5 = ", part5)
+                         # write("% part5 = ", part5)) do {
+                         if part6 := sub_ldot2(part5, dotttttt, (" " || repl("^", 6 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         else if part6 := sub_ldot2(part5, dottttt, (" " || repl("^", 5 + lextra) || "  ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, dotttt, (" " || repl("^", 4 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         else if  part6 := sub_ldot2(part5, dottt, (" " || repl("^", 3 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, dott,  (" " || repl("^", 2 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, dot,  (" " || repl("^", 1 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, " ",  (" " || repl("^", lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+#                         linein := reverse(linein)
+                         write(&errout, "% BOTTOM linein = ", linein)
+                         
+                         }
+   # write("% FAILED lineout = ", lineout)
+   return reverse(linein)
+end 
+
+procedure sub_ldot2(part, dot_str, dots_out)
+#   part := reverse(part)
+   write(&errout, "SUB_LDOT2")
+   write(&errout, "SUB_LDOT2 part = ", part)
+   write(&errout, "SUB_LDOT2 dot_str = ", dot_str)
+   write(&errout, "SUB_LDOT2 dots_out = ", dots_out)
+   
+   if (dot_str ~== " ") then {
+      if (part ? (part0 := (tab(many(' ')) | tab(match("")))  &
+                  part1 := tab(match(dot_str)) &
+                  part2 := tab(0))) then {
+                     part := part0 || dots_out || part2
+                     # write("% SUB_LDOT2 return part = ", part)
+                     return part
+                     }
+      }
+   else if (part ? (part0 := (tab(many(' ')) | tab(match("")))  &
+                    part1 := tab(any(delim_l2)) &
+                    part2 := tab(0))) then {
+                       part := part0 || dots_out || part2
+                       # write("% SUB_LDOT2 return part = ", part)
+                       return part
+                       }
+   fail
 end
