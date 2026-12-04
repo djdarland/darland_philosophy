@@ -1,0 +1,87 @@
+echo "-----------"
+echo "Darland Philosophy Options"
+echo "-----------"
+
+echo "Copyright (C) 2017, 2019, 2020, 2021, 2025  Dennis J. Darland"
+echo "This program comes with ABSOLUTELY NO WARRANTY; for details type 500."
+echo "This is free software, and you are welcome to redistribute it"
+echo "under certain conditions; type 501 for details."
+echo "-----------"
+
+echo "01 Edit dot_to_paren_new_proofs.icn - THE ONE IN USE"
+echo "02 Edit PM01.sno - IN USE"
+echo "03 Edit pmdemo_proofs.tex - THE ONE IN USE"
+echo "04 Edit data_in01.txt - IN USE"
+echo "05 Run d2p_new_proofs.sh on pmdemo_proofs.tex - THE ONE IN USE"
+echo "06 Run PM01.sh on d2p output"
+echo "07 Edit d2p_new_proofs.sh - THE ONE IN USE"
+echo "08 Edit PM01.sh"
+echo "09 Run PM01.sh on data_in01.txt"
+echo "10 Edit page_out01.txt"
+echo "11 Edit data_out01.txt"
+echo "12 Edit PM_out01.txt"
+echo "13 Edit debug_out01.txt"
+echo "44 Edit djd2 - stderror"
+echo "55 Edit dbg.txt - debugging"
+echo "66 Edit dbg2.txt - more debugging"
+# echo "97 Edit d2p.sh"
+
+
+echo "-----------"
+echo "500 NO_WARRANTY.txt"
+echo "501 COPYING.txt"
+if test -f ee
+then echo "666 Edit this file"
+fi
+echo "777 NOTES_DJD.txt"
+echo "999 quit"
+echo "select"
+read select
+while [ $select -ne 999 ]
+do 
+case $select in
+
+01) $EDITOR dot_to_paren_new_proofs.icn;;
+02) $EDITOR PM01.sno;;
+03) $EDITOR pmdemo_proofs.tex;;
+04) $EDITOR data_in01.txt;;
+05) ./t4_new_proofs;;
+06) ./PM01.sh pmdemo_new_proofs_p.djd.tex;;
+07) $EDITOR d2p_new_proofs.sh;;
+08) $EDITOR PM01.sh;;
+09) ./PM01.sh data_in01;;
+10) $EDITOR page_out01.txt;;
+11) $EDITOR data_out01.txt;;
+12) $EDITOR PM_out01.txt ;;
+13) $EDITOR debug_out01.txt ;;
+44) $EDITOR djd2;;
+55) $EDITOR dbg.txt;;
+66) $EDITOR dbg2.txt;;
+
+
+# 91) $EDITOR dot_to_paren_old.icn;;
+# 95) ./t4;;
+# 97) $EDITOR d2p.sh;;
+# 98) $EDITOR pmdemo_sav.tex;;
+
+esac
+echo "01 Edit dot_to_paren_new_proofs.icn - THE ONE IN USE"
+echo "02 Edit PM01.sno - IN USE"
+echo "03 Edit pmdemo_proofs.tex - THE ONE IN USE"
+echo "04 Edit data_in01.txt - IN USE"
+echo "05 Run d2p_new_proofs.sh on pmdemo_proofs.tex - THE ONE IN USE"
+echo "06 Run PM01.sh on d2p output"
+echo "07 Edit d2p_new_proofs.sh - THE ONE IN USE"
+echo "08 Edit PM01.sh"
+echo "09 Run PM01.sh on data_in01.txt"
+echo "10 Edit page_out01.txt"
+echo "11 Edit data_out01.txt"
+echo "12 Edit PM_out01.txt"
+echo "13 Edit debug_out01.txt"
+echo "44 Edit djd2 - stderror"
+echo "55 Edit dbg.txt - debugging"
+echo "66 Edit dbg2.txt - more debugging"
+
+echo "select"
+read select
+done
