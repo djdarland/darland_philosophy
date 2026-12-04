@@ -952,7 +952,7 @@ ERROR12 st_num = &LASTNO
 
 INITIO1
 *	INPUT('INPUT',5,4096,'data_in01.txt')
-	OUTPUT('OUTPUT',6,4096,'data_out01.txt')
+*	OUTPUT('OUTPUT',6,4096,'data_out01.txt')
 	OUTPUT('page_out',7,4096,'page_out01.txt')
 INITIO2	OUTPUT('debug_out',8,4096,'debug_out01.txt')            :(RETURN)
 
