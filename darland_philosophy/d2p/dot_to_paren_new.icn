@@ -139,6 +139,7 @@ procedure process()
       if find("\\pmdot", linein) then b := 1 else b := 0
       if ((a + b) > 0) & (active = 1) then {
          if echo = 1 then {
+            write(dbg2, "ECHO1 = ", linein)
             write(linein)
             write(" ")
             partA1 := ""
@@ -149,6 +150,7 @@ procedure process()
          }
       else {
          if (echo = 1) & (active = 1) then {
+            write(dbg2, "ECHO2 = ", linein)
             write(linein)
             write(" ")
             next
@@ -169,17 +171,17 @@ procedure process2(linein)
       }
    # write("%% HERE linein = ", linein)
    ## Next change possible leading dots
-   if lineout := sub_dot_leading(linein, dotttttt, " ++++++ ")
+   if lineout := sub_dot_leading(linein, dotttttt, " ^^^^^^ ")
    then linein := lineout
-   else if lineout := sub_dot_leading(linein, dottttt,  " +++++")
+   else if lineout := sub_dot_leading(linein, dottttt,  " ^^^^^")
    then linein := lineout
-   else if lineout := sub_dot_leading(linein, dotttt,   " ++++ ")
+   else if lineout := sub_dot_leading(linein, dotttt,   " ^^^^ ")
    then linein := lineout
-   else if lineout := sub_dot_leading(linein, dottt,    " +++ ")
+   else if lineout := sub_dot_leading(linein, dottt,    " ^^^ ")
    then linein := lineout
-   else if lineout := sub_dot_leading(linein, dott,     " ++ ")
+   else if lineout := sub_dot_leading(linein, dott,     " ^^ ")
    then linein := lineout
-   else if lineout := sub_dot_leading(linein, dot,      " + ") 
+   else if lineout := sub_dot_leading(linein, dot,      " ^ ") 
    then linein := lineout
    # first change dots associated with quantifiers with to "!"
    # quantifiers must come first 
@@ -189,6 +191,7 @@ procedure process2(linein)
    # longer number of dots done first
    # this is Group  II on page 9 of to *56
    # ! before quantifier % after
+   linein := fix_op_dot(linein)
 
    linein := sub_dot_two_leading(linein, qor, dotttttt,   (" " || repl(".", 6 + lextra) || " "))
    linein := sub_dot_two_leading(linein, qor, dottttt,   (" " || repl(".", 5 + lextra) || " "))
@@ -251,10 +254,6 @@ procedure process2(linein)
    # Next change "TEMP" back to quantifier symbol
 #   linein := sub_temp(linein, qiff)
    #         # write("% POST05 linein after iff = ", linein)
-   
-
-
-   
    # Next change dots associated with conjunction to ";"
    # Group III on page 9 to *56
    ax1 := repl(";", aextra) 
@@ -278,7 +277,7 @@ procedure process2(linein)
    # ";" is neutral - produces same number of right or left paren
    # Later as analyze keep track of open and close paren
    # and add enough close paren to balance
-   first_dots := scan1(linein)
+#   first_dots := scan1(linein)
    # write("% before analyze linein = ", linein)
    # see comments within analyze
    linein := front || linein
@@ -290,9 +289,9 @@ procedure process2(linein)
    linein := sub_dot(linein, dot, "!")
    write(dbg, "HERE BA li = ", linein)
    linein := sub_temp(linein, qneg)
-   linein := analyze0(linein, first_dots)
-   lineout2 := analyze1(linein, first_dots)
-   lineout := analyze2(lineout2, first_dots)
+   linein := analyze0(linein)
+   lineout2 := analyze1(linein)
+   lineout := analyze2(lineout2)
    write(dbg, "HERE AA li = ", lineout)
    
    # finally remove as many paren from left and right as possibe
@@ -1244,20 +1243,23 @@ procedure tran(in)
 end
 
 # The Main work
-procedure analyze0(linein, first_dots)
-   dots := first_dots
-   ddd := find("+", linein) 
+procedure analyze0(linein)
+#   dots := scan1(linein)
+# first_dots
+   ddd := find("^", linein) 
    linein ? ((front1  := tab(ddd)) & (linework := tab(0)))
-   linein := repl("+",first_dots) || linework
-   return linein
+#   linein := repl("^", dots) || linework
+   return linework
 end
 
 
-procedure analyze1(linein, first_dots)
+procedure analyze1(linein)
    lineout := ""
    #   write(" ")
    #   write("% Stripped = ", linein)
    #   write(" ")
+   dots := scan1(linein)
+   linein := repl("^", dots) || linein
    if linein ? find("(") then {
       write(dbg2, "Analyze1 FOUND (")
       found_paren := 1
@@ -1294,7 +1296,7 @@ procedure analyze1(linein, first_dots)
             write(dbg2,"Analyze1 partA2 = ", partA2)
             write(dbg2,"Analyze1 inner2 = ", inner2)
             if (inner2 ? find("(")) then {
-               linein := analyze1(inner2, dots)
+               linein := analyze1(inner2)
                write(dbg2,"Analyze1 linein recur = ", linein)
                }
             else {
@@ -1310,7 +1312,7 @@ procedure analyze1(linein, first_dots)
    write(dbg, "bot analyze1 lineout2 = ", lineout2)
    return lineout2
 end
-procedure analyze2(linein, first_dots)
+procedure analyze2(linein)
    len_in := *linein
    i := 1
    lineout := ""
@@ -1325,7 +1327,7 @@ procedure analyze2(linein, first_dots)
    # write("% Original = ", linein)
    write(" ")
    
-   linein := repl("^", first_dots) || lineout
+#   linein := repl("^", first_dots) || lineout
    
    # at end of line output line with enough closing parens to balance
    write(dbg2, "FRONT BB = ", front1)
@@ -1492,3 +1494,43 @@ procedure sub_ldot2(part, dot_str, dots_out)
    fail
 end
 $endif
+
+procedure fix_op_dot(linein)
+   lineout := linein
+   changed := 1
+   while (changed = 1) do {
+      if linein ? ((not ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & (part2 := tab(find("("))) & tab(match("(")) & (tab(many(" ")) | tab(match(""))) & tab(match(qneg)) || (rest := tab(0)))) & 
+         ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) 
+       
+
+$ifdef BAD
+      if (((linein ? ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) & (not ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & part2 := tab(find("("))) & tab(match("(")) & tab(match(qneg)) || (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(qor))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(qimp))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(qiff))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(andddddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(anddddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(andddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(anddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(andd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(and)) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0))))))
+$endif
+      then { 
+         linein := part1 || part2 || dot || " [ " || rest
+         changed := 1
+         lastline := linein
+         write(dbg2, "DOT FIX if in = ", linein)
+         write(dbg2, "DOT FIX if out = ", lineout)
+         }
+      else
+         changed := 0
+      write(dbg2, "DOT FIX loop in = ", linein)
+      write(dbg2, "DOT FIX loop out = ", lineout)
+      }
+   while linein ? (part1 := tab(find("[")) & tab(match("[")) & (part2 := tab(0)))
+   do linein := part1 || " ( " || part2
+   write(dbg2, "DOT FIX ret in = ", linein)
+   return linein
+          
+end
+

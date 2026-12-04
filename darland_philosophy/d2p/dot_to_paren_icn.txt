@@ -1,4 +1,19 @@
 # Copyright (c) 2023, 2025 Dennis J. Darland - All Rights Reserved
+
+# the relative strength of operations are given by the following
+# the lower the number, the greater the strength
+
+# negation
+$define NEXTRA 1
+# binary truth functions other than conjunction
+$define LEXTRA 1
+# conjunction
+$define AEXTRA 2
+# will be for quantifiers
+$define QEXTRA 1
+
+
+
 $define NO_PRECEDENCE 0
 $define CONJUNCTION_LOW_PRECEDENCE 2
 $define CONJUNCTION_HIGH_PRECEDENCE 1
@@ -8,7 +23,7 @@ $define LUK 1
 $define POLISH_INCLUDED 1
 $define BEGIN "%begin"
 
-global dot, dott, dottt, dotttt, dottttt, dotttttt, and, andd, anddd, andddd, anddddd, anddddd, andddddd, dot_flag, qexist, qall, qdsc, qneg, lineno, sno_s, val_s, echo, sno_tmp, val_tmp, last_sep, qor, qimp, qiff, lextra, qextra, max_exe, delim_q2, delim_l2, max_iter, stk, reverse_polish, head, qiddf, dbg, dbg2, stack, nextra, active, partA1, partA2, found_paren, front1
+global dot, dott, dottt, dotttt, dottttt, dotttttt, and, andd, anddd, andddd, anddddd, anddddd, andddddd, dot_flag, qexist, qall, qdsc, qneg, lineno, sno_s, val_s, echo, sno_tmp, val_tmp, last_sep, qor, qimp, qiff, lextra, qextra, max_exe, delim_q2, delim_l2, max_iter, stk, reverse_polish, head, qiddf, dbg, dbg2, stack, nextra, aextra, active, partA1, partA2, found_paren, front1
 procedure main()
    # next 2 lines used to get debugging from unicon
    &trace := 100000  # how many function calls to trace
@@ -24,9 +39,10 @@ procedure init()
    write(dbg2, "Started Debugging")
    max_iter := MAX_LOOP
    max_exe := 10000000
-   nextra := 4
-   lextra := 2
-   qextra := 2
+   nextra := NEXTRA
+   lextra := LEXTRA
+   aextra := AEXTRA
+   qextra := QEXTRA
    active := 1
    delim_l2 := ' abcdefghijklmnopqrstuvwxyz$\\'
    delim_q2 := ' abcdefghijklmnopqrstuvwxyz$\\'
@@ -123,15 +139,18 @@ procedure process()
       if find("\\pmdot", linein) then b := 1 else b := 0
       if ((a + b) > 0) & (active = 1) then {
          if echo = 1 then {
+            write(dbg2, "ECHO1 = ", linein)
             write(linein)
             write(" ")
             partA1 := ""
             partA2 := ""
+            write(dbg2, "before process2 linein = ", linein)
             process2(linein)
             }
          }
       else {
          if (echo = 1) & (active = 1) then {
+            write(dbg2, "ECHO2 = ", linein)
             write(linein)
             write(" ")
             next
@@ -172,103 +191,96 @@ procedure process2(linein)
    # longer number of dots done first
    # this is Group  II on page 9 of to *56
    # ! before quantifier % after
-   linein := sub_qdot(linein, qexist, dotttttt,   (" " || repl("!", 6 + qextra) || " "))
-   linein := sub_qdot(linein, qexist, dottttt,   (" " || repl("!", 5 + qextra) || " "))
-   linein := sub_qdot(linein, qexist, dotttt,   (" " || repl("!", 4 + qextra) || " "))
-   linein := sub_qdot(linein, qexist, dottt,   (" " || repl("!", 3 + qextra) || " "))
-   linein := sub_qdot(linein, qexist, dott,   (" " || repl("!", 2 + qextra) || " "))
-   linein := sub_qdot(linein, qexist, dot,   (" " || repl("!", 1 + qextra) || " "))
-   linein := sub_qdot(linein, qexist, " ",   (" " || repl("!", qextra) || " "))
-   # Next change "TEMP" back to quantifier symbol
-   linein := sub_temp(linein, qexist)
-   #         # write("% POST01 linein after exist = ", linein)
-   
-   linein := sub_qdot(linein, qall, dotttttt,   (" " || repl("!",6 + qextra) || " "))
-   linein := sub_qdot(linein, qall, dottttt,   (" " || repl("!",5 + qextra) || " "))
-   linein := sub_qdot(linein, qall, dotttt,   (" " || repl("!",4 + qextra) || " "))
-   linein := sub_qdot(linein, qall, dottt,   (" " || repl("!",3 + qextra) || " "))
-   linein := sub_qdot(linein, qall, dott,   (" " || repl("!",2 + qextra) || " "))
-   linein := sub_qdot(linein, qall, dot,   (" " || repl("!",1 + qextra) || " "))
-   linein := sub_qdot(linein, qall, " ",   (" " || repl("!", qextra) || " "))
-   # Next change "TEMP" back to quantifier symbol
-   linein := sub_temp(linein, qall)
-   #         # write("% POST02 linein after all  = ", linein) 
-   #         # write("% POST02 linein after all  = ", linein)
-  
-   
-   #         # write("% POST02 linein after all  = ", linein)
-   
-   # Next change dots associated with truth functions 
-   # other than conjunction to "." before - "^" after
-   # Group I on page 9 to *56         
-   linein := sub_ldot(linein, qiddf, dotttttt,   (" " || repl(".", 6 + lextra) || " "))
-   linein := sub_ldot(linein, qiddf, dottttt,   (" " || repl(".", 5 + lextra) || " "))
-   linein := sub_ldot(linein, qiddf, dotttt,   (" " || repl(".", 4 + lextra) || " "))
-   linein := sub_ldot(linein, qiddf, dottt,   (" " || repl(".", 3 + lextra) || " "))
-   linein := sub_ldot(linein, qiddf, dott,   (" " || repl(".", 2 + lextra) || " "))
-   linein := sub_ldot(linein, qiddf, dot,   (" " || repl(".", 1 + lextra) || " "))
-   linein := sub_ldot(linein, qiddf, " ",   (" " || repl(".", lextra) || " "))
+   linein := fix_op_dot(linein)
+
+   linein := sub_dot_two_leading(linein, qor, dotttttt,   (" " || repl(".", 6 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qor, dottttt,   (" " || repl(".", 5 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qor, dotttt,   (" " || repl(".", 4 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qor, dottt,   (" " || repl(".", 3 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qor, dott,   (" " || repl(".", 2 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qor, dot,   (" " || repl(".", 1 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qor, " ",   (" " || repl(".", lextra) || " "))
    # Next change "TEMP" back to or symbol
    #         # write("% POST03 linein = after or", linein)
-   linein := sub_temp(linein, qiddf)
-   linein := sub_ldot(linein, qor, dotttttt,   (" " || repl(".", 6 + lextra) || " "))
-   linein := sub_ldot(linein, qor, dottttt,   (" " || repl(".", 5 + lextra) || " "))
-   linein := sub_ldot(linein, qor, dotttt,   (" " || repl(".", 4 + lextra) || " "))
-   linein := sub_ldot(linein, qor, dottt,   (" " || repl(".", 3 + lextra) || " "))
-   linein := sub_ldot(linein, qor, dott,   (" " || repl(".", 2 + lextra) || " "))
-   linein := sub_ldot(linein, qor, dot,   (" " || repl(".", 1 + lextra) || " "))
-   linein := sub_ldot(linein, qor, " ",   (" " || repl(".", lextra) || " "))
-   # Next change "TEMP" back to or symbol
-   #         # write("% POST03 linein = after or", linein)
-   linein := sub_temp(linein, qor)
-   linein := sub_ldot(linein, qimp, dotttttt,   (" " || repl(".", 6 + lextra)  || " "))
-   linein := sub_ldot(linein, qimp, dottttt,   (" " || repl(".", 5 + lextra) || " "))
-   linein := sub_ldot(linein, qimp, dotttt,   (" " || repl(".", 4 + lextra) || " "))
-   linein := sub_ldot(linein, qimp, dottt,   (" " || repl(".", 3 + lextra) || " "))
-   linein := sub_ldot(linein, qimp, dott,   (" " || repl(".", 2 + lextra) || " "))
-   linein := sub_ldot(linein, qimp, dot,   (" " || repl(".", 1 + lextra) || " "))
-   linein := sub_ldot(linein, qimp, " ",   (" " || repl(".", lextra) || " "))
+#   linein := sub_temp(linein, qor)
+   linein := sub_dot_two_leading(linein, qimp, dotttttt,   (" " || repl(".", 6 + lextra)  || " "))
+   linein := sub_dot_two_leading(linein, qimp, dottttt,   (" " || repl(".", 5 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qimp, dotttt,   (" " || repl(".", 4 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qimp, dottt,   (" " || repl(".", 3 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qimp, dott,   (" " || repl(".", 2 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qimp, dot,   (" " || repl(".", 1 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qimp, " ",   (" " || repl(".", lextra) || " "))
    # Next change "TEMP" back to imp symbol
-   linein := sub_temp(linein, qimp)
+#   linein := sub_temp(linein, qimp)
    #         # write("% POST04 linein after imp = ", linein)
-   linein := sub_ldot(linein, qiff, dotttttt,   (" " || repl(".", 6 + lextra) || " "))
-   linein := sub_ldot(linein, qiff, dottttt,   (" " || repl(".", 5 + lextra) || " "))
-   linein := sub_ldot(linein, qiff, dotttt,   (" " || repl(".", 4 + lextra) || " "))
-   linein := sub_ldot(linein, qiff, dottt,   (" " || repl(".", 3 + lextra) || " "))
-   linein := sub_ldot(linein, qiff, dott,   (" " || repl(".", 2 + lextra) || " "))
-   linein := sub_ldot(linein, qiff, dot,   (" " || repl(".", 1 + lextra) || " "))
-   linein := sub_ldot(linein, qiff, " ",   (" " || repl(".", lextra) || " "))
+   linein := sub_dot_two_leading(linein, qiff, dotttttt,   (" " || repl(".", 6 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qiff, dottttt,   (" " || repl(".", 5 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qiff, dotttt,   (" " || repl(".", 4 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qiff, dottt,   (" " || repl(".", 3 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qiff, dott,   (" " || repl(".", 2 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qiff, dot,   (" " || repl(".", 1 + lextra) || " "))
+   linein := sub_dot_two_leading(linein, qiff, " ",   (" " || repl(".", lextra) || " "))
    # Next change "TEMP" back to quantifier symbol
-   linein := sub_temp(linein, qiff)
+#   linein := sub_temp(linein, qiff)
    #         # write("% POST05 linein after iff = ", linein)
    
-   
+   linein := sub_dot_two_trailing(linein, qor, dotttttt,   (" " || repl("^", 6 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qor, dottttt,   (" " || repl("^", 5 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qor, dotttt,   (" " || repl("^", 4 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qor, dottt,   (" " || repl("^", 3 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qor, dott,   (" " || repl("^", 2 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qor, dot,   (" " || repl("^", 1 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qor, " ",   (" " || repl("^", lextra) || " "))
+   # Next change "TEMP" back to or symbol
+   #         # write("% POST03 linein = after or", linein)
+#   linein := sub_temp(linein, qor)
+   linein := sub_dot_two_trailing(linein, qimp, dotttttt,   (" " || repl("^", 6 + lextra)  || " "))
+   linein := sub_dot_two_trailing(linein, qimp, dottttt,   (" " || repl("^", 5 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qimp, dotttt,   (" " || repl("^", 4 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qimp, dottt,   (" " || repl("^", 3 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qimp, dott,   (" " || repl("^", 2 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qimp, dot,   (" " || repl("^", 1 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qimp, " ",   (" " || repl("^", lextra) || " "))
+   # Next change "TEMP" back to imp symbol
+#   linein := sub_temp(linein, qimp)
+   #         # write("% POST04 linein after imp = ", linein)
+   linein := sub_dot_two_trailing(linein, qiff, dotttttt,   (" " || repl("^", 6 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qiff, dottttt,   (" " || repl("^", 5 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qiff, dotttt,   (" " || repl("^", 4 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qiff, dottt,   (" " || repl("^", 3 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qiff, dott,   (" " || repl("^", 2 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qiff, dot,   (" " || repl("^", 1 + lextra) || " "))
+   linein := sub_dot_two_trailing(linein, qiff, " ",   (" " || repl("^", lextra) || " "))
+   # Next change "TEMP" back to quantifier symbol
+#   linein := sub_temp(linein, qiff)
+   #         # write("% POST05 linein after iff = ", linein)
    # Next change dots associated with conjunction to ";"
    # Group III on page 9 to *56
-   linein := sub_dot(linein, andddddd, ";;;;;;; \\land :::::::")
-   linein := sub_dot(linein, anddddd,  ";;;;;; \\land ::::::")
-   linein := sub_dot(linein, andddd,   ";;;;; \\land :::::")
-   linein := sub_dot(linein, anddd,    ";;;; \\land ::::")
-   linein := sub_dot(linein, andd,     ";;; \\land :::")
-   linein := sub_dot(linein, and,      ";; \\land ::")
+   ax1 := repl(";", aextra) 
+   ax2 := repl(":", aextra) 
+   linein := sub_dot(linein, andddddd, (ax1 || ";;;;;  \\land :::::" || ax2) )
+   linein := sub_dot(linein, anddddd,  (ax1 || ";;;; \\land ::::" || ax2) )
+   linein := sub_dot(linein, andddd,   (ax1 || ";;; \\land :::" || ax2) )
+   linein := sub_dot(linein, anddd,    (ax1 || ";; \\land ::" || ax2) )
+   linein := sub_dot(linein, andd,     (ax1 || "; \\land :" || ax2) )
+   linein := sub_dot(linein, and,      (ax1 || " \\land " || ax2) )
    #         # write("% POST06 linein after and = ", linein)
-   linein := front || linein
-   linein := sub_ndot(linein, qneg, dotttttt,   (" " || repl("!",6 + nextra) || " "))
-   linein := sub_ndot(linein, qneg, dottttt,   (" " || repl("!",5 + nextra) || " "))
-   linein := sub_ndot(linein, qneg, dotttt,   (" " || repl("!",4 + nextra) || " "))
-   linein := sub_ndot(linein, qneg, dottt,   (" " || repl("!",3 + nextra) || " "))
-   linein := sub_ndot(linein, qneg, dott,   (" " || repl("!",2 + nextra) || " "))
-   linein := sub_ndot(linein, qneg, dot,   (" " || repl("!",1 + nextra) || " "))
+   linein := sub_dot_not(linein,  dotttttt,   (" " || repl("!",6 + nextra) || " "))
+   linein := sub_dot_not(linein,  dottttt,   (" " || repl("!",5 + nextra) || " "))
+   linein := sub_dot_not(linein,  dotttt,   (" " || repl("!",4 + nextra) || " "))
+   linein := sub_dot_not(linein,  dottt,   (" " || repl("!",3 + nextra) || " "))
+   linein := sub_dot_not(linein,  dott,   (" " || repl("!",2 + nextra) || " "))
+   linein := sub_dot_not(linein,  dot,   (" " || repl("!",1 + nextra) || " "))
    # Next change "TEMP" back to quantifier symbol
-   linein := sub_temp(linein, qneg)
    # next compute number of left parens to start with
    # total number of "!" or "."
    # ";" is neutral - produces same number of right or left paren
    # Later as analyze keep track of open and close paren
    # and add enough close paren to balance
-   first_dots := scan1(linein)
+#   first_dots := scan1(linein)
    # write("% before analyze linein = ", linein)
    # see comments within analyze
+   linein := front || linein
    linein := sub_dot(linein, dotttttt, "!!!!!!")
    linein := sub_dot(linein, dottttt, "!!!!!")
    linein := sub_dot(linein, dotttt, "!!!!")
@@ -276,14 +288,15 @@ procedure process2(linein)
    linein := sub_dot(linein, dott, "!!")
    linein := sub_dot(linein, dot, "!")
    write(dbg, "HERE BA li = ", linein)
-   linein := analyze0(linein, first_dots)
-   lineout2 := analyze1(linein, first_dots)
-   lineout := analyze2(lineout2, first_dots)
+   linein := sub_temp(linein, qneg)
+   linein := analyze0(linein)
+   lineout2 := analyze1(linein)
+   lineout := analyze2(lineout2)
    write(dbg, "HERE AA li = ", lineout)
    
    # finally remove as many paren from left and right as possibe
    # we will have started with more opening paren than needed
-   lineout := trim_excess(lineout)
+   # lineout := trim_excess(lineout)
    av := 1
    while av <= *sno_s do {
       restore_avoided(linein,sno_s[av],val_s[av]) # avoid should not occur in line
@@ -378,24 +391,88 @@ procedure sub_dot(linein, dot_str, dots_out)
    return lineout 
 end 
 
+# for group II
 procedure sub_dot_leading(linein, dot_str, dots_out)
-   # write("% LEADING in ", linein)
-   if linein ? (tab(match(dot_str)) & 
-                (part2 := tab(0))) then
+   write(dbg2, "% LEADING in ", linein)
+   if linein ? ((pos(1) & (tab(match(dot_str))) & 
+                 (part2 := tab(0)))) then
       {
          linein :=  dots_out || part2
          lineout := linein
-         # write("% LEADING out ", lineout)
+         write(dbg2, "% LEADING out ", lineout)
          return lineout 
          }
    else {
       # write("% FAILED LEADING out ", lineout)
       fail
       }
-   
 end 
 
 # for group II
+procedure sub_dot_two_trailing(linein, symbol , dot_str, dots_out)
+   write(dbg2, "SUB_DOT_TWO_TRAILING")
+   write(dbg2, "linein = ",linein)
+   write(dbg2, "symbol = ", symbol)
+   write(dbg2, "dot_str = ", dot_str)
+   write(dbg2, "dots_out = ", dots_out)
+   if (symbol == "\\pmimp") & (dot_str == "\\pmdot") then write(dbg2, "ALERT")
+   # immediately after operator
+   while linein ? (
+                   (part0 := tab(find(symbol))) &
+                   write(dbg2, "trailing PART0 = ", part0) &
+                   (part1 := tab(match(symbol))) &
+                   write(dbg2, "trailing PART1 (SYMBOL) = ", part1) &
+                   (part2 := (tab(many(' ')) | tab(match("")))) &
+                   (part3 := tab(match(dot_str))) &
+                   (part3b := (tab(many(' ')) | tab(match("")))) &
+                   (part4 := tab(0)) & 
+                   (write(dbg2, "part4 = ", part4)))
+   do {
+      linein := part0 || "TEMP" || dots_out || part4
+      write(dbg2, "AFTER linein = ",linein)
+      }
+   linein := sub_temp(linein, symbol)
+   return linein
+end
+
+# for group II
+procedure sub_dot_two_leading(linein, symbol , dot_str, dots_out)
+   write(dbg2, "SUB_DOT_TWO_LEADING")
+   write(dbg2, "linein = ",linein)
+   write(dbg2, "symbol = ", symbol)
+   write(dbg2, "dot_str = ", dot_str)
+   write(dbg2, "dots_out = ", dots_out)
+   # immediately before operator
+   if (symbol == "\\pmimp") & (dot_str == "\\pmdot") then write(dbg2, "ALERT2")
+   linein := reverse(linein)
+   symbol := reverse(symbol)
+   dot_str := reverse(dot_str)
+   lineout := reverse(sub_dot_two_trailing(linein, symbol , dot_str, dots_out))
+   write(dbg2, "leading lineout = ",lineout)
+   return lineout
+end
+
+# for not
+procedure sub_dot_not(linein, dot_str, dots_out)
+   write(dbg2, "SUB_DOT_TWO_LEADING")
+   write(dbg2, "linein = ",linein)
+   write(dbg2, "symbol = ", symbol)
+   write(dbg2, "dot_str = ", dot_str)
+   write(dbg2, "dots_out = ", dots_out)
+   # immediately before operator
+#   if (symbol == "\\pmimp") & (dot_str == "\\pmdot") then write(dbg2, "ALERT2")
+#   linein := reverse(linein)
+#   symbol := reverse(symbol)
+#   dot_str := reverse(dot_str)
+   lineout := sub_dot_two_trailing(linein, "\pmnot" , dot_str, dots_out)
+   write(dbg2, "NOT lineout = ",lineout)
+   return lineout
+end
+
+
+
+
+$ifdef FUTURE
 procedure sub_qdot(linein, quant , dot_str, dots_out)
    write(&errout, "SUB_QDOT")
    write(&errout, "linein = ",linein)
@@ -420,22 +497,22 @@ procedure sub_qdot(linein, quant , dot_str, dots_out)
                       write(&errout, "PART5 = ", part5)
                       max_exe -:= 1
                       if max_exe <= 0 then exit()
-                      if part6 := sub_ldot2(part5, dotttttt, (" " || repl("%", 6 + qextra) || " "))  then
+                      if part6 := sub_qdot2(part5, dotttttt, (" " || repl("%", 6 + qextra) || " "))  then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
-                      else if part6 := sub_ldot2(part5, dottttt,  (" " || repl("%", 5 + qextra) || " " )) then
+                      else if part6 := sub_qdot2(part5, dottttt,  (" " || repl("%", 5 + qextra) || " " )) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
                       
-                      else if part6 := sub_ldot2(part5, dotttt, (" " || repl("%", 4 + qextra) || " ")) then
+                      else if part6 := sub_qdot2(part5, dotttt, (" " || repl("%", 4 + qextra) || " ")) then
                          linein := "part0 || part2 || TEMP" || part3 || part4 || part6
-                      else if  part6 := sub_ldot2(part5, dottt, (" " || repl("%", 3 + qextra) || " ")) then
+                      else if  part6 := sub_qdot2(part5, dottt, (" " || repl("%", 3 + qextra) || " ")) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
                       
-                      else if part6 := sub_ldot2(part5, dott,  (" " || repl("%",2 + qextra) || " ")) then
+                      else if part6 := sub_qdot2(part5, dott,  (" " || repl("%",2 + qextra) || " ")) then
                          linein := part0 || part2 ||  "TEMP" || part3 || part4 || part6
                       
-                      else if part6 := sub_ldot2(part5, dot,  (" " || repl("%", 1 + qextra) || " " )) then
+                      else if part6 := sub_qdot2(part5, dot,  (" " || repl("%", 1 + qextra) || " " )) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
-                      else if part6 := sub_ldot2(part5, " ",  (" " || repl("%", qextra) || " " )) then
+                      else if part6 := sub_qdot2(part5, " ",  (" " || repl("%", qextra) || " " )) then
                          linein := part0 || part2 || "TEMP" || part3 || part4 || part6
                       write(&errout, "BOTTOM linein = ", linein)
                       }
@@ -467,8 +544,11 @@ procedure sub_qdot2(part, dot_str, dots_out)
       }
    fail
 end
+$endif
+
+$ifdef PAST
 # for group II
-procedure sub_ldot(linein, log_conn , dot_str, dots_out)
+procedure sub_ldot_OLD_OLD(linein, log_conn , dot_str, dots_out)
    write(&errout, " SUB_LDOT")
    write(&errout, " linein = ",linein)
    write(&errout, " symbol = ", log_conn)
@@ -525,7 +605,7 @@ procedure sub_ldot(linein, log_conn , dot_str, dots_out)
    return linein
 end 
 
-procedure sub_ldot2(part, dot_str, dots_out)
+procedure sub_ldot2_OLD_OLD(part, dot_str, dots_out)
    write(&errout, "SUB_LDOT2")
    write(&errout, "SUB_LDOT2 part = ", part)
    write(&errout, "SUB_LDOT2 dot_str = ", dot_str)
@@ -549,6 +629,8 @@ procedure sub_ldot2(part, dot_str, dots_out)
                        }
    fail
 end
+$endif
+
 
 # to put quantifier symbol for "TEMP" value
 procedure sub_temp(linein, temp)
@@ -600,6 +682,7 @@ procedure check(line)
    return 1
 end
 
+$ifdef FUTURE
 procedure quantifier_next(linein, i)
    temp := linein[i:0]
    if temp ? (tab(many('.') & (tab(match(qexist)) | tab(match(qall)) | tab(match(qneg)) | tab(match(qdsc))))) then {
@@ -608,14 +691,21 @@ procedure quantifier_next(linein, i)
       }
    else fail
 end
+$endif
+
 procedure next_paren(charin)
    it := charin
    if it == "." then return ")"
+   if it == "+" then return "("
    if it == "^" then return "("
    if it == "!" then return "("
    if it == "%" then return ")"
    if it == ";" then return ")"
    if it == ":" then return "("
+   if it == "(" then return "("
+   if it == ")" then return ")"
+#   if it == "[" then return "("
+#   if it == "]" then return ")"
    return it
 end
 
@@ -1153,20 +1243,23 @@ procedure tran(in)
 end
 
 # The Main work
-procedure analyze0(linein, first_dots)
-   dots := first_dots
+procedure analyze0(linein)
+#   dots := scan1(linein)
+# first_dots
    ddd := find("^", linein) 
    linein ? ((front1  := tab(ddd)) & (linework := tab(0)))
-   linein := repl("^",first_dots) || linework
-   return linein
+#   linein := repl("^", dots) || linework
+   return linework
 end
 
 
-procedure analyze1(linein, first_dots)
+procedure analyze1(linein)
    lineout := ""
    #   write(" ")
    #   write("% Stripped = ", linein)
    #   write(" ")
+   dots := scan1(linein)
+   linein := repl("^", dots) || linein
    if linein ? find("(") then {
       write(dbg2, "Analyze1 FOUND (")
       found_paren := 1
@@ -1203,7 +1296,7 @@ procedure analyze1(linein, first_dots)
             write(dbg2,"Analyze1 partA2 = ", partA2)
             write(dbg2,"Analyze1 inner2 = ", inner2)
             if (inner2 ? find("(")) then {
-               linein := analyze1(inner2, dots)
+               linein := analyze1(inner2)
                write(dbg2,"Analyze1 linein recur = ", linein)
                }
             else {
@@ -1219,7 +1312,7 @@ procedure analyze1(linein, first_dots)
    write(dbg, "bot analyze1 lineout2 = ", lineout2)
    return lineout2
 end
-procedure analyze2(linein, first_dots)
+procedure analyze2(linein)
    len_in := *linein
    i := 1
    lineout := ""
@@ -1234,7 +1327,7 @@ procedure analyze2(linein, first_dots)
    # write("% Original = ", linein)
    write(" ")
    
-   linein := repl("^", first_dots) || lineout
+#   linein := repl("^", first_dots) || lineout
    
    # at end of line output line with enough closing parens to balance
    write(dbg2, "FRONT BB = ", front1)
@@ -1257,7 +1350,7 @@ procedure scan1(linein)
    tot_dots := 1
    i := 1
    while i <= *linein do {
-      if linein[i] == "." then tot_dots +:= 1 
+#      if linein[i] == "." then tot_dots +:= 1 
       if linein[i] == "!" then tot_dots +:= 1 
       if linein[i] == "^" then tot_dots +:= 1 
       if linein[i] == "%" then tot_dots +:= 1 
@@ -1273,13 +1366,16 @@ procedure scan2(linein)
    tot_dots := 0
    i := 1
    while i <= *linein do {
+$ifdef OLD
+      if linein[i] == "^" then tot_dots +:= 1 
       if linein[i] == "." then tot_dots -:= 1 
       if linein[i] == "!" then tot_dots +:= 1 
       if linein[i] == "%" then tot_dots -:= 1 
       if linein[i] == ":" then tot_dots +:= 1 
       if linein[i] == ";" then tot_dots -:= 1 
       if linein[i] == "[" then tot_dots +:= 1 
-      if linein[i] == "]" then tot_dots -:= 1 
+      if linein[i] == "]" then tot_dots -:= 1
+$endif 
       if linein[i] == "(" then tot_dots +:= 1 
       if linein[i] == ")" then tot_dots -:= 1 
       i +:= 1
@@ -1306,3 +1402,135 @@ procedure fix_paren_str2(in)
       }
    return out
 end
+$ifdef PAST
+# for group II
+procedure sub_ldot(linein, log_conn , dot_str, dots_out)
+   write(&errout, " SUB_LDOT")
+   write(&errout, " linein = ",linein)
+   write(&errout, " symbol = ", log_conn)
+   write(&errout, " dot_str = ", dot_str)
+   write(&errout, " dots_out = ", dots_out)
+   # immediately before connective
+   linein := reverse(linein)
+   write(dbg2, "LDOT linein = ",linein)
+   while linein ? (
+                   (if dot_str ~== " " then {
+                      ((tab(many(' '))| tab(match(""))) &
+                       part2 := tab(match(reverse(log_conn))) & 
+                       part0 := tab(find(dot_str))  &
+                       part1 := tab(match(dot_str)))
+                      write(dbg2, "LDOT part2 = ", part2)
+                      write(dbg2, "LDOT part0 = ", part0)
+                      write(dbg2, "LDOT part1 = ", part1)
+                         }
+                   else {
+                         ((part2 := tab(match(log_conn))) &
+                           (part0 := tab(many(' ')) | tab(match(""))) &
+                           part1 := "")
+                      }) & 
+                      write(&errout, "% part1 (dot_str) = ", part1) &
+                      write(&errout, "% part2 (dot_str) = ", part2) &
+                      bad := (tab(many(' ')) | tab(match(""))) &
+                      write(&errout,"% BAD  = |", bad, "|") &
+                      #                   bad2 := tab(0) &
+                      #                   # write("% BAD2  = ", bad2) &
+                      #                   part2 := tab(match(log_conn)) & 
+                      # write("% part2 (log_conn) = ", part2, "part2 = ", part2) &
+                      part5 := tab(0)) do {
+                         part5 := reverse(part5)
+                         max_exe -:= 1
+                         if max_exe <= 0 then exit()
+                         write(&errout, "part5 = ", part5)
+                         # write("% part5 = ", part5)) do {
+                         if part6 := sub_ldot2(part5, dotttttt, (" " || repl("^", 6 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         else if part6 := sub_ldot2(part5, dottttt, (" " || repl("^", 5 + lextra) || "  ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, dotttt, (" " || repl("^", 4 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         else if  part6 := sub_ldot2(part5, dottt, (" " || repl("^", 3 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, dott,  (" " || repl("^", 2 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, dot,  (" " || repl("^", 1 + lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+                         
+                         else if part6 := sub_ldot2(part5, " ",  (" " || repl("^", lextra) || " ")) then
+                            linein := part0 || dots_out || "TEMP"  || part6
+#                         linein := reverse(linein)
+                         write(&errout, "% BOTTOM linein = ", linein)
+                         
+                         }
+   # write("% FAILED lineout = ", lineout)
+   return reverse(linein)
+end 
+
+procedure sub_ldot2(part, dot_str, dots_out)
+#   part := reverse(part)
+   write(&errout, "SUB_LDOT2")
+   write(&errout, "SUB_LDOT2 part = ", part)
+   write(&errout, "SUB_LDOT2 dot_str = ", dot_str)
+   write(&errout, "SUB_LDOT2 dots_out = ", dots_out)
+   
+   if (dot_str ~== " ") then {
+      if (part ? (part0 := (tab(many(' ')) | tab(match("")))  &
+                  part1 := tab(match(dot_str)) &
+                  part2 := tab(0))) then {
+                     part := part0 || dots_out || part2
+                     # write("% SUB_LDOT2 return part = ", part)
+                     return part
+                     }
+      }
+   else if (part ? (part0 := (tab(many(' ')) | tab(match("")))  &
+                    part1 := tab(any(delim_l2)) &
+                    part2 := tab(0))) then {
+                       part := part0 || dots_out || part2
+                       # write("% SUB_LDOT2 return part = ", part)
+                       return part
+                       }
+   fail
+end
+$endif
+
+procedure fix_op_dot(linein)
+   lineout := linein
+   changed := 1
+   while (changed = 1) do {
+      if linein ? ((not ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & (part2 := tab(find("("))) & tab(match("(")) & (tab(many(" ")) | tab(match(""))) & tab(match(qneg)) || (rest := tab(0)))) & 
+         ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) 
+       
+
+$ifdef BAD
+      if (((linein ? ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) & (not ((part1 := tab(find(qneg))) & (tab(many(" ")) | tab(match(""))) & part2 := tab(find("("))) & tab(match("(")) & tab(match(qneg)) || (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(qor))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(qimp))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(qiff))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(andddddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(anddddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(andddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(anddd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(andd))) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0)))) |
+          (linein ? ((part1 := tab(find(and)) & (many(" ") | "") & (part2 := tab(find("("))) & tab(match("(")) & (rest := tab(0))))))
+$endif
+      then { 
+         linein := part1 || part2 || dot || " [ " || rest
+         changed := 1
+         lastline := linein
+         write(dbg2, "DOT FIX if in = ", linein)
+         write(dbg2, "DOT FIX if out = ", lineout)
+         }
+      else
+         changed := 0
+      write(dbg2, "DOT FIX loop in = ", linein)
+      write(dbg2, "DOT FIX loop out = ", lineout)
+      }
+   while linein ? (part1 := tab(find("[")) & tab(match("[")) & (part2 := tab(0)))
+   do linein := part1 || " ( " || part2
+   write(dbg2, "DOT FIX ret in = ", linein)
+   return linein
+          
+end
+
