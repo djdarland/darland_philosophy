@@ -16,24 +16,22 @@ echo "05 Run d2p_new_proofs.sh on pmdemo_proofs.tex - THE ONE IN USE"
 echo "06 Run PM01.sh on d2p output"
 echo "07 Edit d2p_new_proofs.sh - THE ONE IN USE"
 echo "08 Edit PM01.sh"
-echo "09 Run PM01.sh on data_in01.txt"
-echo "10 Edit page_out01.txt"
-echo "11 Edit data_out01.txt"
-echo "12 Edit PM_out01.txt"
-echo "13 Edit debug_out01.txt"
-echo "44 Edit djd2 - stderror"
-echo "55 Edit dbg.txt - debugging"
-echo "66 Edit dbg2.txt - more debugging"
-# echo "97 Edit d2p.sh"
-
-
+echo "09 Run PM00.sh on data_in01.txt Dans Polish Only Input"
+echo "10 Edit data_out01.txt - Variable Dump (stdout)"
+echo "11 Edit page_out01.txt - MAIN OUTPUT"
+echo "12 Edit debug_out01.txt - Debugging"
+echo "13 Edit PM01_out01.txt - SNOBOL LISTING"
+echo "14 Edit err_out01.txt - SNOBOL stderr"
+echo "44 Edit djd2 - Unicon stderror"
+echo "55 Edit dbg.txt - Unicon debugging"
+echo "66 Edit dbg2.txt - more Unicon debugging"
 echo "-----------"
 echo "500 NO_WARRANTY.txt"
 echo "501 COPYING.txt"
 if test -f ee
 then echo "666 Edit this file"
 fi
-echo "777 NOTES_DJD.txt"
+echo "777 tar directory"
 echo "999 quit"
 echo "select"
 read select
@@ -46,20 +44,21 @@ case $select in
 03) $EDITOR pmdemo_proofs.tex;;
 04) $EDITOR data_in01.txt;;
 05) ./t4_new_proofs;;
-06) ./PM01.sh pmdemo_new_proofs_p.djd.tex;;
+06) ./PM01.sh pmdemo_proofs_p.djd.tex;;
 07) $EDITOR d2p_new_proofs.sh;;
 08) $EDITOR PM01.sh;;
-09) ./PM01.sh data_in01;;
-10) $EDITOR page_out01.txt;;
-11) $EDITOR data_out01.txt;;
-12) $EDITOR PM_out01.txt ;;
-13) $EDITOR debug_out01.txt ;;
+09) ./PM00.sh data_in01.txt;;
+10) $EDITOR data_out01.txt;;
+11) $EDITOR page_out01.txt;;
+12) $EDITOR debug_out01.txt ;;
+13) $EDITOR PM01_out01.txt ;;
+14) $EDITOR err_out01.txt ;;
 44) $EDITOR djd2;;
 55) $EDITOR dbg.txt;;
 66) $EDITOR dbg2.txt;;
-
-
-# 91) $EDITOR dot_to_paren_old.icn;;
+666) $EDITOR ee;;
+777) cd ..; tar -czvf d2p.tar.gz d2p;;
+# 91) $EDITOR dot_to_paren_old.icn; cd d2p;;
 # 95) ./t4;;
 # 97) $EDITOR d2p.sh;;
 # 98) $EDITOR pmdemo_sav.tex;;
@@ -73,15 +72,19 @@ echo "05 Run d2p_new_proofs.sh on pmdemo_proofs.tex - THE ONE IN USE"
 echo "06 Run PM01.sh on d2p output"
 echo "07 Edit d2p_new_proofs.sh - THE ONE IN USE"
 echo "08 Edit PM01.sh"
-echo "09 Run PM01.sh on data_in01.txt"
-echo "10 Edit page_out01.txt"
-echo "11 Edit data_out01.txt"
-echo "12 Edit PM_out01.txt"
-echo "13 Edit debug_out01.txt"
-echo "44 Edit djd2 - stderror"
-echo "55 Edit dbg.txt - debugging"
-echo "66 Edit dbg2.txt - more debugging"
-
+echo "09 Run PM00.sh on data_in01.txt Dans Polish Only Input"
+echo "10 Edit data_out01.txt - Variable Dump (stdout)"
+echo "11 Edit page_out01.txt - MAIN OUTPUT"
+echo "12 Edit debug_out01.txt - Debugging"
+echo "13 Edit PM01_out01.txt - SNOBOL LISTING"
+echo "14 Edit err_out01.txt - SNOBOL stderr"
+echo "44 Edit djd2 - Unicon stderror"
+echo "55 Edit dbg.txt - Unicon debugging"
+echo "66 Edit dbg2.txt - more Unicon debugging"
+if test -f ee
+then echo "666 Edit this file"
+fi
+echo "777 tar directory"
 echo "select"
 read select
 done
