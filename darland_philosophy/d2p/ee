@@ -17,14 +17,18 @@ echo "06 Run PM01.sh on d2p output"
 echo "07 Edit d2p_new_proofs.sh - THE ONE IN USE"
 echo "08 Edit PM01.sh"
 echo "09 Run PM00.sh on data_in01.txt Dans Polish Only Input"
+echo "10 thru 14 are output of either 06 or 09"
 echo "10 Edit data_out01.txt - Variable Dump (stdout)"
 echo "11 Edit page_out01.txt - MAIN OUTPUT"
 echo "12 Edit debug_out01.txt - Debugging"
 echo "13 Edit PM01_out01.txt - SNOBOL LISTING"
 echo "14 Edit err_out01.txt - SNOBOL stderr"
+echo "16 Edit text_out01.txt - Dans original output form"
+echo "17 Edit process_out01.txt - input filtered for SNOBOL"
 echo "44 Edit djd2 - Unicon stderror"
 echo "55 Edit dbg.txt - Unicon debugging"
 echo "66 Edit dbg2.txt - more Unicon debugging"
+echo "77 Edit pmdemo_proofs_p.djd.tex"
 echo "-----------"
 echo "500 NO_WARRANTY.txt"
 echo "501 COPYING.txt"
@@ -49,13 +53,19 @@ case $select in
 08) $EDITOR PM01.sh;;
 09) ./PM00.sh data_in01.txt;;
 10) $EDITOR data_out01.txt;;
-11) $EDITOR page_out01.txt;;
+11) $EDITOR page_out01.tex;;
 12) $EDITOR debug_out01.txt ;;
 13) $EDITOR PM01_out01.txt ;;
 14) $EDITOR err_out01.txt ;;
+15) $EDITOR summary_out01.txt ;;
+16) $EDITOR text_out01.txt ;;
+17) $EDITOR process_out01.txt;;
 44) $EDITOR djd2;;
 55) $EDITOR dbg.txt;;
 66) $EDITOR dbg2.txt;;
+77) $EDITOR pmdemo_proofs_p.djd.tex;;
+88) $EDITOR work.tex;;
+99) $EDITOR process_out01.txt;;
 666) $EDITOR ee;;
 777) cd ..; tar -czvf d2p.tar.gz d2p;;
 # 91) $EDITOR dot_to_paren_old.icn; cd d2p;;
@@ -73,14 +83,18 @@ echo "06 Run PM01.sh on d2p output"
 echo "07 Edit d2p_new_proofs.sh - THE ONE IN USE"
 echo "08 Edit PM01.sh"
 echo "09 Run PM00.sh on data_in01.txt Dans Polish Only Input"
+echo "10 thru 14 are output of either 06 or 09"
 echo "10 Edit data_out01.txt - Variable Dump (stdout)"
-echo "11 Edit page_out01.txt - MAIN OUTPUT"
+echo "11 Edit page_out01.tex - MAIN OUTPUT"
 echo "12 Edit debug_out01.txt - Debugging"
 echo "13 Edit PM01_out01.txt - SNOBOL LISTING"
 echo "14 Edit err_out01.txt - SNOBOL stderr"
+echo "16 Edit text_out01.txt - Dans original output form"
+echo "17 Edit process_out01.txt - input filtered for SNOBOL"
 echo "44 Edit djd2 - Unicon stderror"
 echo "55 Edit dbg.txt - Unicon debugging"
 echo "66 Edit dbg2.txt - more Unicon debugging"
+echo "77 Edit pmdemo_proofs_p.djd.tex"
 if test -f ee
 then echo "666 Edit this file"
 fi

@@ -1,0 +1,281 @@
+	Principia Mathematica Data
+	PROGRAM BY Dan J. O'Leary
+	Copyright (c) 1982 Daniel J. O'Leary
+	Re-entered with changes
+	by Dennis J. Darland
+        Copyright (C) 2017 Dennis J. Darland
+  This file is part of Dan J. O'Leary's proof checker for PM
+  It is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+  It is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+  You should have received a copy of the GNU General Public License
+  along with it.  If not, see <http://www.gnu.org/licenses/>.
+END-OF-TITLE
+PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
+DEF
+*1.01 Cpq=ANpq
+INF
+*1.1 Anything implied by a true elementary proposition is true. !
+INF
+*1.11 When Ux can be asserted, where x is a real variable, and
+CUxVx can be asserted, where x is a real variablr, then Vx can
+be asserted, where x is a real variable. !
++
++
++Since I do not have access to Greek letters I have let U stand in
++for phi and V stand in for psi here, and subsequently.
++
+AX
+*1.2 CAppp Taut
+AX
+*1.3 CqApq Add
+AX
+*1.4 CApqAqp Perm
+*1.4.1+Prop
+*1.4.1 CCApqArqCApqAqr
++
++This is here to make *3.48 work.
+*1.4.2+Prop
+*1.4.2 CCAqrAsrCAqrArs
++
++This is here to make *3.48 work.
+AX
+*1.5 CApAqrAqApr Assoc
+AX
+*1.6 CCqrCApqApr Sum
+INF
+*1.7 If p is an elementary proposition, then Np is an elementary
+proposition. !
+INF
+*1.71 If p and q are elementary propositions, Apq is an elementary
+proposition. !
+INF
+*1.72 If Up and Vp are elementary propositional functions which
+take elementary propositions as arguments, AUpVp is an elementary
+propositional function. !
+2@*1.2 p/Np+(1)
+(1)+*1.01 q/Np;*2.01
+*2.01 CCpNpNp Abs
+2@*1.3 p/Np+(1)
+(1)+*1.01;*2.02
+*2.02 CqCpq Simp
+2@*1.4 p/Np, q/Nq+(1)
+(1)+*1.01 q/Nq;*1.01 p/q, q/Np;*2.03
+*2.03 CCpNqCqNp Transp
+2@*1.5 p/Np, q/Nq+(1)
+(1)+*1.01 p/q, q/r;*1.01 q/Cqr;*1.01 q/r;*1.01 p/q, q/Cpr;*2.04
+*2.04 CCpCqrCqCpr Comm
+2@*1.6 p/Np+(1)
+(1)+*1.01;*1.01 q/r;*2.05
+*2.05 CCqrCCpqCpr Syll
+3@*2.04 p/Cqr, q/Cpq, r/Cpr+(1)
+*2.05+(2)
+(1)+C(2)-*2.06
+*2.06 CCpqCCqrCpr Syll
+*2.07- CpApp
+*1.3 q/p+*2.07
+*2.07 CpApp
++
++ This introduces a typographical convention which is
++ explained in PM following the demonstration.
++
+5@*2.05 q/App, r/p+(1)
+*1.2+(2)
+(1)+C(2)-(3)
+*2.07+(4)
+(3)+C(4)-*2.08
+*2.08 Cpp Id
+*2.08+*1.01 q/p;*2.1
+*2.1 ANpp
+2@*1.4 p/Np, q/p+(1)
+(1)+C*2.1-*2.11
+*2.11 ApNp
+2@*2.11 p/Np+(1)
+(1)+*1.01 q/NNp;*2.12
+*2.12 CpNNp
+4@*1.6 q/Np, r/NNNp+(1)
+*2.12 p/Np+(2)
+(1)+C(2)-(3)
+(3)+C*2.11-*2.13
+*2.13 ApNNNp
+3@*1.4 q/NNNp+(1)
+(1)+C*2.13-(2)
+(2)+*1.01 p/NNp, q/p;*2.14
+*2.14 CNNpp
+12@*2.05 p/Np, r/NNq+(1)
+*2.12 p/q+(2)
+(1)+C(2)-(3)
+*2.03 p/Np, q/Nq+(4)
+*2.05 p/Nq, q/NNp, r/p+(5)
+(5)+C*2.14-(6)
+*2.05 p/CNpq, q/CNpNNq, r/CNqNNp+(7)
+(7)+C(4)-(8)
+(8)+C(3)-(9)
+*2.05 p/CNpq, q/CNqNNp, r/CNqp+(10)
+(10)+C(6)-(11)
+(11)+C(9)-*2.15
+*2.15 CCNpqCNqp
++
++ The note on the proof of *2.15 introduces
++ a new demonstration paradigm.
++
+3@*2.05 r/NNq+C*2.12 p/q-(1)
+*2.03 q/Nq+(2)
+*2.06 p/Cpq, q/CpNNq, r/CNqNp+C(1)-C(2)-Prop
+*2.16 CCpqCNqNp
++
++ This is the first use of Syll as a typographical convention.
++ Syll in square brackets is applied to (1) and (2).
++
+3@*2.03 p/Nq, q/p+(1)
+*2.05 q/NNq, r/q+C*2.14 p/q-(2)
+*2.06 p/CNqNp, q/CpNNq, r/Cpq+C(1)-C(2)-Prop
+*2.17 CCNqNpCpq Transp
+5@*2.05 p/Np, q/p, r/NNp+C*2.12-(1)
+*2.01 p/Np+(2)
+*2.06 p/CNpp, q/CNpNNp, r/NNp+C(1)-C(2)-C(2)-(3)
+*2.14+(4)
+*2.06 p/CNpp, q/NNp, r/p+C(3)-C(4)-Prop
+*2.18 CCNppp
+3@*1.3 p/q, q/p+(1)
+*1.4 p/q, q/p+(2)
+*2.06 q/Aqp, r/Apq+C(1)-C(2)-Prop
+*2.2 CpApq
+*2.2 p/Np+*1.01;Prop
+*2.21 CNpCpq
+*2.04 p/Np, q/p, r/q+C*2.21-Prop
+*2.24 CpCNpq
+*1.5 p/NApq, q/p, r/q+C*2.1 p/Apq-*1.01 p/Apq;Prop
+*2.25 ApCApqq
++
++ This introduces a proof paradigm.
++
+*2.25 p/Np+*1.01;Prop
+*2.26 ANpCCpqq
+*2.26+*1.01 q/CCpqq;Prop
+*2.27 CpCCpqq
+*1.6 q/Aqr, r/Arq+C*1.4 p/q, q/r-Prop
+*2.3 CApAqrApArq
+9@*2.06 p/AApqr, q/ArApq, r/ApArq+(1)
+*1.4 p/Apq, q/r+(2)
+(1)+C(2)-(3)
+*1.5 p/r, q/p, r/q+(4)
+(3)+C(4)-(5)
+*2.06 p/AApqr, q/ApArq, r/ApAqr+(6)
+(6)+C(5)-(7)
+*2.3 q/r, r/q+(8)
+(7)+C(8)-Prop
+*2.32 CAApqrApAqr
++
++
++There are two minor typographical errors in the demonstration. The
++first and second line should each end with a dot.
++
++
+INF
+*2.33 REDUNDANT !
++
++This definition is redundant in the notation system used here.
++
++
+3@*2.05 p/Apq, q/Apr, r/Arp+C*1.4 q/r-(1)
+*1.6+(2)
+*2.05 p/Cqr, q/CApqApr, r/CApqArp+C(1)-C(2)-Prop
+*2.36 CCqrCApqArp
++
++
++This should also be called SUM.
++
++
+3@*2.06 p/Aqp, q/Apq, r/Apr+C*1.4 p/q, q/p-(1)
+*1.6+(2)
+*2.05 p/Cqr, q/CApqApr, r/CAqpApr+C(1)-C(2)-Prop
+*2.37 CCqrCAqpApr
++
++
++This should also be called SUM.
++
++
+3@*2.05 p/Aqp, q/Apr, r/Arp+C*1.4 q/r-(1)
+*1.6+SE(*1.4:*1.4 p/q, q/p);(2)
+*2.05 p/Cqr, q/CAqpApr, r/CAqpArp+C(1)-C(2)-Prop
+*2.38 CCqrCAqpArp
++
++
++This should be called SUM.
++
++
++This is the first use of the rule SE.
++
++Note RE will not work
++
++
+5@*2.06 p/ApApq, q/AAppq, r/Apq+(1)
+*2.31 q/p, r/q+(2)
+(1)+C(2)-(3)
+*2.38 p/q, q/App, r/p+C*1.2-(4)
+(3)+C(4)-Prop
+*2.4 CApApqApq
+5@*2.06 p/AqApq, q/ApAqq, r/Apq+(1)
+*1.5 p/q, q/p, r/q+(2)
+(1)+C(2)-(3)
+*1.6 q/Aqq, r/q+C*1.2 p/q-(4)
+(3)+C(4)-Prop
+*2.41 CAqApqApq
+*2.4 p/Np+*1.01;*1.01;Prop
+*2.42 CANpCpqCpq
+*2.42+*1.01 q/Cpq;Prop
+*2.43 CCpCpqCpq
+*2.16 q/Apq+C*2.2-Prop
+*2.45 CNApqNp
+*2.16 p/q, q/Apq+C*1.3-Prop
+*2.46 CNApqNq
+3@*2.45+(1)
+*2.2 p/Np+(2)
+*2.06 p/NApq, q/Np, r/ANpq+C(1)-C(2)-Prop
+*2.47 CNApqANpq
+3@*2.46+(1)
+*1.3 q/Nq+(2)
+*2.06 p/NApq, q/Nq, r/ApNq+C(1)-C(2)-Prop
+*2.48 CNApqApNq
+3@*2.45+(1)
+*2.2 p/Np, q/Nq+(2)
+*2.06 p/NApq, q/Np, r/ANpNq+C(1)-C(2)-Prop
+*2.49 CNApqANpNq
+*2.47 p/Np+*1.01;*1.01 p/Np;Prop
+*2.5 CNCpqCNpq
+*2.48 p/Np+*1.01;*1.01 q/Nq;Prop
+*2.51 CNCpqCpNq
+*2.49 p/Np+*1.01;*1.01 p/Np, q/Nq;Prop
+*2.52 CNCpqCNpNq
+3@*2.52+(1)
+*2.17 p/q, q/p+(2)
+*2.06 p/NCpq, q/CNpNq, r/Cqp+C*2.52-C*2.17 p/q, q/p-Prop
+*2.521 CNCpqCqp
+*2.38 p/q, q/p, r/NNp+C*2.12;*1.01 p/Np;Prop
+*2.53 CApqCNpq
++
++This shortens the *2.25 paradigm.
++
+*2.38 p/q, q/NNp, r/p+C*2.14-*1.01 p/Np;Prop
+*2.54 CCNpqApq
+*2.04 p/Apq, q/Np, r/q+C*2.53-Prop
+*2.55 CNpCApqq
+*2.55 p/q, q/p+SE(*1.4:*1.4 p/q, q/p);Prop
+*2.56 CNqCApqp
++
++I used SE instead of RE as in the book.
++
++This proof is the first in which the theorem for SE is listed. It
++differs from the previous demonstrations in that the element to be
++commuted is not at the beginning or at the end.
++
+3@*2.38 p/q, q/Np, r/q+(1)
+*2.05 p/ANpq, q/Aqq, r/q+C*1.2 p/q-(2)
+*2.06 p/CNpq, q/CANpqAqq, r/CANpqq+C(1)-C(2)-*1.01;Prop
+*2.6 CCNpqCCpqq

@@ -52,7 +52,9 @@
 *	Will initially br one off bcause of goto START which is necessary
 *
 *	substitution(sub_line,subs)s1,s2,s3,n1
-*       DJD :(START) added - line numbers 1 large uniil 
+*       DJD :(START) added - line numbers 1 large uniil
+*  11/6/2026 DJD - changed "#" to "!" and "&" to "@" bexause of using LaTeX
+*
 	    	    	      	  :(START)
 F1	senvar = 'pqrstuv'
 F1.1	senvar LEN(1) . s1 =	:F(F1.2)
@@ -85,17 +87,22 @@ F1END	substitution = sub_line		:(RETURN)
 F2	GE(in,0)			:F(FRETURN)
 	n1 = 0
 F2.1	n1 = n1 + 1
-	page_out =
+	text_out = 
+*	page_out =
 F2END	GE(n1,in)			:F(F2.1)S(RETURN)
 *
 *
 *	put_page()
 F3	spaces = 50
 *    DJD omition of 'PAGE = ' gets line numbers correct
-	page_out = center(heading)
-	page_out =
-	page_out = DUPL(' ',spaces) ths_num
-	page_out = DUPL(' ',spaces) date_pm
+	text_out = center(heading)
+*	page_out = center(heading)
+	text_out =
+*	page_out =
+	text_out = DUPL(' ',spaces) ths_num
+*	page_out = DUPL(' ',spaces) ths_num
+	text_out = DUPL(' ',spaces) date_pm
+*	page_out = DUPL(' ',spaces) date_pm
 	skip(1)
 F3END	page_lines = 10			:(RETURN)
 *
@@ -123,13 +130,13 @@ F4END	NE(arabic,0)			:S(RETURN)F(FRETURN)
 * 	implication(string)
 F7	string POS(0) 'C' | POS(0) 'E' 		:F(FRETURN)
 	stack_count = 1
-	string POS(0) 'C' = '#'
-	string POS(0) 'E' = '#'
+	string POS(0) 'C' = '!'
+	string POS(0) 'E' = '!'
 	string = REVERSE(string)
 	onech = LEN(1) . ch
 F7.1	string onech =				:F(FRETURN)
 *	If it is a sentential variable push it onto the stack.
-	ch NOTANY('#NCAKE')   	       	       	:F(F7.2)
+	ch NOTANY('!NCAKE')   	       	       	:F(F7.2)
 	stack[stack_count] = ch
 	stack_count = stack_count + 1		:(F7.1)
 *	If it is a unary connective pop, concatenate, and push.
@@ -142,8 +149,8 @@ F7.3	ch any('CAKE')	  	     	       	:F(F7.4)
 +				 ch
 	stack_count = stack_count - 1		:(F7.1)
 *	If it is the "C" or "E" from the beginning we are done.
-F7.4	ch '#'	     	    	     	 	:F(FRETURN)
-	implication = REVERSE(stack[2]) '#' REVERSE(stack[1])
+F7.4	ch '!'	     	    	     	 	:F(FRETURN)
+	implication = REVERSE(stack[2]) '!' REVERSE(stack[1])
 F7END						:(RETURN)
 *
 *
@@ -184,16 +191,20 @@ F10END						:(RETURN)
 F11	spaces = 50
 *       WAS PAGE = 
 
-	page_out =
-	page_out = center(heading)
-	page_out =
-	page_out = DUPL(' ',spaces) ths_num '(CONT.)'
+	text_out = center(heading)
+*	page_out = center(heading)
+	text_out = DUPL(' ',spaces) ths_num '(CONT.)'
+*	page_out = DUPL(' ',spaces) ths_num '(CONT.)'
 	skip(1)
 F11END	page_lines = 10				:(RETURN)
 -EJECT
 *
 *
 START
+	PROOFON = 0
+	DEFINE('initio()','INITIO1')
+	DEFINE('MYINPUT()DJD_INPUT','MYINPUT_LAB')
+	DEFINE('TESTON(linein)','TESTON_LAB')
 	DEFINE('initio()','INITIO1')
 	initio()
 	&STLIMIT = 1000000
@@ -238,10 +249,10 @@ START
 	sub_mark = '/'
 	se_mark = POS(0) 'SE'
 	de_mark = POS(0) 'DE' | POS(0) 'DER'
-	multi_line_pf_mark = '&'
+	multi_line_pf_mark = '@'
 	comment_mark = POS(0) '+'
-	digit = SPAN('()#*.0123456789')
-	digit_sp = SPAN(' ()#.0123456789')
+	digit = SPAN('()!*.0123456789')
+	digit_sp = SPAN(' ()!.0123456789')
 	parens = ANY('()')
 *
 *
@@ -277,9 +288,10 @@ START
 
 *	Read in a Title Page
 *	skip(15)
-T1	title_page = center(INPUT)
-	title_page 'END_OF_TITLE'			:S(T2)
-	page_out = title_page				:(T1)
+T1	title_page = center(MYINPUT())
+	title_page 'END-OF-TITLE'			:S(T2)
+	page_out = title_page			
+	text_out = title_page				:(T1)
 T2
 
 
@@ -290,7 +302,7 @@ T2
 *
 *	Read in a heading for each page.
 *	Use it to determine the set of definitions to use.
-	heading = center(INPUT)
+	heading = center(MYINPUT())
 	heading 'PRINCIPIA MATHEMATICA'		:F(HEAD1)
 	rep_mark = pm				:(PRINT)
 HEAD1	heading 'THE THEORY OF IMPLICATION'	:F(ERROR1)
@@ -315,9 +327,10 @@ READ
 	line_num = 0
 	num_pf_lines = 1
 	just = 0
-READ4	proof = INPUT				:F(TABLE_DJD)
+READ4	proof = MYINPUT()				:F(TABLE_DJD)
 	proof comment_mark			:F(READ1)
 	proof comment_mark =
+	text_out = proof			
 	page_out = proof			:(READ4)
 READ1	pf_line[1] = proof			
 	proof multi_line_pf_mark		:F(READ2)
@@ -327,9 +340,9 @@ READ1	pf_line[1] = proof
 	pf_line[1] = proof
 	pf_line_num = 1
 READ3	pf_line_num = pf_line_num + 1
-	pf_line[pf_line_num] = INPUT
+	pf_line[pf_line_num] = MYINPUT()
 	GE(pf_line_num,num_pf_lines)		:F(READ3)
-READ2	thesis = INPUT				:F(ERROR1)
+READ2	thesis = MYINPUT()				:F(ERROR1)
 	thesis digit . ths_num 
 * DJD PRINT CONTROL REMOVED 
 
@@ -361,19 +374,23 @@ THM	proof 'AX' | 'DEF' | 'INF'   	   	  :S(AX)
 +					           :F(THM.1)
 	name[thm_num] = '(' name[thm_num] ')'
 THM.1	
-	page_out = thm_num ' ' theorem[thm_num] ' ' name[thm_num]
+	text_out = thm_num ' ' theorem[thm_num] ' ' name[thm_num]
+	page_out = thm_num ' ' theorem[thm_num] ' ' name[thm_num]  "\\"
 	skip(1)
 *
 *	Print the proof abbreviation.
-	page_out = 'PROOF ABBREVIATION'
+	text_out = 'PROOF ABBREVIATION'
+	page_out = 'PROOF ABBREVIATION\\'
 	pf_line_num = 0
 PF1	pf_line_num = pf_line_num + 1
-	page_out = pf_line[pf_line_num]
+	text_out = pf_line[pf_line_num]
+	page_out = pf_line[pf_line_num] "\\"
 	GE(pf_line_num,num_pf_lines)			:F(PF1)
 *
 *	Print the full proof.
 	skip(1)
-	page_out = 'PROOF'
+	text_out = 'PROOF'
+	page_out = 'PROOF\\'
 	page_lines = page_lines + num_pf_lines + 2
 *	Get the parts out of the proof line.
 	pf_line_num = 0
@@ -397,7 +414,8 @@ AX	proof 'AX'					:F(DEF)
 	name[ax_num] = '(' name[ax_num] ')'
 * Leave parens off axiom name in input
 AX.1	skip(2)
-	page_out = ax_num ' ' theorem[ax_num] ' Pp. ' name[ax_num]
+	text_out = ax_num ' ' theorem[ax_num] ' Pp. ' name[ax_num]
+	page_out = ax_num ' ' theorem[ax_num] ' Pp. ' name[ax_num]  "\\"
 							:(READ)
 *
 *
@@ -414,19 +432,22 @@ DEF	proof  'DEF'					:F(INF)
 * ABOVE LINE RE-COMMENTED 6/13/17 DJD
 DEF.1   skip(2)
 *  LINE MISSING FROM BOTTOM OF PAGE DJD 6/12/17 - fixed 6/13/17
-	page_out = def_num ' ' theorem[def_num] ' Df. ' name[def_num]
+	text_out = def_num ' ' theorem[def_num] ' Df. ' name[def_num]
+	page_out = def_num ' ' theorem[def_num] ' Df. ' name[def_num]  "\\"
 							:(READ)
 *
 *
 *	If the proof contains 'INF' just read in the words.
-*	Note that '#' is an end of text marker.
+*	Note that '!' is an end of text marker.
 INF	proof 'INF'					:F(ERROR1)
 	skip(2)
-INF.1	thesis	'#'					:S(INF.2)
-	page_out = thesis
-	thesis = INPUT					:(INF.1)
-INF.2	thesis '#' = ' Pp.'
-	page_out = thesis
+INF.1	thesis	'!'					:S(INF.2)
+	text_out = thesis
+	page_out = thesis  "\\"
+	thesis = MYINPUT()					:(INF.1)
+INF.2	thesis '!' = ' Pp.'
+	text_out = thesis
+	page_out = thesis  "\\"
 							:(READ)
 -EJECT
 *
@@ -481,15 +502,19 @@ SUB	part[part_num]	digit . thm_num SPAN(' ') . b	:F(ERROR2)
 	part[part_num]	  parens			:F(SUB.1)
 	line_num = line_num - 1				:(SUB.2)
 SUB.1	line[line_num] = theorem[thm_num] 
-	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+	text_out = DUPL(' ',just) sp(line_num) line[line_num]
 +	       '   ' thm_num '   ' name[thm_num]
+	page_out = DUPL(' ',just) sp(line_num) line[line_num]
++	       '   ' thm_num '   ' name[thm_num] "\\"
 SUB.2	part[part_num] thm_num b =
-	page_out = DUPL(' ',just + 6) part[part_num]
+	text_out = DUPL(' ',just + 6) part[part_num]
+	page_out = DUPL(' ',just + 6) part[part_num] "\\"
 *	Now perform the substitution and print the result.
 	line[line_num + 1] = substitution(line[line_num],
 +						part[part_num])
 	line_num = line_num + 1
-	page_out = sp(int_line_num) sp(line_num) line[line_num] '    SUB'
+	text_out = sp(int_line_num) sp(line_num) line[line_num] '    SUB'
+	page_out = sp(int_line_num) sp(line_num) line[line_num] '    SUB'  "\\"
 	page_lines = page_lines + 3
 							  :(PARSE)
 *
@@ -516,17 +541,21 @@ LMP5	line[ant_num] POS(0) theorem[thm_num] RPOS(0)	   :S(LMP1)
 *	The implication is not already in the proof.
 LMP4	line[line_num] = theorem[thm_num]
 	ant_num = line_num
-	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+	text_out = DUPL(' ',just) sp(line_num) line[line_num]
 +	       '   ' thm_num '   ' name[thm_num]
+	page_out = DUPL(' ',just) sp(line_num) line[line_num]
++	       '   ' thm_num '   ' name[thm_num] "\\"
 	page_lines = page_lines + 1
 *	Test for a substitution.  
 	part[part_num] '/'				    :F(LMP1)
 	part[part_num] 'C' thm_num SPAN(' ') REM . temp
-	page_out = DUPL(' ',just + 6) temp
+	text_out = DUPL(' ',just + 6) temp
+	page_out = DUPL(' ',just + 6) temp  "\\"
 	line[line_num + 1] = substitution(line[line_num],temp)
 	line_num = line_num + 1
 	ant_num = line_num
-	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+	text_out = DUPL(' ',just) sp(line_num) line[line_num]
+	page_out = DUPL(' ',just) sp(line_num) line[line_num] "\\"
 +	       '   SUB'
 	page_lines = page_lines + 2
 *	Now find the implication.
@@ -535,10 +564,10 @@ LMP1	imp_num = line_num
 *	In each case we know only p. When it may be EQP then the
 *	length of q must be computed so that it may be skipped.
 *	q itself is not known.
-*	PAGE_OUT = 'line[ant_num] =' line[ant_num]
-*	PAGE_OUT = 'ant_num = ' ant_num
-* LMP3	PAGE_OUT = 'line[imp_num] =' line[imp_num]
-*	PAGE_OUT = 'imp_num = ' imp_num
+*	TEXT_OUT = PAGE_OUT = 'line[ant_num] =' line[ant_num]
+*	TEXT_OUT = PAGE_OUT = 'ant_num = ' ant_num
+* LMP3	TEXT_OUT = PAGE_OUT = 'line[imp_num] =' line[imp_num]
+*	TEXT_OUT = PAGE_OUT = 'imp_num = ' imp_num
 LMP3	line[imp_num] POS(0) ('C' | 'E') line[ant_num]  REM . conclusion
 + 		      	     	    	 	          :S(LMP2)
 	line[imp_num] POS(0) ('E' arb . conclusion line[ant_num]) RPOS(0) 
@@ -546,16 +575,18 @@ LMP3	line[imp_num] POS(0) ('C' | 'E') line[ant_num]  REM . conclusion
 	imp_num = GT(imp_num,1) imp_num - 1	     :F(ERROR5)S(LMP3)
 *	Now pull out the consequent.
 LMP2	line_num = line_num + 1
-*	PAGE_OUT = 'CONCLUSION = ' conclusion
+*	TEXT_OUT = PAGE_OUT = 'CONCLUSION = ' conclusion "\\"
 	line[line_num] = line[imp_num]
 *	Check the result.
 *	Allow either 'C' or 'E' on the front.
 	line[line_num] POS(0) ('C' | 'E') line[ant_num] =   :S(LMP6)
 *	This will allow p to be derived from EPQ and q.
 	line[line_num] = implication(line[line_num])
-	line[line_num] '#' line[ant_num] =			:F(ERROR5)
-LMP6	page_out = sp(int_line_num) sp(line_num) line[line_num]
+	line[line_num] '!' line[ant_num] =			:F(ERROR5)
+LMP6	text_out = sp(int_line_num) sp(line_num) line[line_num]
 +	       '   MP: ' imp_num ', ' ant_num
+	page_out = sp(int_line_num) sp(line_num) line[line_num]
++	       '   MP: ' imp_num ', ' ant_num "\\"
 	page_lines = page_lines + 1
 	:(PARSE)
 *
@@ -564,8 +595,10 @@ LMP6	page_out = sp(int_line_num) sp(line_num) line[line_num]
 *	Get the definition number.
 REP	part[part_num] digit . def_num
 	temp = theorem[def_num]
-	page_out = DUPL(' ',just + 6) temp ' Df. ' def_num
+	text_out = DUPL(' ',just + 6) temp ' Df. ' def_num
 +	       '   ' name[def_num]
+	page_out = DUPL(' ',just + 6) temp ' Df. ' def_num
++	       '   ' name[def_num] "\\"
 	page_lines = page_lines + 1
 *
 *
@@ -581,8 +614,10 @@ REP	part[part_num] digit . def_num
 LREP1	part[part_num] sub_mark					:F(LREP2)
 	  part[part_num] def_num SPAN(' ') = 			:F(ERROR3)
 	  temp = substitution(temp,part[part_num])
-	  page_out = DUPL(' ',just + 9) part[part_num]
-	  page_out = DUPL(' ',just + 6) temp ' Df.'
+	  text_out = DUPL(' ',just + 9) part[part_num]
+	  page_out = DUPL(' ',just + 9) part[part_num] "\\"
+	  text_out = DUPL(' ',just + 6) temp ' Df.'
+	  page_out = DUPL(' ',just + 6) temp ' Df.' "\\"
 	page_lines = page_lines + 2
 LREP2	temp (BREAK('=') . lhs) '=' (REM . rhs)			:F(ERROR3)
 	line[line_num] = line[line_num - 1]
@@ -596,16 +631,18 @@ LREP2	temp (BREAK('=') . lhs) '=' (REM . rhs)			:F(ERROR3)
 *	Determine the place for the replacement.
 *	If replacement spot is one, snobol4
 *	Will do the job automatically.
-*	Use '#' to mark the places we don't want to touch.
+*	Use '!' to mark the places we don't want to touch.
 LREP6   EQ(replacement_spot,1)					:S(LREP4)
 	n = 0
 LREP3	n = n + 1
-	line[line_num]	rhs = '#'				:F(ERROR3)
+	line[line_num]	rhs = '!'				:F(ERROR3)
 	EQ(n,replacement_spot - 1)				:F(LREP3)
 LREP4	line[line_num] rhs = lhs				:F(ERROR3)
-LREP5	line[line_num] '#' = rhs				:S(LREP5)
-	page_out = sp(int_line_num) sp(line_num) line[line_num]
+LREP5	line[line_num] '!' = rhs				:S(LREP5)
+	text_out = sp(int_line_num) sp(line_num) line[line_num]
 +	       '   REP ' spot
+	page_out = sp(int_line_num) sp(line_num) line[line_num]
++	       '   REP ' spot "\\"
 	page_lines = page_lines + 1
 								:(PARSE)
 *
@@ -617,9 +654,12 @@ LREP5	line[line_num] '#' = rhs				:S(LREP5)
 PLACE	part[part_num] parens					:F(PLACE1)
 	line_num = line_num - 1					:(PARSE)
 PLACE1	line[line_num] = theorem[part[part_num]]		:F(ERROR4)
-	page_out = sp(int_line_num) sp(line_num) line[line_num]
+	text_out = sp(int_line_num) sp(line_num) line[line_num]
 +	       '   ' part[part_num] '   '
 +	       name[part[part_num]]
+	page_out = sp(int_line_num) sp(line_num) line[line_num]
++	       '   ' part[part_num] '   '
++	       name[part[part_num]] "\\"
 	page_lines = page_lines + 1
 								:(PARSE)
 *
@@ -628,8 +668,10 @@ PLACE1	line[line_num] = theorem[part[part_num]]		:F(ERROR4)
 ASSUMP
 	part[part_num] 'ASSUMP' SPAN(' ') =			:F(ERROR4)
 	line[line_num] = part[part_num]
-	page_out = sp(int_line_num) sp(line_num) line[line_num]
+	text_out = sp(int_line_num) sp(line_num) line[line_num]
 +	       '   ASSUMP'
+	page_out = sp(int_line_num) sp(line_num) line[line_num]
++	       '   ASSUMP'  "\\"
 	page_lines = page_lines + 1
 								:(PARSE)
 *	This is a binary rule which takes in previously proved
@@ -653,14 +695,16 @@ SYLL4	back_up = back_up - 1
 	EQ(back_up,0)					:F(SYLL1)
 SYLL5	thm1 = implication(line[num_thm1])		:F(ERROR7)
 	thm2 = implication(line[num_thm2])		:F(ERROR7)
-	thm1 BREAK('#') . ant1 '#' REM . cons1
-	thm2 BREAK('#') . ant2 '#' REM . cons2
+	thm1 BREAK('!') . ant1 '!' REM . cons1
+	thm2 BREAK('!') . ant2 '!' REM . cons2
 	cons1 ant2					:F(SYLL6)
 	line[line_num] = 'C' ant1 cons2			:(SYLL7)
 SYLL6	ant1 cons2     	   				:F(ERROR7)
 	line[line_num] = 'C' ant2 cons1
-SYLL7   page_out = sp(int_line_num) sp(line_num) line[line_num]
+SYLL7   text_out = sp(int_line_num) sp(line_num) line[line_num]
 +	       '   SYLL: ' num_thm1 ', ' num_thm2
+	page_out = sp(int_line_num) sp(line_num) line[line_num]
++	       '   SYLL: ' num_thm1 ', ' num_thm2 "\\"
 	       page_lines = page_lines + 1
 							:(PARSE)
 *
@@ -675,8 +719,10 @@ SE
 	s2 digit . thm_num_rhs
 	lhs = theorem[thm_num_lhs]	  
 	rhs = theorem[thm_num_rhs]	  
- 	page_out = DUPL(' ',just + 6) lhs ' ' thm_num_lhs ' : '
+ 	text_out = DUPL(' ',just + 6) lhs ' ' thm_num_lhs ' : '
 +	       rhs ' ' thm_num_rhs
+ 	page_out = DUPL(' ',just + 6) lhs ' ' thm_num_lhs ' : '
++	       rhs ' ' thm_num_rhs "\\"
 	       page_lines = page_lines + 1
 	 sub_lhs =
 	 sub_rhs =
@@ -692,21 +738,24 @@ SE1	 s2 sub_mark					:F(SE2)
 	   rhs = substitution(rhs,sub_rhs)
 *	   If there are substitutions, then print them and their result.
 SE2	   EQ(SIZE(sub_lhs) + SIZE(sub_rhs),0) 	       :S(SE3)
-	     page_out = DUPL(' ',just + 9) sub_lhs ' : ' sub_rhs
-	     page_out = DUPL(' ',just + 6) lhs ' : ' rhs
+	     text_out = DUPL(' ',just + 9) sub_lhs ' : ' sub_rhs
+	     page_out = DUPL(' ',just + 9) sub_lhs ' : ' sub_rhs  "\\"
+	     text_out = DUPL(' ',just + 6) lhs ' : ' rhs
+	     page_out = DUPL(' ',just + 6) lhs ' : ' rhs "\\"
 	   page_lines = page_lines + 2
 * 	   Verify that the anrecedants and consequents match properly.
 SE3	   lhs = implication(lhs)      	   	       :F(ERROR9)
 	   rhs = implication(rhs)		       :F(ERROR9)
-	   lhs BREAK('#') . ant_lhs '#' REM . cons_lhs :F(ERROR9)
-	   rhs BREAK('#') . ant_rhs '#' REM . cons_rhs :F(ERROR9)
+	   lhs BREAK('!') . ant_lhs '!' REM . cons_lhs :F(ERROR9)
+	   rhs BREAK('!') . ant_rhs '!' REM . cons_rhs :F(ERROR9)
 	   ant_lhs cons_rhs 	    	      	       :F(ERROR9)
 	   ant_rhs cons_lhs 	    	      	       :F(ERROR9)
 *	   Now make the replacement.
 	   line[line_num] = line[line_num - 1]
 	   line[line_num] ant_lhs = cons_lhs		:S(SE4)
 	    line[line_num] cons_lhs = ant_lhs		:F(ERROR9)
-SE4	   page_out = sp(int_line_num) sp(line_num) line[line_num] '   SE'
+SE4	   text_out = sp(int_line_num) sp(line_num) line[line_num] '   SE'
+	   page_out = sp(int_line_num) sp(line_num) line[line_num] '   SE' "\\"
 	   page_lines = page_lines + 1
 							:(PARSE)
 *
@@ -715,19 +764,22 @@ SEE	part[part_num] se_mark SPAN(' (') BREAK(')') . s1 :F(ERROR11)
 *	Get the theorem number.
 	s1 digit . thm_num
 	thm = theorem[thm_num]
-	page_out = DUPL(' ',just + 6) thm '   ' thm_num
+	text_out = DUPL(' ',just + 6) thm '   ' thm_num
+	page_out = DUPL(' ',just + 6) thm '   ' thm_num "\\"
 	page_lines = page_lines + 1
 *	Test for implication.
 	thm POS(0) 'E'					   :F(ERROR11)
 *	Test for substitutions.
 	s1 sub_mark					   :F(SEE1)
 	  s1 thm_num SPAN(' ') = 			   :F(ERROR11)
-	  page_out = DUPL(' ',just + 9) s1
+	  text_out = DUPL(' ',just + 9) s1
+	  page_out = DUPL(' ',just + 9) s1 "\\"
 	  thm = substitution(thm,s1)
-	  page_out = DUPL(' ',just + 6) thm
+	  text_out = DUPL(' ',just + 6) thm
+	  page_out = DUPL(' ',just + 6) thm "\\"
 	page_lines = page_lines + 2
 SEE1	thm = implication(thm)				    :F(ERROR11)
-	thm BREAK('#') . s1 '#' REM . s2			    :F(ERROR11)
+	thm BREAK('!') . s1 '!' REM . s2			    :F(ERROR11)
 *	Make the replacement.
 *	It is made in this order since the most common use is
 *	to change NNP to P using EPNNP.
@@ -735,8 +787,10 @@ SEE1	thm = implication(thm)				    :F(ERROR11)
 	line[line_num] s2 = s1					:S(SEE2)
 *	If it didn't work, try the other way.
 	  line[line_num] s1 = s2				:F(ERROR11)
-SEE2	  page_out = sp(int_line_num) sp(line_num) 
+SEE2	  text_out = sp(int_line_num) sp(line_num) 
 +	  	 line[line_num] '   SE'
+	  page_out = sp(int_line_num) sp(line_num) 
++	  	 line[line_num] '   SE' "\\"
 	page_lines = page_lines + 1
 	page_lines = page_lines + 1
 								:(PARSE)
@@ -763,8 +817,10 @@ CONJ4	back_up = back_up - 1
 	EQ(match,2)						:S(CONJ5)
 	EQ(back_up,0)						:F(CONJ1)
 CONJ5	line[line_num] = 'K' line[num_thm1] line[num_thm2]
-        page_out = sp(int_line_num) sp(line_num) line[line_num]
+        text_out = sp(int_line_num) sp(line_num) line[line_num]
 +		       '   *3.03: ' num_thm1 ', ' num_thm2
+        page_out = sp(int_line_num) sp(line_num) line[line_num]
++		       '   *3.03: ' num_thm1 ', ' num_thm2 "\\"
 	page_lines = page_lines + 1
 								:(PARSE)
 *
@@ -776,13 +832,15 @@ DE
 	part[part_num] POS(0) 'DER'				:S(DE1)
 	  line[line_num] = line[line_num - 1]
 	  line[line_num] POS(0) 'E' = 'C'			:F(ERROR12)
-	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DE'
+	text_out = sp(int_line_num) sp(line_num) line[line_num] '   DE'
+	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DE' "\\"
 	page_lines = page_lines + 1
 								:(PARSE)
 DE1	temp = implication(line[line_num - 1])
-	temp BREAK('#') . s1 '#' REM . s2			:F(ERROR12)
+	temp BREAK('!') . s1 '!' REM . s2			:F(ERROR12)
 	line[line_num] = 'C' s2 s1
-	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DER'
+	text_out = sp(int_line_num) sp(line_num) line[line_num] '   DER'
+	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DER' "\\"
 	page_lines = page_lines + 1
 								:(PARSE)
 *
@@ -799,12 +857,17 @@ COMP	thesis digit . thm_num
 	theorem[part[part_num]] = line[line_num]		:(PF2)	
 COMP1   line[line_num] POS(0) theorem[thm_num] RPOS(0)		:F(PROB)
 		       	      		       			:(READ)
-PROB	page_out = DUPL('*',60)
-	page_out = 'The last line of the proof and the thesis'
-	page_out = 'which was read in do not agree!'
-	page_out = 'The program takes the thesis which was'
-	page_out = 'read in to be correct;'
-	page_out = thm_num ' ' theorem theorem[thm_num]
+PROB	text_out = DUPL('*',60)
+	page_out = DUPL('*',60)	 "\\"
+	text_out = 'which was read in do not agree!'
+	page_out = 'which was read in do not agree!' "\\"
+	text_out = 'The program takes the thesis which was'
+	page_out = 'The program takes the thesis which was' "\\"
+	text_out = 'read in to be correct;'
+	page_out = 'read in to be correct;' "\\"
+	text_out = thm_num ' ' theorem theorem[thm_num]
+	page_out = thm_num ' ' theorem theorem[thm_num] "\\"
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
 								:(READ)
 *
@@ -821,11 +884,13 @@ TABLE_DJD
 TABLE1
 *	In the next step failure could mean the end of the array.
 TABLE2 theorems[i,1] POS(0) '*'					:F(TABLE3)
+       text_out = theorems[i,1] DUPL(' ',8 - SIZE(theorems[i,1]))
++      	      theorems[i,2] '   ' name[theorems[i,1]]		:F(AEND)
        page_out = theorems[i,1] DUPL(' ',8 - SIZE(theorems[i,1]))
-+      	      theorems[i,2] '   ' name[theorems[i,1]]		:F(END)
++      	      theorems[i,2] '   ' name[theorems[i,1]]		:F(AEND)
 	j = j + 1
 *	See if the array has ended. If yes, finish.
-TABLE3	theorems[i,1]						:F(END)
+TABLE3	theorems[i,1]						:F(AEND)
 	i = i + 1
 	EQ(0,REMDR(j,50))					:F(TABLE2)
 	cont_page()						:(TABLE1)
@@ -833,129 +898,213 @@ TABLE3	theorems[i,1]						:F(END)
 *	ERROR OUTPUT SECTION
 ERROR1	st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'READ ERROR'
 	page_out = 'READ ERROR'
+	text_out = 'PROOF IS ' proof
 	page_out = 'PROOF IS ' proof
+	text_out = 'THESIS IS ' thesis
 	page_out = 'THESIS IS ' thesis
+	text_out = 'HEADING IS ' heading
 	page_out = 'HEADING IS ' heading
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
 ERROR2  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'SUBSTITUTION ERROR'
 	page_out = 'SUBSTITUTION ERROR'
+	text_out = 'THESIS IS ' thesis
 	page_out = 'THESIS IS ' thesis
-	page_out = 'P/N ' part_num ' ' part[part_num]
+	text_out = 'P/N ' part_num ' ' part[part_num]	
+	page_out = 'P/N ' part_num ' ' part[part_num]	
+	text_out = 'L/N ' line_num ' ' line[line_num]
 	page_out = 'L/N ' line_num ' ' line[line_num]
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
 ERROR3  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'REPLACEMENT ERROR'
 	page_out = 'REPLACEMENT ERROR'
+	text_out = 'P/N ' part_num ' ' part[part_num]
 	page_out = 'P/N ' part_num ' ' part[part_num]
+	text_out = 'DEF ' def_num ' ' theorem[def_num]
 	page_out = 'DEF ' def_num ' ' theorem[def_num]
+	text_out = 'TEMP ' temp	
 	page_out = 'TEMP ' temp	
+	text_out = 'RHS ' rhs	
 	page_out = 'RHS ' rhs	
+	text_out = 'LHS ' lhs	
 	page_out = 'LHS ' lhs	
+	text_out = 'REPLACEMENT SPOT ' replacement_spot	
 	page_out = 'REPLACEMENT SPOT ' replacement_spot	
+	text_out = 'SPOT ' spot	
 	page_out = 'SPOT ' spot	
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
-								:(READ)
+							:(READ)
 ERROR4  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'PLACE ERROR'
 	page_out = 'PLACE ERROR'
+	text_out = 'L/N ' line_num 
 	page_out = 'L/N ' line_num 
+	text_out = 'P/N ' part_num
 	page_out = 'P/N ' part_num
+	text_out = 'PART ' part[part_num]
 	page_out = 'PART ' part[part_num]
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
 ERROR5  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'MODUS PONENS ERROR'
 	page_out = 'MODUS PONENS ERROR'
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
-	page_out = 'IMP_NUM IS ' imp_num 
-	page_out = 'LINE[IMP_NUM] IS ' line[imp_num]
-	page_out = 'ANT_NUM IS ' ant_num	
-	page_out = 'LINE[ANT_NUM] IS ' line[ant_num]
+	text_out = 'IMP-NUM IS ' imp_num 
+	page_out = 'IMP-NUM IS ' imp_num 
+	text_out = 'LINE[IMP-NUM] IS ' line[imp_num]
+	page_out = 'LINE[IMP-NUM] IS ' line[imp_num]
+	text_out = 'ANT-NUM IS ' ant_num	
+	page_out = 'ANT-NUM IS ' ant_num	
+	text_out = 'LINE[ANT-NUM] IS ' line[ant_num]
+	page_out = 'LINE[ANT-NUM] IS ' line[ant_num]
 								:(READ)
 ERROR6  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'PF LINE OR PART ERROR'
 	page_out = 'PF LINE OR PART ERROR'
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
 ERROR7  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'SYLL ERROR'
 	page_out = 'SYLL ERROR'
+	text_out = 'THM1 IS ' thm1
 	page_out = 'THM1 IS ' thm1
+	text_out = 'THM2 IS ' thm2
 	page_out = 'THM2 IS ' thm2
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
+	text_out = 'ANT1 IS ' ant1
 	page_out = 'ANT1 IS ' ant1
+	text_out = 'CONS1 IS ' cons1
 	page_out = 'CONS1 IS ' cons1
+	text_out = 'ANT2 IS ' ANT2
 	page_out = 'ANT2 IS ' ANT2
+	text_out = 'CONS2 IS ' cons2
 	page_out = 'CONS2 IS ' cons2
 								:(READ)
 ERROR8  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'SE ERROR'
 	page_out = 'SE ERROR'
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
+	text_out = 'LINE IS ' LINE[LINE_NUM]
 	page_out = 'LINE IS ' LINE[LINE_NUM]
+	text_out = 'LINE NUMBER IS ' LINE_NUM
 	page_out = 'LINE NUMBER IS ' LINE_NUM
+	text_out = 'LHS ' lhs	
 	page_out = 'LHS ' lhs	
+	text_out = 'RHS ' rhs	
 	page_out = 'RHS ' rhs	
 								:(READ)
 ERROR9  st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'SE ERROR'
 	page_out = 'SE ERROR'
+	text_out = 'PART IS ' part[part_num]
 	page_out = 'PART IS ' part[part_num]
+	text_out = 'S1 IS ' s1
 	page_out = 'S1 IS ' s1
+	text_out = 'S2 IS ' s2
 	page_out = 'S2 IS ' s2
+	text_out = 'LHS ' lhs	
 	page_out = 'LHS ' lhs	
+	text_out = 'RHS ' rhs	
 	page_out = 'RHS ' rhs	
-	page_out = 'SUB_LHS IS ' sub_lhs
-	page_out = 'SUB_RHS IS ' sub_rhs
+	text_out = 'SUB-LHS IS ' sub_lhs
+	page_out = 'SUB-LHS IS ' sub_lhs
+	text_out = 'SUB-RHS IS ' sub_rhs
+	page_out = 'SUB-RHS IS ' sub_rhs
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
 ERROR10 st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'CONJ ERROR'
 	page_out = 'CONJ ERROR'
+	text_out = 'THM1 IS ' thm1 
 	page_out = 'THM1 IS ' thm1 
+	text_out = 'THM2 IS ' thm2 
 	page_out = 'THM2 IS ' thm2 
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
 ERROR11 st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'SE (EQUIV.) ERROR'
 	page_out = 'SE (EQUIV.) ERROR'
+	text_out = 'PART IS ' part[part_num]
 	page_out = 'PART IS ' part[part_num]
+	text_out = 'S1 IS ' s1
 	page_out = 'S1 IS ' s1
+	text_out = 'S2 IS ' s2
 	page_out = 'S2 IS ' s2
+	text_out = 'THM IS ' THM
 	page_out = 'THM IS ' THM
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
 ERROR12 st_num = &LASTNO
 	skip(2)
+	text_out = DUPL('*',60)
 	page_out = DUPL('*',60)
+	text_out = 'DE OR DER ERROR'
 	page_out = 'DE OR DER ERROR'
+	text_out = 'PART IS ' part[part_num]
 	page_out = 'PART IS ' part[part_num]
+	text_out = 'S1 IS ' s1
 	page_out = 'S1 IS ' s1
+	text_out = 'S2 IS ' s2
 	page_out = 'S2 IS ' s2
+	text_out = 'ST. NUM IS ' st_num
 	page_out = 'ST. NUM IS ' st_num
 								:(READ)
-
 INITIO1
-*	INPUT('INPUT',5,4096,'data_in01.txt')
+	INPUT('INPUT',5,4096,'pmdemo_proofs_p.djd.tex')
 	OUTPUT('OUTPUT',6,4096,'data_out01.txt')
-	OUTPUT('page_out',7,4096,'page_out01.txt')
-INITIO2	OUTPUT('debug_out',8,4096,'debug_out01.txt')            :(RETURN)
-
+	OUTPUT('page_out',7,4096,'page_out01.tex')
+	OUTPUT('text_out',11,4096,'text_out01.txt')
+	OUTPUT('summary_out',9,4096,'summary_out01.txt')
+	OUTPUT('process_out',10,4096,'process_out01.txt')
+	
+IN2	OUTPUT('debug_out',8,4096,'debug_out01.txt')            :(RETURN)
 
 INTR	TRACE('HEAD1','LABEL')
 	TRACE('PRINT','LABEL')
@@ -1074,6 +1223,28 @@ INTR	TRACE('HEAD1','LABEL')
 	TRACE('PROOF','VALUE')
 INTREND	TRACE('PROOF','VALUE')                         :(RETURN)
 	
+MYINPUT_LAB  DJD_INPUT = INPUT :F(FRETURN)
+* Always echo
+* Check to turn on or off
 
+	     DJD_INPUT "\end{document}" :S(MYINPUT_LAB)
+              TESTON(DJD_INPUT)
+	     page_out =LT(PROOFON, 1) DJD_INPUT
+  	     GT(PROOFON , 0)      :F(MYINPUT_LAB)
+	     DJD_INPUT "%" :S(MYINPUT_LAB)
+	     DJD_INPUT NOTANY(" ") :F(MYINPUT_LAB)
+	     process_out = DJD_INPUT
+	     MYINPUT = djd_input :(return)
+* ECHO
+
+
+TESTON_LAB
+	 debug_out = "TESTON linein = " linein
+	linein "%PROOFON"          :F(NEXT_CHK)
+	     PROOFON = 1 :(RETURN)
+NEXT_CHK     linein "%PROOFOFF"	        :F(return)
+	     PROOFON = 0 :(RETURN)
+	     
+AEND   PAGE_OUT = "\end{document}"
 
 END

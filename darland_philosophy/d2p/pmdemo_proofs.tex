@@ -1,3 +1,4 @@
+%PROOFOFF
 \documentclass[12pt]{article}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{principia}[2025/01/30 principia package version 3.2] %This is the principia package is for representing notations in Whitehead and Russell's ``Principia Mathematica" close to their appearance in the original.
@@ -728,27 +729,103 @@ I've added a rule for dots following a negation. The scope of the negation goes 
 
 For propositions where PM used parentheses, I am entering both the PM version with parentheses and an alternate vesion using dots.
 
-% $\pmast 1 \pmcdot 01 \pmthm \pmdot p \pmdot \pmimp \pmdot q \pmdott \pmiddf \pmdott \pmnot p \pmor q $
+%PROOFON
+	Principia Mathematica Data
 
-% *1.01 Cpq=ANpq
+	PROGRAM BY Dan J. O'Leary
+
+	Copyright (c) 1982 Daniel J. O'Leary
+
+	Re-entered with changes 
+
+	by Dennis J. Darland
+
+        Copyright (C) 2017 Dennis J. Darland
+
+  This file is part of Dan J. O'Leary's proof checker for PM
+
+  It is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  It is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with it.  If not, see <http://www.gnu.org/licenses/>.
+
+
+
+END-OF-TITLE
+PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
+DEF
+*1.01 Cpq=ANpq
+INF
+*1.1 Anything implied by a true elementary proposition is true. !
+INF
+*1.11 When Ux can be asserted, where x is a real variable, and
+CUxVx can be asserted, where x is a real variablr, then Vx can
+be asserted, where x is a real variable. !
++
++
++Since I do not have access to Greek letters I have let U stand in
++for phi and V stand in for psi here, and subsequently.
++
+%PROOFOFF
+
+
 
 $\pmast 1 \pmcdot 2 \pmthm \pmdott p \pmor p \pmdot \pmimp \pmdot p $
 
+
+
+
 *1.2-  CAppp Taut
+%PROOFON
+AX
+*1.2 CAppp Taut
+%PROOFOFF
 
 $\pmast 1 \pmcdot 3 \pmthm \pmdott q \pmdot \pmimp \pmdot p \pmor q $
 
 *1.3-  CqApq Add
 
+%PROOFON
+AX
+*1.3 CqApq Add
+%PROOFOFF
+
 $\pmast 1 \pmcdot 4 \pmthm \pmdott p \pmor q \pmdot \pmimp \pmdot q \pmor p $
 
 *1.4- CApqAqp Perm
+
+%PROOFON
+AX
+*1.4 CApqAqp Perm
+*1.4.1+Prop
+*1.4.1 CCApqArqCApqAqr
++
++This is here to make *3.48 work.
+*1.4.2+Prop
+*1.4.2 CCAqrAsrCAqrArs
++
++This is here to make *3.48 work.
+%PROOFOFF
+
 
 *1.5 in PM Version with parentheses
 
 $\pmast 1 \pmcdot 5 \pmthm \pmdott p \pmor ( q \pmor r ) \pmdot \pmimp \pmdot q \pmor ( p \pmor r ) $
 
 *1.5- CApAqrAqApr Assoc
+
+%PROOFON
+AX
+*1.5 CApAqrAqApr Assoc
+%PROOFOFF
 
 *1.5 In dot notation!
 
@@ -760,45 +837,129 @@ $\pmast 1 \pmcdot 6 \pmthm \pmdottt q \pmimp r \pmdot \pmimp \pmdott p \pmor q \
 
 *1.6- CCqrCApqApr
 
+%PROOFON
+AX
+*1.6 CCqrCApqApr Sum
+INF
+*1.7 If p is an elementary proposition, then Np is an elementary 
+proposition. !
+INF
+*1.71 If p and q are elementary propositions, Apq is an elementary 
+proposition. !
+INF
+*1.72 If Up and Vp are elementary propositional functions which
+take elementary propositions as arguments, AUpVp is an elementary 
+propositional function. !
+%PROOFOFF
+
 $\pmast 2 \pmcdot 01 \pmthm \pmdott p \pmimp \pmnot p \pmdot \pmimp \pmdot \pmnot p $
 
 *2.01- CCpNpNp Abs
+
+%PROOFON
+2@*1.2 p/Np+(1)
+(1)+*1.01 q/Np;*2.01
+*2.01 CCpNpNp Abs
+%PROOFOFF
 
 $\pmast 2 \pmcdot 02 \pmthm \pmdott q \pmdot \pmimp \pmdot p \pmimp q $
 
 *2.02- CqCpq Simp
 
+%PROOFON
+2@*1.3 p/Np+(1)
+(1)+*1.01;*2.02
+*2.02 CqCpq Simp
+%PROOFOFF
+
+
 $\pmast 2 \pmcdot 03 \pmthm \pmdott p \pmimp \pmnot q \pmdot \pmimp \pmdot q \pmimp \pmnot p $
 
 *2.03- CCpNqCqNp Transp
+
+%PROOFON
+2@*1.4 p/Np, q/Nq+(1)
+(1)+*1.01 q/Nq;*1.01 p/q, q/Np;*2.03
+*2.03 CCpNqCqNp Transp
+%PROOFOFF
 
 $\pmast 2 \pmcdot 04 \pmthm \pmdottt p \pmdot \pmimp \pmdot q \pmimp r \pmdott \pmimp \pmdott q \pmdot \pmimp \pmdot p \pmimp r $
 
 *2.04- CCpCqrCqCpr Comm
 
+%PROOFON
+2@*1.5 p/Np, q/Nq+(1)
+(1)+*1.01 p/q, q/r;*1.01 q/Cqr;*1.01 q/r;*1.01 p/q, q/Cpr;*2.04
+*2.04 CCpCqrCqCpr Comm
+%PROOFOFF
+
+
 $\pmast 2 \pmcdot 05 \pmthm \pmdottt q \pmimp r \pmdot \pmimp \pmdott p \pmimp q \pmdot \pmimp \pmdot p \pmimp r $
 
 *2.05- CCqrCCpqCpr Syll
+
+%PROOFON
+2@*1.6 p/Np+(1)
+(1)+*1.01;*1.01 q/r;*2.05
+*2.05 CCqrCCpqCpr Syll
+%PROOFOFF
 
 $\pmast 2 \pmcdot 06 \pmthm \pmdottt p \pmimp q \pmdot \pmimp \pmdott q \pmimp r \pmdot \pmimp \pmdot p \pmimp r $
 
 *2.06- CCpqCCqrCpr Syll
 
+%PROOFON
+3@*2.04 p/Cqr, q/Cpq, r/Cpr+(1)
+*2.05+(2)
+(1)+C(2)-*2.06
+*2.06 CCpqCCqrCpr Syll
+%PROOFOFF
+
+
 $\pmast 2 \pmcdot 07 \pmthm \pmdott p \pmdot \pmimp \pmdot p \pmor p $
 
+
+%PROOFON
 *2.07- CpApp
+*1.3 q/p+*2.07
+*2.07 CpApp
+%PROOFOFF
 
 $\pmast 2 \pmcdot 08 \pmthm \pmdot p \pmimp p $
 
 *2.08- Cpp Id
 
+%PROOFON
++
++ This introduces a typographical convention which is
++ explained in PM following the demonstration.
++
+5@*2.05 q/App, r/p+(1)
+*1.2+(2)
+(1)+C(2)-(3)
+*2.07+(4)
+(3)+C(4)-*2.08
+*2.08 Cpp Id
+%PROOFOFF
+
 $\pmast 2 \pmcdot 1 \pmthm \pmdot \pmnot p \pmor p $
 
 *2.1- ANpp
 
+%PROOFON
+*2.08+*1.01 q/p;*2.1
+*2.1 ANpp
+%PROOFOFF
+
 $\pmast 2 \pmcdot 11 \pmthm \pmdot p \pmor \pmnot p $
 
 *2.11- ApNp
+
+%PROOFON
+2@*1.4 p/Np, q/p+(1)
+(1)+C*2.1-*2.11
+*2.11 ApNp
+%PROOFOFF
 
 *2.12, *2.13 and *2.14  also use parentheses in PM. I converted them.
  
@@ -807,6 +968,12 @@ PM Version
 $\pmast 2 \pmcdot 12 \pmthm \pmdot p \pmimp \pmnot ( \pmnot p ) $
 
 *2.12- CpNNp
+
+%PROOFON
+2@*2.11 p/Np+(1)
+(1)+*1.01 q/NNp;*2.12
+*2.12 CpNNp
+%PROOFOFF
 
 My Version
 
@@ -821,6 +988,14 @@ $\pmast 2 \pmcdot 13 \pmthm \pmdot p \pmor \pmnot ( \pmnot ( \pmnot p ) ) $
 
 *2.13- ApNNNp
 
+%PROOFON
+4@*1.6 q/Np, r/NNNp+(1)
+*2.12 p/Np+(2)
+(1)+C(2)-(3)
+(3)+C*2.11-*2.13
+*2.13 ApNNNp
+%PROOFOFF
+
 My Version
 
 $\pmast 2 \pmcdot 13 \pmthm \pmdot p \pmor \pmnot \pmnot \pmnot p $
@@ -833,6 +1008,13 @@ $\pmast 2 \pmcdot 14 \pmthm \pmdot \pmnot ( \pmnot p ) \pmimp p $
 
 *2.14- CNNpp
 
+%PROOFON
+3@*1.4 q/NNNp+(1)
+(1)+C*2.13-(2)
+(2)+*1.01 p/NNp, q/p;*2.14
+*2.14 CNNpp
+%PROOFOFF
+
 My Version
 
 $\pmast 2 \pmcdot 14 \pmthm \pmdot \pmnot \pmnot p \pmimp p $
@@ -843,9 +1025,36 @@ $\pmast 2 \pmcdot 15 \pmthm \pmdott \pmnot p \pmimp q \pmdot \pmimp \pmdot \pmno
 
 *2.15- CCNpqCNqp
 
+%PROOFON
+12@*2.05 p/Np, r/NNq+(1)
+*2.12 p/q+(2)
+(1)+C(2)-(3)
+*2.03 p/Np, q/Nq+(4)
+*2.05 p/Nq, q/NNp, r/p+(5)
+(5)+C*2.14-(6)
+*2.05 p/CNpq, q/CNpNNq, r/CNqNNp+(7)
+(7)+C(4)-(8)
+(8)+C(3)-(9)
+*2.05 p/CNpq, q/CNqNNp, r/CNqp+(10)
+(10)+C(6)-(11)
+(11)+C(9)-*2.15
+*2.15 CCNpqCNqp
++
++ The note on the proof of *2.15 introduces
++ a new demonstration paradigm.
++
+%PROOFOFF
+
 $\pmast 2 \pmcdot 16 \pmthm \pmdott p \pmimp q \pmdot \pmimp \pmdot \pmnot q \pmimp \pmnot p $
 
 *2.16- CCpqCNqNp
+
+%PROOFON
+3@*2.05 r/NNq+C*2.12 p/q-(1)
+*2.03 q/Nq+(2)
+*2.06 p/Cpq, q/CpNNq, r/CNqNp+C(1)-C(2)-Prop
+*2.16 CCpqCNqNp
+%PROOFOFF
 
 $\pmast 2 \pmcdot 16 \pmthm \pmdott p \pmimp q \pmdot \pmimp \pmdot \pmnot q \pmimp \pmnot p $
 
@@ -855,33 +1064,91 @@ $\pmast 2 \pmcdot 17 \pmthm \pmdott \pmnot q \pmimp \pmnot p \pmdot \pmimp \pmdo
 
 *2.17- CCNqNpCpq Transp
 
+%PROOFON
++
++ This is the first use of Syll as a typographical convention.
++ Syll in square brackets is applied to (1) and (2).
++
+3@*2.03 p/Nq, q/p+(1)
+*2.05 q/NNq, r/q+C*2.14 p/q-(2)
+*2.06 p/CNqNp, q/CpNNq, r/Cpq+C(1)-C(2)-Prop
+*2.17 CCNqNpCpq Transp
+%PROOFOFF
+
+
+
 $\pmast 2 \pmcdot 18 \pmthm \pmdott \pmnot p \pmimp p \pmdot \pmimp \pmdot p $
 
 *2.18- CCNppp
+
+%PROOFON
+5@*2.05 p/Np, q/p, r/NNp+C*2.12-(1)
+*2.01 p/Np+(2)
+*2.06 p/CNpp, q/CNpNNp, r/NNp+C(1)-C(2)-C(2)-(3)
+*2.14+(4)
+*2.06 p/CNpp, q/NNp, r/p+C(3)-C(4)-Prop
+*2.18 CCNppp
+%PROOFOFF
 
 $\pmast 2 \pmcdot 2 \pmthm \pmdott p \pmdot \pmimp \pmdot p \pmor q $
 
 *2.2- CpApq
 
+%PROOFON
+3@*1.3 p/q, q/p+(1)
+*1.4 p/q, q/p+(2)
+*2.06 q/Aqp, r/Apq+C(1)-C(2)-Prop
+*2.2 CpApq
+%PROOFOFF
+
 $\pmast 2 \pmcdot 21 \pmthm \pmdott \pmnot p \pmdot \pmimp \pmdot p \pmimp q $
 
 *2.21- CNpCpq
+
+%PROOFON
+*2.2 p/Np+*1.01;Prop
+*2.21 CNpCpq
+%PROOFOFF
 
 $\pmast 2 \pmcdot 24 \pmthm \pmdott p \pmdot \pmimp \pmdot \pmnot p \pmimp q   $
 
 *2.24- CpCNpq
 
+
+%PROOFON
+*2.04 p/Np, q/p, r/q+C*2.21-Prop
+*2.24 CpCNpq
+%PROOFOFF
+
 $\pmast 2 \pmcdot 25 \pmthm \pmdottt p \pmdott \pmor \pmdott p \pmor q \pmdot \pmimp \pmdot q   $
 
 *2.25- ApCApqq
+
+%PROOFON
+*1.5 p/NApq, q/p, r/q+C*2.1 p/Apq-*1.01 p/Apq;Prop
+*2.25 ApCApqq
+%PROOFOFF
 
 $\pmast 2 \pmcdot 26 \pmthm \pmdottt \pmnot p \pmdott \pmor \pmdott p \pmimp q \pmdot \pmimp \pmdot q   $
 
 *2.26- ANpCCpqq
 
+%PROOFON
++
++ This introduces a proof paradigm.
++
+*2.25 p/Np+*1.01;Prop
+*2.26 ANpCCpqq
+%PROOFOFF
+
 $\pmast 2 \pmcdot 27 \pmthm \pmdottt p \pmdot \pmimp \pmdott p \pmimp q \pmdot \pmimp \pmdot q   $
 
 *2.27- CpCCpqq
+
+%PROOFON
+*2.26+*1.01 q/CCpqq;Prop
+*2.27 CpCCpqq
+%PROOFOFF
 
 PM version with parentheses
 
@@ -889,6 +1156,10 @@ $\pmast 2 \pmcdot 3 \pmthm \pmdott p \pmor ( q \pmor r ) \pmdot \pmimp \pmdot p 
 
 *2.3- CApAqrApArq
 
+%PROOFON
+*1.6 q/Aqr, r/Arq+C*1.4 p/q, q/r-Prop
+*2.3 CApAqrApArq
+%PROOFOFF
 
 My version with dots 
 
@@ -902,6 +1173,36 @@ $\pmast 2 \pmcdot 31 \pmthm \pmdott p \pmor ( q \pmor r ) \pmdot \pmimp \pmdot (
 
 *2.31- CApAqrAApqr
 
+9@*2.06 p/ApAqr, q/ApArq, r/ArApq+(1)
+*2.3+(2)
+(1)+C(2)-(3)
+*1.5 q/r, r/q+(4)
+(3)+C(4)-(5)
+*2.06 p/ApAqr, q/ArApq, r/AApqr+(6)
+(6)+C(5)-(7)
+*1.4 p/r, q/Apq+(8)
+(7)+C(8)-Prop
+*2.31 CApAqrAApqr
++
++
++The proof paradigm in the remark would be written as follows
++in the present notation:
++  *2.06 p/a, q/b, r/c+(1)
++  THM+(2)
++  (1)+C(2)-(3)
++  THM+(4)
++  (3)+C(4)-(5)
++  *2.06 p/a, q/c, r/d+(6)
++  (6)+C(5)-(7)
++  THM+(8)
++  (7)+C(8)-Prop.
++Where THM is some previously proved theorem or a substitution
++instance of some previously proved theorem.
++Prop is the proposition to be proved.
++
++
+%PROOFOFF
+
 My version with dots 
 
 $\pmast 2 \pmcdot 31 \pmthm \pmdottt p \pmor \pmdot q \pmor r \pmdott \pmimp \pmdottt p \pmor q \pmdott \pmor \pmdot r   $
@@ -914,45 +1215,149 @@ $\pmast 2 \pmcdot 32 \pmthm \pmdott ( p \pmor q ) \pmor r \pmdot \pmimp \pmdot p
 
 *2.32- CAApqrApAqr
 
+%PROOFON
+9@*2.06 p/AApqr, q/ArApq, r/ApArq+(1)
+*1.4 p/Apq, q/r+(2)
+(1)+C(2)-(3)
+*1.5 p/r, q/p, r/q+(4)
+(3)+C(4)-(5)
+*2.06 p/AApqr, q/ApArq, r/ApAqr+(6)
+(6)+C(5)-(7)
+*2.3 q/r, r/q+(8)
+(7)+C(8)-Prop
+*2.32 CAApqrApAqr
++
++
++There are two minor typographical errors in the demonstration. The
++first and second line should each end with a dot.
++
++
+%PROOFOFF
+
 My version with dots 
 
 $\pmast 2 \pmcdot 32 \pmthm \pmdott p \pmor  q \pmdot \pmor \pmdot r \pmdott \pmimp \pmdott p \pmor \pmdot q \pmor r   $
 
 *2.32- CAApqrApAqr
 
+%PROOFON
+INF
+*2.33 REDUNDANT !
++
++This definition is redundant in the notation system used here. 
++
++
+%PROOFOFF
+
 $\pmast 2 \pmcdot 36 \pmthm \pmdottt q \pmimp r \pmdot \pmimp \pmdott p \pmor q \pmdot \pmimp \pmdot r \pmor p     $
 
 *2.36- CCqrCApqArp
+
+
+%PROOFON
+3@*2.05 p/Apq, q/Apr, r/Arp+C*1.4 q/r-(1)
+*1.6+(2)
+*2.05 p/Cqr, q/CApqApr, r/CApqArp+C(1)-C(2)-Prop
+*2.36 CCqrCApqArp
++
++
++This should also be called SUM.
++
++
+%PROOFOFF
 
 $\pmast 2 \pmcdot 37 \pmthm \pmdottt q \pmimp r \pmdot \pmimp \pmdott q \pmor p \pmdot \pmimp \pmdot p \pmor r     $
 
 *2.37- CCqrCAqpApr
 
+%PROOFON
+3@*2.06 p/Aqp, q/Apq, r/Apr+C*1.4 p/q, q/p-(1)
+*1.6+(2)
+*2.05 p/Cqr, q/CApqApr, r/CAqpApr+C(1)-C(2)-Prop
+*2.37 CCqrCAqpApr
++
++
++This should also be called SUM.
++
++
+%PROOFOFF
+
 $\pmast 2 \pmcdot 38 \pmthm \pmdottt q \pmimp r \pmdot \pmimp \pmdott q \pmor p \pmdot \pmimp \pmdot r \pmor p     $
 
 *2.38- CCqrCAqpArp
+
+%PROOFON
+3@*2.05 p/Aqp, q/Apr, r/Arp+C*1.4 q/r-(1)
+*1.6+SE(*1.4:*1.4 p/q, q/p);(2)
+*2.05 p/Cqr, q/CAqpApr, r/CAqpArp+C(1)-C(2)-Prop
+*2.38 CCqrCAqpArp
++
++
++This should be called SUM.
++
++
++This is the first use of the rule SE.
++
++Note RE will not work
++
++
+%PROOFOFF
 
 $\pmast 2 \pmcdot 4 \pmthm \pmdottt p \pmdot \pmor \pmdot p \pmor q \pmdott \pmimp \pmdot p \pmor q   $
 
 *2.4- CApApqApq
 
+%PROOFON
+5@*2.06 p/ApApq, q/AAppq, r/Apq+(1)
+*2.31 q/p, r/q+(2)
+(1)+C(2)-(3)
+*2.38 p/q, q/App, r/p+C*1.2-(4)
+(3)+C(4)-Prop
+*2.4 CApApqApq
+%PROOFOFF
+
 $\pmast 2 \pmcdot 41 \pmthm \pmdottt q \pmdot \pmor \pmdot p \pmor q \pmdott \pmimp \pmdot p \pmor q      $
 
 *2.41- CAqApqApq
+
+%PROOFON
+5@*2.06 p/AqApq, q/ApAqq, r/Apq+(1)
+*1.5 p/q, q/p, r/q+(2)
+(1)+C(2)-(3)
+*1.6 q/Aqq, r/q+C*1.2 p/q-(4)
+(3)+C(4)-Prop
+*2.41 CAqApqApq
+%PROOFOFF
 
 $\pmast 2 \pmcdot 42 \pmthm \pmdottt \pmnot p \pmdot \pmor \pmdot p \pmimp q \pmdott \pmimp \pmdot p \pmimp q            $
 
 *2.42- CANpCpqCpq
 
+%PROOFON
+*2.4 p/Np+*1.01;*1.01;Prop
+*2.42 CANpCpqCpq
+%PROOFOFF
+
 $\pmast 2 \pmcdot 43 \pmthm \pmdottt p \pmdot \pmimp \pmdot p \pmimp q \pmdott \pmimp \pmdot p \pmimp q     $
 
 *2.43- CCpCpqCpq
+
+%PROOFON
+*2.42+*1.01 q/Cpq;Prop
+*2.43 CCpCpqCpq
+%PROOFOFF
 
 PM Version with parentheses
 
 $\pmast 2 \pmcdot 45 \pmthm \pmdott \pmnot ( p \pmor q ) \pmdot \pmimp \pmdot \pmnot p      $
 
 *2.45- CNApqNp
+
+%PROOFON
+*2.16 q/Apq+C*2.2-Prop
+*2.45 CNApqNp
+%PROOFOFF
+
 
 My Version with dots
 
@@ -966,6 +1371,11 @@ $\pmast 2 \pmcdot 46 \pmthm \pmdott \pmnot ( p \pmor q ) \pmdot \pmimp \pmdot \p
 
 *2.46- CNApqNq
 
+%PROOFON
+*2.16 p/q, q/Apq+C*1.3-Prop
+*2.46 CNApqNq
+%PROOFOFF
+
 My Version with dots
 
 $\pmast 2 \pmcdot 46 \pmthm \pmdottt \pmnot \pmdot p \pmor q  \pmdott \pmimp \pmdot \pmnot q      $
@@ -977,6 +1387,13 @@ PM Version with parentheses
 $\pmast 2 \pmcdot 47 \pmthm \pmdott \pmnot ( p \pmor q ) \pmdot \pmimp \pmdot \pmnot p \pmor q      $
 
 *2.47- CNApqANpq
+
+%PROOFON
+3@*2.45+(1)
+*2.2 p/Np+(2)
+*2.06 p/NApq, q/Np, r/ANpq+C(1)-C(2)-Prop
+*2.47 CNApqANpq
+%PROOFOFF
 
 My Version with dots
 
@@ -990,6 +1407,14 @@ $\pmast 2 \pmcdot 48 \pmthm \pmdott \pmnot ( p \pmor q ) \pmdot \pmimp \pmdot p 
 
 *2.48- CNApqApNq
 
+%PROOFON
+3@*2.46+(1)
+*1.3 q/Nq+(2)
+*2.06 p/NApq, q/Nq, r/ApNq+C(1)-C(2)-Prop
+*2.48 CNApqApNq
+%PROOFOFF
+
+
 My Version with dots
 
 $\pmast 2 \pmcdot 48 \pmthm \pmdottt \pmnot \pmdot p \pmor q  \pmdott \pmimp \pmdot p \pmor \pmnot q    $
@@ -1001,6 +1426,13 @@ PM Version with parentheses
 $\pmast 2 \pmcdot 49 \pmthm \pmdott \pmnot ( p \pmor q ) \pmdot \pmimp \pmdot \pmnot p \pmor \pmnot q      $
 
 *2.49- CNApqANpNq
+
+%PROOFON
+3@*2.45+(1)
+*2.2 p/Np, q/Nq+(2)
+*2.06 p/NApq, q/Np, r/ANpNq+C(1)-C(2)-Prop
+*2.49 CNApqANpNq
+%PROOFOFF
 
 My Version with dots
 
@@ -1015,6 +1447,11 @@ $\pmast 2 \pmcdot 5 \pmthm \pmdott \pmnot ( p \pmimp q ) \pmdot \pmimp \pmdot \p
 
 *2.5- CNCpqCNpq
 
+%PROOFON
+*2.47 p/Np+*1.01;*1.01 p/Np;Prop
+*2.5 CNCpqCNpq
+%PROOFOFF
+
 My Version with dots
 
 $\pmast 2 \pmcdot 5 \pmthm \pmdottt \pmnot \pmdot p \pmimp q  \pmdott \pmimp \pmdot \pmnot p \pmimp  q    $
@@ -1028,6 +1465,11 @@ $\pmast 2 \pmcdot 51 \pmthm \pmdott \pmnot ( p \pmimp q ) \pmdot \pmimp \pmdot  
 
 *2.51- CNCpqCpNq
 
+%PROOFON
+*2.48 p/Np+*1.01;*1.01 q/Nq;Prop
+*2.51 CNCpqCpNq
+%PROOFOFF
+
 My Version with dots
 
 $\pmast 2 \pmcdot 51 \pmthm \pmdottt \pmnot \pmdot p \pmimp q  \pmdott \pmimp \pmdot p \pmimp  \pmnot q    $
@@ -1039,6 +1481,12 @@ PM Version with parentheses
 $\pmast 2 \pmcdot 52 \pmthm \pmdott \pmnot ( p \pmimp q ) \pmdot \pmimp \pmdot  \pmnot p \pmimp \pmnot q      $
 
 *2.52- CNCpqCNpNq
+
+%PROOFON
+*2.49 p/Np+*1.01;*1.01 p/Np, q/Nq;Prop
+*2.52 CNCpqCNpNq
+%PROOFOFF
+
 
 My Version with dots
 
@@ -1053,6 +1501,14 @@ $\pmast 2 \pmcdot 521 \pmthm \pmdott \pmnot ( p \pmimp q ) \pmdot \pmimp \pmdot 
 
 *2.521- CNCpqCqp
 
+%PROOFON
+3@*2.52+(1)
+*2.17 p/q, q/p+(2)
+*2.06 p/NCpq, q/CNpNq, r/Cqp+C*2.52-C*2.17 p/q, q/p-Prop
+*2.521 CNCpqCqp
+%PROOFOFF
+
+
 My Version with dots
 
 $\pmast 2 \pmcdot 521 \pmthm \pmdottt \pmnot \pmdot p \pmimp q  \pmdott \pmimp \pmdot q \pmimp p    $
@@ -1063,21 +1519,58 @@ $\pmast 2 \pmcdot 53 \pmthm \pmdott p \pmor q \pmdot \pmimp \pmdot \pmnot p \pmi
 
 *2.53- CApqCNpq
 
+%PROOFON
+*2.38 p/q, q/p, r/NNp+C*2.12;*1.01 p/Np;Prop
+*2.53 CApqCNpq
++
++This shortens the *2.25 paradigm.
++
+%PROOFOFF
+
 $\pmast 2 \pmcdot 54 \pmthm \pmdott \pmnot p \pmimp q \pmdot \pmimp \pmdot  p \pmor q     $
 
 *2.54- CCNpqApq
+
+%PROOFON
+*2.38 p/q, q/NNp, r/p+C*2.14-*1.01 p/Np;Prop
+*2.54 CCNpqApq
+%PROOFOFF
 
 $\pmast 2 \pmcdot 55 \pmthm \pmdottt \pmnot p \pmdot \pmimp \pmdott p \pmor q \pmdot \pmimp \pmdot q    $
 
 *2.55- CNpCApqq
 
+%PROOFON
+*2.04 p/Apq, q/Np, r/q+C*2.53-Prop
+*2.55 CNpCApqq
+%PROOFOFF
+
 $\pmast 2 \pmcdot 56 \pmthm \pmdottt \pmnot q \pmdot \pmimp \pmdott p \pmor q \pmdot \pmimp \pmdot p      $
 
 *2.56- CNqCApqp
 
+%PROOFON
+*2.55 p/q, q/p+SE(*1.4:*1.4 p/q, q/p);Prop
+*2.56 CNqCApqp
++
++I used SE instead of RE as in the book.
++
++This proof is the first in which the theorem for SE is listed. It
++differs from the previous demonstrations in that the element to be
++commuted is not at the beginning or at the end.
++
+%PROOFOFF
+
 $\pmast 2 \pmcdot 6 \pmthm \pmdottt \pmnot p \pmimp q \pmdot \pmimp \pmdott p \pmimp q \pmdot \pmimp \pmdot q    $
 
 *2.6- CCNpqCCpqq
+
+%PROOFON
+3@*2.38 p/q, q/Np, r/q+(1)
+*2.05 p/ANpq, q/Aqq, r/q+C*1.2 p/q-(2)
+*2.06 p/CNpq, q/CANpqAqq, r/CANpqq+C(1)-C(2)-*1.01;Prop
+*2.6 CCNpqCCpqq
+%PROOFOFF
 
 $\pmast 2 \pmcdot 61 \pmthm \pmdottt p \pmimp q \pmdot \pmimp \pmdott \pmnot p \pmimp q \pmdot \pmimp \pmdot q  $
 
@@ -1263,7 +1756,6 @@ $\pmast 3 \pmcdot 31 \pmthm \pmdottt p \pmdot \pmimp \pmdot q \pmimp r \pmdott \
 
 I now think that some number (N) of dots around  dyadic truth function extends to either an equal (N) or greater than (N) number of dots around another dyadic truth or N + 1 (or greater than N + 1) number of dots representing a conjunction. An negation (in my added dot notation) followed by (N) dots  should extend to an an equal (N) or greater than (N) number of dots around another dyadic truth or N + 1 (or greater than N + 1) number of dots representing a conjunction. N may be zero. I'm not sure of this yet. This fixes at least *3.33. I have not checked everything yet.
 
-%ACTIVEON
 
 $\pmast 3 \pmcdot 33 \pmthm \pmdott p \pmimp q \pmand q \pmimp r \pmdot \pmimp \pmdot p \pmimp r   $
 
@@ -1801,69 +2293,6 @@ $\pmast 5 \pmcdot 75 \pmthm \pmdottt r \pmimp \pmnot q \pmandd p \pmdot \pmiff \
 
 I don't understand W and R's intent in *5.75
 
-% $\pmast 9 \pmcdot 1 \pmthm \pmdott \pmpf{\phi}{x} \pmdot \pmimp \pmdot \pmsome{x} \pmdot \pmpf{\phi}{x}     $
-
-% $\pmast 9 \pmcdot 11 \pmthm \pmdott \pmpf{\phi}{x} \pmor \pmpf{\phi}{y} \pmdot \pmimp \pmdot \pmsome{x} \pmdot \pmpf{\phi}{x}     $
-
-% $\pmast 9 \pmcdot 2 \pmthm \pmdott \pmall{x} \pmdot \pmpf{\phi}{x} \pmdot \pmimp \pmdot \pmpf{\phi}{y}     $
-
-% $\pmast 9 \pmcdot 21 \pmthm \pmdottt \pmall{x} \pmdot \pmpf{\phi}{x} \pmimp \pmpf{\psi}{x} \pmdot \pmimp \pmdott \pmall{x} \pmdot \pmpf{\phi}{x} \pmdot \pmimp \pmdot \pmall{x} \pmdot \pmpf{\psi}{x}       $
-
-% $\pmast 9 \pmcdot 22 \pmthm \pmdottt \pmall{x} \pmdot \pmpf{\phi}{x} \pmimp \pmpf{\psi}{x} \pmdot \pmimp \pmdott \pmsome{x} \pmdot \pmpf{\phi}{x} \pmdot \pmimp \pmdot \pmsome{x} \pmdot \pmpf{\psi}{x}       $
-
-
-
-%ACTIVEOFF
-
-From Landon D. C. Elkind's Paper in Russell: Vol. 43, no. 1, page 44
-
-$\pmast 431 \pmcdot 441 \pmthm \pmdot p \pmor q \pmdot \pmiff \pmdot r \pmimp s$
-
-$\pmast 431 \pmcdot 442 \pmthm \pmdott p \pmdot \pmor \pmdot q \pmiff r \pmdott \pmimp \pmdott s$
-
-$\pmast 431 \pmcdot 443 \pmthm \pmdott p \pmor q \pmdot \pmiff \pmdot r \pmdott \pmimp \pmdott s$
-
-$\pmast 431 \pmcdot 444 \pmthm \pmdott p \pmdott \pmor \pmdott q \pmiff r \pmdot \pmimp \pmdot s$
-
-$\pmast 431 \pmcdot 445 \pmthm \pmdott p \pmdott \pmor \pmdott q \pmdot \pmiff \pmdot r \pmimp s$
-
-From same, page 54
-
-$\pmast 431 \pmcdot 54 \pmthm \pmdott p \pmand q \pmand r \pmand s \pmdott \pmimp \pmdott p \pmand s \pmandd r \pmand q $ 
-
-% check longer prop name
-
-% $\pmast 5 \pmcdot 33 \pmthm \pmdottt pabc \pmand qdef \pmimp rghi \pmdot \pmiff \pmdott pabc \pmandd pabc \pmand qdef \pmdot \pmimp \pmdot rghi$
-
-% Propositions involving quantifiers
-
-% $\pmast 9 \pmcdot 2 \pmthm \pmdott \pmall{x} \pmdot \pmpf{\psi}{x} \pmdot \pmimp \pmdot \pmpf{\psi} {y} $
-
-% $\pmast 9 \pmcdot 21 \pmthm \pmdottt \pmall{x} \pmdot \pmpf{\psi}{x} \pmimp \pmpf{\phi}{x} \pmdot \pmimp \pmdott \pmall{x} \pmdot \pmpf{\psi}{x} \pmdot \pmimp \pmdot \pmall{x} \pmdot \pmpf{\phi}{x} $
-
-% $\pmast 9 \pmcdot 22 \pmthm \pmdottt \pmall{x} \pmdot \pmpf{\psi}{x} \pmimp \pmpf{\phi}{x} \pmdot \pmimp \pmdott \pmsome{x} \pmdot \pmpf{\psi}{x} \pmdot \pmimp \pmdot \pmsome{x} \pmdot \pmpf{\phi}{x} $
-
-% $\pmast 9 \pmcdot 31 \pmthm \pmdottt \pmsome{x} \pmdot \pmpf{\phi}{x} \pmdot \pmor \pmdot \pmsome{x} \pmdot \pmpf{\phi}{x} \pmdott \pmimp \pmdot \pmsome{x} \pmdot \pmpf{\phi}{x}$
-
-% $\pmast 9 \pmcdot 401 \pmthm \pmdotttt p \pmdott \pmor \pmdott q \pmdot \pmor \pmdot \pmsome{x} \pmdot \pmpf{\psi}{x} \pmdottt \pmimp \pmdottt q \pmdott \pmor \pmdott p \pmdot \pmor \pmdot \pmsome{x} \pmdot \pmpf{\psi}{x} $
-
-% $\pmast 10 \pmcdot 35 \pmthm \pmdottt \pmsome{x} \pmdot p \pmand \pmpf{\psi}{x} \pmdot \pmiff \pmdott p \pmandd \pmsome{x} \pmdot  \pmpf{\psi}{x} $ 
-
-% $\pmast 11 \pmcdot 2 \pmthm \pmdott \pmall{x,y} \pmdot \pmpf{\phi}{[x,y]} \pmdot \pmiff \pmdot \pmall{y,x} \pmdot \pmpf{\phi}{[x,y]}$
-
-% One Step in proof of 11.55
-% I wanted example of 2 adjacent quantifiers - hard to find.
-
-% $\pmast 11 \pmcdot 551 \pmthm \pmdottt \pmall{x} \pmdottt \pmsome{y} \pmdot \pmpf{\psi}{x} \pmand \pmpf{\phi}{[x,y]} \pmdot \pmiff \pmdott \pmpf{\psi}{x} \pmandd \pmsome{y} \pmdot \pmpf{\phi}{[x,y]} $
-
-% From same, page 46
-
-
-% $\pmast 431 \pmcdot46 \pmthm \pmdott \pmall{x} \pmdot \pmpf{\psi}{x} \pmand \pmpf{\phi}{x} \pmdot \pmimp \pmdot \pmall{x} \pmdot \pmpf{\psi}{x}$
-
-% Other Tests
-
-% $\pmast 99 \pmcdot 99 \pmthm \pmdottt \pmnot \pmsome{x} \pmdott \pmnot \pmpf{\psi}{x} \pmdot \pmimp \pmdot \pmall{x} \pmdot \pmnot \pmpf{\psi}{x} $
-
-
 \end{document}
+
+

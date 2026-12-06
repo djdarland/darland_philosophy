@@ -1,0 +1,583 @@
+55c55,57
+< *       DJD :(START) added - line numbers 1 large uniil 
+---
+> *       DJD :(START) added - line numbers 1 large uniil
+> *  11/6/2026 DJD - changed "#" to "!" and "&" to "@" bexause of using LaTeX
+> *
+88c90,91
+< 	page_out =
+---
+> 	text_out = 
+> *	page_out =
+95,98c98,105
+< 	page_out = center(heading)
+< 	page_out =
+< 	page_out = DUPL(' ',spaces) ths_num
+< 	page_out = DUPL(' ',spaces) date_pm
+---
+> 	text_out = center(heading)
+> *	page_out = center(heading)
+> 	text_out =
+> *	page_out =
+> 	text_out = DUPL(' ',spaces) ths_num
+> *	page_out = DUPL(' ',spaces) ths_num
+> 	text_out = DUPL(' ',spaces) date_pm
+> *	page_out = DUPL(' ',spaces) date_pm
+126,127c133,134
+< 	string POS(0) 'C' = '#'
+< 	string POS(0) 'E' = '#'
+---
+> 	string POS(0) 'C' = '!'
+> 	string POS(0) 'E' = '!'
+132c139
+< 	ch NOTANY('#NCAKE')   	       	       	:F(F7.2)
+---
+> 	ch NOTANY('!NCAKE')   	       	       	:F(F7.2)
+145,146c152,153
+< F7.4	ch '#'	     	    	     	 	:F(FRETURN)
+< 	implication = REVERSE(stack[2]) '#' REVERSE(stack[1])
+---
+> F7.4	ch '!'	     	    	     	 	:F(FRETURN)
+> 	implication = REVERSE(stack[2]) '!' REVERSE(stack[1])
+187,190c194,197
+< 	page_out =
+< 	page_out = center(heading)
+< 	page_out =
+< 	page_out = DUPL(' ',spaces) ths_num '(CONT.)'
+---
+> 	text_out = center(heading)
+> *	page_out = center(heading)
+> 	text_out = DUPL(' ',spaces) ths_num '(CONT.)'
+> *	page_out = DUPL(' ',spaces) ths_num '(CONT.)'
+196a204,207
+> 	PROOFON = 0
+> 	DEFINE('initio()','INITIO1')
+> 	DEFINE('MYINPUT()DJD_INPUT','MYINPUT_LAB')
+> 	DEFINE('TESTON(linein)','TESTON_LAB')
+241c252
+< 	multi_line_pf_mark = '&'
+---
+> 	multi_line_pf_mark = '@'
+243,244c254,255
+< 	digit = SPAN('()#*.0123456789')
+< 	digit_sp = SPAN(' ()#.0123456789')
+---
+> 	digit = SPAN('()!*.0123456789')
+> 	digit_sp = SPAN(' ()!.0123456789')
+280,282c291,294
+< T1	title_page = center(INPUT)
+< 	title_page 'END_OF_TITLE'			:S(T2)
+< 	page_out = title_page				:(T1)
+---
+> T1	title_page = center(MYINPUT())
+> 	title_page 'END-OF-TITLE'			:S(T2)
+> 	page_out = title_page			
+> 	text_out = title_page				:(T1)
+293c305
+< 	heading = center(INPUT)
+---
+> 	heading = center(MYINPUT())
+318c330
+< READ4	proof = INPUT				:F(TABLE_DJD)
+---
+> READ4	proof = MYINPUT()				:F(TABLE_DJD)
+320a333
+> 	text_out = proof			
+330c343
+< 	pf_line[pf_line_num] = INPUT
+---
+> 	pf_line[pf_line_num] = MYINPUT()
+332c345
+< READ2	thesis = INPUT				:F(ERROR1)
+---
+> READ2	thesis = MYINPUT()				:F(ERROR1)
+364c377,378
+< 	page_out = thm_num ' ' theorem[thm_num] ' ' name[thm_num]
+---
+> 	text_out = thm_num ' ' theorem[thm_num] ' ' name[thm_num]
+> 	page_out = thm_num ' ' theorem[thm_num] ' ' name[thm_num]  "\\"
+368c382,383
+< 	page_out = 'PROOF ABBREVIATION'
+---
+> 	text_out = 'PROOF ABBREVIATION'
+> 	page_out = 'PROOF ABBREVIATION\\'
+371c386,387
+< 	page_out = pf_line[pf_line_num]
+---
+> 	text_out = pf_line[pf_line_num]
+> 	page_out = pf_line[pf_line_num] "\\"
+376c392,393
+< 	page_out = 'PROOF'
+---
+> 	text_out = 'PROOF'
+> 	page_out = 'PROOF\\'
+400c417,418
+< 	page_out = ax_num ' ' theorem[ax_num] ' Pp. ' name[ax_num]
+---
+> 	text_out = ax_num ' ' theorem[ax_num] ' Pp. ' name[ax_num]
+> 	page_out = ax_num ' ' theorem[ax_num] ' Pp. ' name[ax_num]  "\\"
+417c435,436
+< 	page_out = def_num ' ' theorem[def_num] ' Df. ' name[def_num]
+---
+> 	text_out = def_num ' ' theorem[def_num] ' Df. ' name[def_num]
+> 	page_out = def_num ' ' theorem[def_num] ' Df. ' name[def_num]  "\\"
+422c441
+< *	Note that '#' is an end of text marker.
+---
+> *	Note that '!' is an end of text marker.
+425,429c444,450
+< INF.1	thesis	'#'					:S(INF.2)
+< 	page_out = thesis
+< 	thesis = INPUT					:(INF.1)
+< INF.2	thesis '#' = ' Pp.'
+< 	page_out = thesis
+---
+> INF.1	thesis	'!'					:S(INF.2)
+> 	text_out = thesis
+> 	page_out = thesis  "\\"
+> 	thesis = MYINPUT()					:(INF.1)
+> INF.2	thesis '!' = ' Pp.'
+> 	text_out = thesis
+> 	page_out = thesis  "\\"
+484c505
+< 	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+---
+> 	text_out = DUPL(' ',just) sp(line_num) line[line_num]
+485a507,508
+> 	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+> +	       '   ' thm_num '   ' name[thm_num] "\\"
+487c510,511
+< 	page_out = DUPL(' ',just + 6) part[part_num]
+---
+> 	text_out = DUPL(' ',just + 6) part[part_num]
+> 	page_out = DUPL(' ',just + 6) part[part_num] "\\"
+492c516,517
+< 	page_out = sp(int_line_num) sp(line_num) line[line_num] '    SUB'
+---
+> 	text_out = sp(int_line_num) sp(line_num) line[line_num] '    SUB'
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num] '    SUB'  "\\"
+519c544
+< 	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+---
+> 	text_out = DUPL(' ',just) sp(line_num) line[line_num]
+520a546,547
+> 	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+> +	       '   ' thm_num '   ' name[thm_num] "\\"
+525c552,553
+< 	page_out = DUPL(' ',just + 6) temp
+---
+> 	text_out = DUPL(' ',just + 6) temp
+> 	page_out = DUPL(' ',just + 6) temp  "\\"
+529c557,558
+< 	page_out = DUPL(' ',just) sp(line_num) line[line_num]
+---
+> 	text_out = DUPL(' ',just) sp(line_num) line[line_num]
+> 	page_out = DUPL(' ',just) sp(line_num) line[line_num] "\\"
+538,541c567,570
+< *	PAGE_OUT = 'line[ant_num] =' line[ant_num]
+< *	PAGE_OUT = 'ant_num = ' ant_num
+< * LMP3	PAGE_OUT = 'line[imp_num] =' line[imp_num]
+< *	PAGE_OUT = 'imp_num = ' imp_num
+---
+> *	TEXT_OUT = PAGE_OUT = 'line[ant_num] =' line[ant_num]
+> *	TEXT_OUT = PAGE_OUT = 'ant_num = ' ant_num
+> * LMP3	TEXT_OUT = PAGE_OUT = 'line[imp_num] =' line[imp_num]
+> *	TEXT_OUT = PAGE_OUT = 'imp_num = ' imp_num
+549c578
+< *	PAGE_OUT = 'CONCLUSION = ' conclusion
+---
+> *	TEXT_OUT = PAGE_OUT = 'CONCLUSION = ' conclusion "\\"
+556,557c585,586
+< 	line[line_num] '#' line[ant_num] =			:F(ERROR5)
+< LMP6	page_out = sp(int_line_num) sp(line_num) line[line_num]
+---
+> 	line[line_num] '!' line[ant_num] =			:F(ERROR5)
+> LMP6	text_out = sp(int_line_num) sp(line_num) line[line_num]
+558a588,589
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+> +	       '   MP: ' imp_num ', ' ant_num "\\"
+567c598
+< 	page_out = DUPL(' ',just + 6) temp ' Df. ' def_num
+---
+> 	text_out = DUPL(' ',just + 6) temp ' Df. ' def_num
+568a600,601
+> 	page_out = DUPL(' ',just + 6) temp ' Df. ' def_num
+> +	       '   ' name[def_num] "\\"
+584,585c617,620
+< 	  page_out = DUPL(' ',just + 9) part[part_num]
+< 	  page_out = DUPL(' ',just + 6) temp ' Df.'
+---
+> 	  text_out = DUPL(' ',just + 9) part[part_num]
+> 	  page_out = DUPL(' ',just + 9) part[part_num] "\\"
+> 	  text_out = DUPL(' ',just + 6) temp ' Df.'
+> 	  page_out = DUPL(' ',just + 6) temp ' Df.' "\\"
+599c634
+< *	Use '#' to mark the places we don't want to touch.
+---
+> *	Use '!' to mark the places we don't want to touch.
+603c638
+< 	line[line_num]	rhs = '#'				:F(ERROR3)
+---
+> 	line[line_num]	rhs = '!'				:F(ERROR3)
+606,607c641,642
+< LREP5	line[line_num] '#' = rhs				:S(LREP5)
+< 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+---
+> LREP5	line[line_num] '!' = rhs				:S(LREP5)
+> 	text_out = sp(int_line_num) sp(line_num) line[line_num]
+608a644,645
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+> +	       '   REP ' spot "\\"
+620c657
+< 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+---
+> 	text_out = sp(int_line_num) sp(line_num) line[line_num]
+622a660,662
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+> +	       '   ' part[part_num] '   '
+> +	       name[part[part_num]] "\\"
+631c671
+< 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+---
+> 	text_out = sp(int_line_num) sp(line_num) line[line_num]
+632a673,674
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+> +	       '   ASSUMP'  "\\"
+656,657c698,699
+< 	thm1 BREAK('#') . ant1 '#' REM . cons1
+< 	thm2 BREAK('#') . ant2 '#' REM . cons2
+---
+> 	thm1 BREAK('!') . ant1 '!' REM . cons1
+> 	thm2 BREAK('!') . ant2 '!' REM . cons2
+662c704
+< SYLL7   page_out = sp(int_line_num) sp(line_num) line[line_num]
+---
+> SYLL7   text_out = sp(int_line_num) sp(line_num) line[line_num]
+663a706,707
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num]
+> +	       '   SYLL: ' num_thm1 ', ' num_thm2 "\\"
+678c722
+<  	page_out = DUPL(' ',just + 6) lhs ' ' thm_num_lhs ' : '
+---
+>  	text_out = DUPL(' ',just + 6) lhs ' ' thm_num_lhs ' : '
+679a724,725
+>  	page_out = DUPL(' ',just + 6) lhs ' ' thm_num_lhs ' : '
+> +	       rhs ' ' thm_num_rhs "\\"
+695,696c741,744
+< 	     page_out = DUPL(' ',just + 9) sub_lhs ' : ' sub_rhs
+< 	     page_out = DUPL(' ',just + 6) lhs ' : ' rhs
+---
+> 	     text_out = DUPL(' ',just + 9) sub_lhs ' : ' sub_rhs
+> 	     page_out = DUPL(' ',just + 9) sub_lhs ' : ' sub_rhs  "\\"
+> 	     text_out = DUPL(' ',just + 6) lhs ' : ' rhs
+> 	     page_out = DUPL(' ',just + 6) lhs ' : ' rhs "\\"
+701,702c749,750
+< 	   lhs BREAK('#') . ant_lhs '#' REM . cons_lhs :F(ERROR9)
+< 	   rhs BREAK('#') . ant_rhs '#' REM . cons_rhs :F(ERROR9)
+---
+> 	   lhs BREAK('!') . ant_lhs '!' REM . cons_lhs :F(ERROR9)
+> 	   rhs BREAK('!') . ant_rhs '!' REM . cons_rhs :F(ERROR9)
+709c757,758
+< SE4	   page_out = sp(int_line_num) sp(line_num) line[line_num] '   SE'
+---
+> SE4	   text_out = sp(int_line_num) sp(line_num) line[line_num] '   SE'
+> 	   page_out = sp(int_line_num) sp(line_num) line[line_num] '   SE' "\\"
+718c767,768
+< 	page_out = DUPL(' ',just + 6) thm '   ' thm_num
+---
+> 	text_out = DUPL(' ',just + 6) thm '   ' thm_num
+> 	page_out = DUPL(' ',just + 6) thm '   ' thm_num "\\"
+725c775,776
+< 	  page_out = DUPL(' ',just + 9) s1
+---
+> 	  text_out = DUPL(' ',just + 9) s1
+> 	  page_out = DUPL(' ',just + 9) s1 "\\"
+727c778,779
+< 	  page_out = DUPL(' ',just + 6) thm
+---
+> 	  text_out = DUPL(' ',just + 6) thm
+> 	  page_out = DUPL(' ',just + 6) thm "\\"
+730c782
+< 	thm BREAK('#') . s1 '#' REM . s2			    :F(ERROR11)
+---
+> 	thm BREAK('!') . s1 '!' REM . s2			    :F(ERROR11)
+738c790
+< SEE2	  page_out = sp(int_line_num) sp(line_num) 
+---
+> SEE2	  text_out = sp(int_line_num) sp(line_num) 
+739a792,793
+> 	  page_out = sp(int_line_num) sp(line_num) 
+> +	  	 line[line_num] '   SE' "\\"
+766c820
+<         page_out = sp(int_line_num) sp(line_num) line[line_num]
+---
+>         text_out = sp(int_line_num) sp(line_num) line[line_num]
+767a822,823
+>         page_out = sp(int_line_num) sp(line_num) line[line_num]
+> +		       '   *3.03: ' num_thm1 ', ' num_thm2 "\\"
+779c835,836
+< 	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DE'
+---
+> 	text_out = sp(int_line_num) sp(line_num) line[line_num] '   DE'
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DE' "\\"
+783c840
+< 	temp BREAK('#') . s1 '#' REM . s2			:F(ERROR12)
+---
+> 	temp BREAK('!') . s1 '!' REM . s2			:F(ERROR12)
+785c842,843
+< 	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DER'
+---
+> 	text_out = sp(int_line_num) sp(line_num) line[line_num] '   DER'
+> 	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DER' "\\"
+802,807c860,870
+< PROB	page_out = DUPL('*',60)
+< 	page_out = 'The last line of the proof and the thesis'
+< 	page_out = 'which was read in do not agree!'
+< 	page_out = 'The program takes the thesis which was'
+< 	page_out = 'read in to be correct;'
+< 	page_out = thm_num ' ' theorem theorem[thm_num]
+---
+> PROB	text_out = DUPL('*',60)
+> 	page_out = DUPL('*',60)	 "\\"
+> 	text_out = 'which was read in do not agree!'
+> 	page_out = 'which was read in do not agree!' "\\"
+> 	text_out = 'The program takes the thesis which was'
+> 	page_out = 'The program takes the thesis which was' "\\"
+> 	text_out = 'read in to be correct;'
+> 	page_out = 'read in to be correct;' "\\"
+> 	text_out = thm_num ' ' theorem theorem[thm_num]
+> 	page_out = thm_num ' ' theorem theorem[thm_num] "\\"
+> 	text_out = DUPL('*',60)
+823a887,888
+>        text_out = theorems[i,1] DUPL(' ',8 - SIZE(theorems[i,1]))
+> +      	      theorems[i,2] '   ' name[theorems[i,1]]		:F(AEND)
+825c890
+< +      	      theorems[i,2] '   ' name[theorems[i,1]]		:F(END)
+---
+> +      	      theorems[i,2] '   ' name[theorems[i,1]]		:F(AEND)
+828c893
+< TABLE3	theorems[i,1]						:F(END)
+---
+> TABLE3	theorems[i,1]						:F(AEND)
+835a901
+> 	text_out = DUPL('*',60)
+836a903
+> 	text_out = 'READ ERROR'
+837a905
+> 	text_out = 'PROOF IS ' proof
+838a907
+> 	text_out = 'THESIS IS ' thesis
+839a909
+> 	text_out = 'HEADING IS ' heading
+840a911
+> 	text_out = 'ST. NUM IS ' st_num
+844a916
+> 	text_out = DUPL('*',60)
+845a918
+> 	text_out = 'SUBSTITUTION ERROR'
+846a920
+> 	text_out = 'THESIS IS ' thesis
+848c922,924
+< 	page_out = 'P/N ' part_num ' ' part[part_num]
+---
+> 	text_out = 'P/N ' part_num ' ' part[part_num]	
+> 	page_out = 'P/N ' part_num ' ' part[part_num]	
+> 	text_out = 'L/N ' line_num ' ' line[line_num]
+849a926
+> 	text_out = 'ST. NUM IS ' st_num
+853a931
+> 	text_out = DUPL('*',60)
+854a933
+> 	text_out = 'REPLACEMENT ERROR'
+855a935
+> 	text_out = 'P/N ' part_num ' ' part[part_num]
+856a937
+> 	text_out = 'DEF ' def_num ' ' theorem[def_num]
+857a939
+> 	text_out = 'TEMP ' temp	
+858a941
+> 	text_out = 'RHS ' rhs	
+859a943
+> 	text_out = 'LHS ' lhs	
+860a945
+> 	text_out = 'REPLACEMENT SPOT ' replacement_spot	
+861a947
+> 	text_out = 'SPOT ' spot	
+862a949
+> 	text_out = 'ST. NUM IS ' st_num
+864c951
+< 								:(READ)
+---
+> 							:(READ)
+866a954
+> 	text_out = DUPL('*',60)
+867a956
+> 	text_out = 'PLACE ERROR'
+868a958
+> 	text_out = 'L/N ' line_num 
+869a960
+> 	text_out = 'P/N ' part_num
+870a962
+> 	text_out = 'PART ' part[part_num]
+871a964
+> 	text_out = 'ST. NUM IS ' st_num
+875a969
+> 	text_out = DUPL('*',60)
+876a971
+> 	text_out = 'MODUS PONENS ERROR'
+877a973
+> 	text_out = 'ST. NUM IS ' st_num
+879,882c975,982
+< 	page_out = 'IMP_NUM IS ' imp_num 
+< 	page_out = 'LINE[IMP_NUM] IS ' line[imp_num]
+< 	page_out = 'ANT_NUM IS ' ant_num	
+< 	page_out = 'LINE[ANT_NUM] IS ' line[ant_num]
+---
+> 	text_out = 'IMP-NUM IS ' imp_num 
+> 	page_out = 'IMP-NUM IS ' imp_num 
+> 	text_out = 'LINE[IMP-NUM] IS ' line[imp_num]
+> 	page_out = 'LINE[IMP-NUM] IS ' line[imp_num]
+> 	text_out = 'ANT-NUM IS ' ant_num	
+> 	page_out = 'ANT-NUM IS ' ant_num	
+> 	text_out = 'LINE[ANT-NUM] IS ' line[ant_num]
+> 	page_out = 'LINE[ANT-NUM] IS ' line[ant_num]
+885a986
+> 	text_out = DUPL('*',60)
+886a988
+> 	text_out = 'PF LINE OR PART ERROR'
+887a990
+> 	text_out = 'ST. NUM IS ' st_num
+891a995
+> 	text_out = DUPL('*',60)
+892a997
+> 	text_out = 'SYLL ERROR'
+893a999
+> 	text_out = 'THM1 IS ' thm1
+894a1001
+> 	text_out = 'THM2 IS ' thm2
+895a1003
+> 	text_out = 'ST. NUM IS ' st_num
+896a1005
+> 	text_out = 'ANT1 IS ' ant1
+897a1007
+> 	text_out = 'CONS1 IS ' cons1
+898a1009
+> 	text_out = 'ANT2 IS ' ANT2
+899a1011
+> 	text_out = 'CONS2 IS ' cons2
+903a1016
+> 	text_out = DUPL('*',60)
+904a1018
+> 	text_out = 'SE ERROR'
+905a1020
+> 	text_out = 'ST. NUM IS ' st_num
+906a1022
+> 	text_out = 'LINE IS ' LINE[LINE_NUM]
+907a1024
+> 	text_out = 'LINE NUMBER IS ' LINE_NUM
+908a1026
+> 	text_out = 'LHS ' lhs	
+909a1028
+> 	text_out = 'RHS ' rhs	
+913a1033
+> 	text_out = DUPL('*',60)
+914a1035
+> 	text_out = 'SE ERROR'
+915a1037
+> 	text_out = 'PART IS ' part[part_num]
+916a1039
+> 	text_out = 'S1 IS ' s1
+917a1041
+> 	text_out = 'S2 IS ' s2
+918a1043
+> 	text_out = 'LHS ' lhs	
+919a1045
+> 	text_out = 'RHS ' rhs	
+921,922c1047,1051
+< 	page_out = 'SUB_LHS IS ' sub_lhs
+< 	page_out = 'SUB_RHS IS ' sub_rhs
+---
+> 	text_out = 'SUB-LHS IS ' sub_lhs
+> 	page_out = 'SUB-LHS IS ' sub_lhs
+> 	text_out = 'SUB-RHS IS ' sub_rhs
+> 	page_out = 'SUB-RHS IS ' sub_rhs
+> 	text_out = 'ST. NUM IS ' st_num
+926a1056
+> 	text_out = DUPL('*',60)
+927a1058
+> 	text_out = 'CONJ ERROR'
+928a1060
+> 	text_out = 'THM1 IS ' thm1 
+929a1062
+> 	text_out = 'THM2 IS ' thm2 
+930a1064
+> 	text_out = 'ST. NUM IS ' st_num
+934a1069
+> 	text_out = DUPL('*',60)
+935a1071
+> 	text_out = 'SE (EQUIV.) ERROR'
+936a1073
+> 	text_out = 'PART IS ' part[part_num]
+937a1075
+> 	text_out = 'S1 IS ' s1
+938a1077
+> 	text_out = 'S2 IS ' s2
+939a1079
+> 	text_out = 'THM IS ' THM
+940a1081
+> 	text_out = 'ST. NUM IS ' st_num
+944a1086
+> 	text_out = DUPL('*',60)
+945a1088
+> 	text_out = 'DE OR DER ERROR'
+946a1090
+> 	text_out = 'PART IS ' part[part_num]
+947a1092
+> 	text_out = 'S1 IS ' s1
+948a1094
+> 	text_out = 'S2 IS ' s2
+949a1096
+> 	text_out = 'ST. NUM IS ' st_num
+952,957c1099,1107
+< 
+< INITIO1	INPUT('INPUT',5,4096,'data_in00.txt')
+< 	OUTPUT('OUTPUT',6,4096,'data_out00.txt')
+< 	OUTPUT('page_out',7,4096,'page_out00.txt')
+< INITIO2	OUTPUT('debug_out',8,4096,'debug_out00.txt')            :(RETURN)
+< 
+---
+> INITIO1
+> 	INPUT('INPUT',5,4096,'pmdemo_proofs_p.djd.tex')
+> 	OUTPUT('OUTPUT',6,4096,'data_out01.txt')
+> 	OUTPUT('page_out',7,4096,'page_out01.tex')
+> 	OUTPUT('text_out',11,4096,'text_out01.txt')
+> 	OUTPUT('summary_out',9,4096,'summary_out01.txt')
+> 	OUTPUT('process_out',10,4096,'process_out01.txt')
+> 	
+> IN2	OUTPUT('debug_out',8,4096,'debug_out01.txt')            :(RETURN)
+1076c1226,1248
+< 
+---
+> MYINPUT_LAB  DJD_INPUT = INPUT :F(FRETURN)
+> * Always echo
+> * Check to turn on or off
+> 
+> 	     DJD_INPUT "\end{document}" :S(MYINPUT_LAB)
+>               TESTON(DJD_INPUT)
+> 	     page_out =LT(PROOFON, 1) DJD_INPUT
+>   	     GT(PROOFON , 0)      :F(MYINPUT_LAB)
+> 	     DJD_INPUT "%" :S(MYINPUT_LAB)
+> 	     DJD_INPUT NOTANY(" ") :F(MYINPUT_LAB)
+> 	     process_out = DJD_INPUT
+> 	     MYINPUT = djd_input :(return)
+> * ECHO
+> 
+> 
+> TESTON_LAB
+> 	 debug_out = "TESTON linein = " linein
+> 	linein "%PROOFON"          :F(NEXT_CHK)
+> 	     PROOFON = 1 :(RETURN)
+> NEXT_CHK     linein "%PROOFOFF"	        :F(return)
+> 	     PROOFON = 0 :(RETURN)
+> 	     
+> AEND   PAGE_OUT = "\end{document}"
