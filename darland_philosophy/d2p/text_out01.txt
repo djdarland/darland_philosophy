@@ -18,7 +18,7 @@
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.01
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -26,7 +26,7 @@
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.1
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -34,7 +34,7 @@
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.11
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -49,7 +49,7 @@ for phi and V stand in for psi here, and subsequently.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.2
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -57,7 +57,7 @@ for phi and V stand in for psi here, and subsequently.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.3
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -65,7 +65,7 @@ for phi and V stand in for psi here, and subsequently.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.4
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -73,7 +73,7 @@ for phi and V stand in for psi here, and subsequently.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.4.1
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *1.4.1 CCApqArqCApqAqr 
 
@@ -87,7 +87,7 @@ This is here to make *3.48 work.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.4.2
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *1.4.2 CCAqrAsrCAqrArs 
 
@@ -101,7 +101,7 @@ This is here to make *3.48 work.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.5
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -109,7 +109,7 @@ This is here to make *3.48 work.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.6
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -117,7 +117,7 @@ This is here to make *3.48 work.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.7
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -126,7 +126,7 @@ proposition.  Pp.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.71
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -135,7 +135,7 @@ proposition.  Pp.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.72
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -145,7 +145,7 @@ propositional function.  Pp.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.01
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.01 CCpNpNp (Abs)
 
@@ -164,7 +164,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.02
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.02 CqCpq (Simp)
 
@@ -181,7 +181,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.03
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.03 CCpNqCqNp (Transp)
 
@@ -204,7 +204,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.04
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.04 CCpCqrCqCpr (Comm)
 
@@ -235,7 +235,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.05
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.05 CCqrCCpqCpr (Syll)
 
@@ -256,7 +256,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.06
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.06 CCpqCCqrCpr (Syll)
 
@@ -274,7 +274,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.3
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *1.3 q/p+*2.07 (Add)
 
@@ -286,12 +286,12 @@ PROOF
 
 
 ************************************************************
-PF LINE OR PART ERROR
-ST. NUM IS 218
+PF LINE OR PART ERROR\\
+ST. NUM IS 218\\
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *1.3
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *1.3 q/p+*2.07 (Add)
 
@@ -302,15 +302,15 @@ PROOF
 
 
 ************************************************************
-PF LINE OR PART ERROR
-ST. NUM IS 218
+PF LINE OR PART ERROR\\
+ST. NUM IS 218\\
  This introduces a typographical convention which is
  explained in PM following the demonstration.
 
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.08
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.08 Cpp (Id)
 
@@ -337,7 +337,7 @@ read in to be correct;
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.1
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.1 ANpp 
 
@@ -353,7 +353,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.11
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.11 ApNp 
 
@@ -370,7 +370,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.12
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.12 CpNNp 
 
@@ -389,7 +389,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.13
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.13 ApNNNp 
 
@@ -412,7 +412,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.14
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.14 CNNpp 
 
@@ -434,7 +434,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.15
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.15 CCNpqCNqp 
 
@@ -485,7 +485,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.16
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.16 CCpqCNqNp 
 
@@ -517,7 +517,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.17
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.17 CCNqNpCpq (Transp)
 
@@ -545,7 +545,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.18
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.18 CCNppp 
 
@@ -580,7 +580,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.2
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.2 CpApq 
 
@@ -611,7 +611,7 @@ LINE[ANT-NUM] IS p/q+*p.0v
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.21
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.21 CNpCpq 
 
@@ -627,7 +627,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.24
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.24 CpCNpq 
 
@@ -643,7 +643,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.25
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.25 ApCApqq 
 
@@ -668,7 +668,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.26
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.26 ANpCCpqq 
 
@@ -684,7 +684,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.27
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.27 CpCCpqq 
 
@@ -700,7 +700,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.3
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.3 CApAqrApArq 
 
@@ -718,7 +718,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.32
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.32 CAApqrApAqr 
 
@@ -762,7 +762,7 @@ first and second line should each end with a dot.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.33
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 
 
@@ -774,7 +774,7 @@ This definition is redundant in the notation system used here.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.36
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.36 CCqrCApqArp 
 
@@ -805,7 +805,7 @@ This should also be called SUM.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.37
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.37 CCqrCAqpApr 
 
@@ -836,7 +836,7 @@ This should also be called SUM.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.38
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.38 CCqrCAqpArp 
 
@@ -876,7 +876,7 @@ Note RE will not work
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.4
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.4 CApApqApq 
 
@@ -912,7 +912,7 @@ LINE[ANT-NUM] IS CAAppqApq
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.41
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.41 CAqApqApq 
 
@@ -942,7 +942,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.42
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.42 CANpCpqCpq 
 
@@ -960,7 +960,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.43
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.43 CCpCpqCpq 
 
@@ -976,7 +976,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.45
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.45 CNApqNp 
 
@@ -992,7 +992,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.46
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.46 CNApqNq 
 
@@ -1016,7 +1016,7 @@ LINE[ANT-NUM] IS q/p+*2.07
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.47
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.47 CNApqANpq 
 
@@ -1038,7 +1038,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.48
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.48 CNApqApNq 
 
@@ -1068,7 +1068,7 @@ LINE[ANT-NUM] IS Nq/p+*Nq.0v
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.49
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.49 CNApqANpNq 
 
@@ -1090,7 +1090,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.5
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.5 CNCpqCNpq 
 
@@ -1110,7 +1110,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.51
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.51 CNCpqCpNq 
 
@@ -1130,7 +1130,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.52
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.52 CNCpqCNpNq 
 
@@ -1150,7 +1150,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.521
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.521 CNCpqCqp 
 
@@ -1176,7 +1176,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.53
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.53 CApqCNpq 
 
@@ -1199,7 +1199,7 @@ This shortens the *2.25 paradigm.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.54
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.54 CCNpqApq 
 
@@ -1219,7 +1219,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.55
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.55 CNpCApqq 
 
@@ -1235,7 +1235,7 @@ PROOF
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.56
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.56 CNqCApqp 
 
@@ -1260,7 +1260,7 @@ commuted is not at the beginning or at the end.
                                  PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 
                                                   *2.6
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *2.6 CCNpqCCpqq 
 
@@ -1290,7 +1290,7 @@ PROOF
                        SUMMARY OF THEOREMS AND DEFINITIONS
 
                                                    
-                                                  12/06/2026 15:34:59
+                                                  12/06/2026 16:20:50
 
 *1.01   Cpq=ANpq   
 *1.2    CAppp   (Taut)

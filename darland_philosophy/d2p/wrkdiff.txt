@@ -71,7 +71,7 @@
 ---
 > T1	title_page = center(MYINPUT())
 > 	title_page 'END-OF-TITLE'			:S(T2)
-> 	page_out = title_page			
+> 	page_out = title_page "\\"			
 > 	text_out = title_page				:(T1)
 293c305
 < 	heading = center(INPUT)
@@ -329,13 +329,14 @@
 ---
 > 	text_out = sp(int_line_num) sp(line_num) line[line_num] '   DER'
 > 	page_out = sp(int_line_num) sp(line_num) line[line_num] '   DER' "\\"
-802,807c860,870
+802,808c860,871
 < PROB	page_out = DUPL('*',60)
 < 	page_out = 'The last line of the proof and the thesis'
 < 	page_out = 'which was read in do not agree!'
 < 	page_out = 'The program takes the thesis which was'
 < 	page_out = 'read in to be correct;'
 < 	page_out = thm_num ' ' theorem theorem[thm_num]
+< 	page_out = DUPL('*',60)
 ---
 > PROB	text_out = DUPL('*',60)
 > 	page_out = DUPL('*',60)	 "\\"
@@ -348,6 +349,7 @@
 > 	text_out = thm_num ' ' theorem theorem[thm_num]
 > 	page_out = thm_num ' ' theorem theorem[thm_num] "\\"
 > 	text_out = DUPL('*',60)
+> 	page_out = DUPL('*',60) "\\"
 823a887,888
 >        text_out = theorems[i,1] DUPL(' ',8 - SIZE(theorems[i,1]))
 > +      	      theorems[i,2] '   ' name[theorems[i,1]]		:F(AEND)
@@ -359,185 +361,278 @@
 < TABLE3	theorems[i,1]						:F(END)
 ---
 > TABLE3	theorems[i,1]						:F(AEND)
-835a901
-> 	text_out = DUPL('*',60)
-836a903
-> 	text_out = 'READ ERROR'
-837a905
-> 	text_out = 'PROOF IS ' proof
-838a907
-> 	text_out = 'THESIS IS ' thesis
-839a909
-> 	text_out = 'HEADING IS ' heading
-840a911
-> 	text_out = 'ST. NUM IS ' st_num
-844a916
-> 	text_out = DUPL('*',60)
-845a918
-> 	text_out = 'SUBSTITUTION ERROR'
-846a920
-> 	text_out = 'THESIS IS ' thesis
-848c922,924
-< 	page_out = 'P/N ' part_num ' ' part[part_num]
+836,841c901,912
+< 	page_out = DUPL('*',60)
+< 	page_out = 'READ ERROR'
+< 	page_out = 'PROOF IS ' proof
+< 	page_out = 'THESIS IS ' thesis
+< 	page_out = 'HEADING IS ' heading
+< 	page_out = 'ST. NUM IS ' st_num
 ---
-> 	text_out = 'P/N ' part_num ' ' part[part_num]	
-> 	page_out = 'P/N ' part_num ' ' part[part_num]	
-> 	text_out = 'L/N ' line_num ' ' line[line_num]
-849a926
-> 	text_out = 'ST. NUM IS ' st_num
-853a931
 > 	text_out = DUPL('*',60)
-854a933
-> 	text_out = 'REPLACEMENT ERROR'
-855a935
-> 	text_out = 'P/N ' part_num ' ' part[part_num]
-856a937
-> 	text_out = 'DEF ' def_num ' ' theorem[def_num]
-857a939
-> 	text_out = 'TEMP ' temp	
-858a941
-> 	text_out = 'RHS ' rhs	
-859a943
-> 	text_out = 'LHS ' lhs	
-860a945
-> 	text_out = 'REPLACEMENT SPOT ' replacement_spot	
-861a947
-> 	text_out = 'SPOT ' spot	
-862a949
+> 	page_out = DUPL('*',60)  "\\"
+> 	text_out = 'READ ERROR'
+> 	page_out = 'READ ERROR' "\\"
+> 	text_out = 'PROOF IS ' proof
+> 	page_out = 'PROOF IS ' proof "\\"
+> 	text_out = 'THESIS IS ' thesis
+> 	page_out = 'THESIS IS ' thesis "\\"
+> 	text_out = 'HEADING IS ' heading
+> 	page_out = 'HEADING IS ' heading "\\"
 > 	text_out = 'ST. NUM IS ' st_num
-864c951
+> 	page_out = 'ST. NUM IS ' st_num "\\"
+845,850c916,927
+< 	page_out = DUPL('*',60)
+< 	page_out = 'SUBSTITUTION ERROR'
+< 	page_out = 'THESIS IS ' thesis
+< 	page_out = 'P/N ' part_num ' ' part[part_num]
+< 	page_out = 'L/N ' line_num ' ' line[line_num]
+< 	page_out = 'ST. NUM IS ' st_num
+---
+> 	text_out = DUPL('*',60)
+> 	page_out = DUPL('*',60) "\\"
+> 	text_out = 'SUBSTITUTION ERROR'
+> 	page_out = 'SUBSTITUTION ERROR'  "\\"
+> 	text_out = 'THESIS IS ' thesis
+> 	page_out = 'THESIS IS ' thesis "\\"
+> 	text_out = 'P/N ' part_num ' ' part[part_num]	
+> 	page_out = 'P/N ' part_num ' ' part[part_num]  "\\"	
+> 	text_out = 'L/N ' line_num ' ' line[line_num]
+> 	page_out = 'L/N ' line_num ' ' line[line_num] "\\"
+> 	text_out = 'ST. NUM IS ' st_num
+> 	page_out = 'ST. NUM IS ' st_num "\\"
+854,864c931,951
+< 	page_out = DUPL('*',60)
+< 	page_out = 'REPLACEMENT ERROR'
+< 	page_out = 'P/N ' part_num ' ' part[part_num]
+< 	page_out = 'DEF ' def_num ' ' theorem[def_num]
+< 	page_out = 'TEMP ' temp	
+< 	page_out = 'RHS ' rhs	
+< 	page_out = 'LHS ' lhs	
+< 	page_out = 'REPLACEMENT SPOT ' replacement_spot	
+< 	page_out = 'SPOT ' spot	
+< 	page_out = 'ST. NUM IS ' st_num
 < 								:(READ)
 ---
+> 	text_out = DUPL('*',60)
+> 	page_out = DUPL('*',60) "\\"
+> 	text_out = 'REPLACEMENT ERROR'
+> 	page_out = 'REPLACEMENT ERROR' "\\"
+> 	text_out = 'P/N ' part_num ' ' part[part_num]
+> 	page_out = 'P/N ' part_num ' ' part[part_num] "\\"
+> 	text_out = 'DEF ' def_num ' ' theorem[def_num]
+> 	page_out = 'DEF ' def_num ' ' theorem[def_num] "\\"
+> 	text_out = 'TEMP ' temp	
+> 	page_out = 'TEMP ' temp	 "\\"
+> 	text_out = 'RHS ' rhs	
+> 	page_out = 'RHS ' rhs	 "\\"
+> 	text_out = 'LHS ' lhs	
+> 	page_out = 'LHS ' lhs	 "\\"
+> 	text_out = 'REPLACEMENT SPOT ' replacement_spot	
+> 	page_out = 'REPLACEMENT SPOT ' replacement_spot "\\"	
+> 	text_out = 'SPOT ' spot	
+> 	page_out = 'SPOT ' spot	 "\\"
+> 	text_out = 'ST. NUM IS ' st_num
+> 	page_out = 'ST. NUM IS ' st_num "\\"
 > 							:(READ)
-866a954
+867,872c954,965
+< 	page_out = DUPL('*',60)
+< 	page_out = 'PLACE ERROR'
+< 	page_out = 'L/N ' line_num 
+< 	page_out = 'P/N ' part_num
+< 	page_out = 'PART ' part[part_num]
+< 	page_out = 'ST. NUM IS ' st_num
+---
 > 	text_out = DUPL('*',60)
-867a956
+> 	page_out = DUPL('*',60) "\\"
 > 	text_out = 'PLACE ERROR'
-868a958
+> 	page_out = 'PLACE ERROR' "\\"
 > 	text_out = 'L/N ' line_num 
-869a960
+> 	page_out = 'L/N ' line_num  "\\"
 > 	text_out = 'P/N ' part_num
-870a962
+> 	page_out = 'P/N ' part_num "\\"
 > 	text_out = 'PART ' part[part_num]
-871a964
+> 	page_out = 'PART ' part[part_num] "\\"
 > 	text_out = 'ST. NUM IS ' st_num
-875a969
-> 	text_out = DUPL('*',60)
-876a971
-> 	text_out = 'MODUS PONENS ERROR'
-877a973
-> 	text_out = 'ST. NUM IS ' st_num
-879,882c975,982
+> 	page_out = 'ST. NUM IS ' st_num "\\"
+876,882c969,982
+< 	page_out = DUPL('*',60)
+< 	page_out = 'MODUS PONENS ERROR'
+< 	page_out = 'ST. NUM IS ' st_num
 < 	page_out = 'IMP_NUM IS ' imp_num 
 < 	page_out = 'LINE[IMP_NUM] IS ' line[imp_num]
 < 	page_out = 'ANT_NUM IS ' ant_num	
 < 	page_out = 'LINE[ANT_NUM] IS ' line[ant_num]
 ---
+> 	text_out = DUPL('*',60)
+> 	page_out = DUPL('*',60)  "\\"
+> 	text_out = 'MODUS PONENS ERROR'
+> 	page_out = 'MODUS PONENS ERROR' "\\"
+> 	text_out = 'ST. NUM IS ' st_num
+> 	page_out = 'ST. NUM IS ' st_num "\\"
 > 	text_out = 'IMP-NUM IS ' imp_num 
-> 	page_out = 'IMP-NUM IS ' imp_num 
+> 	page_out = 'IMP-NUM IS ' imp_num  "\\"
 > 	text_out = 'LINE[IMP-NUM] IS ' line[imp_num]
-> 	page_out = 'LINE[IMP-NUM] IS ' line[imp_num]
+> 	page_out = 'LINE[IMP-NUM] IS ' line[imp_num] "\\"
 > 	text_out = 'ANT-NUM IS ' ant_num	
-> 	page_out = 'ANT-NUM IS ' ant_num	
+> 	page_out = 'ANT-NUM IS ' ant_num	 "\\"
 > 	text_out = 'LINE[ANT-NUM] IS ' line[ant_num]
-> 	page_out = 'LINE[ANT-NUM] IS ' line[ant_num]
-885a986
+> 	page_out = 'LINE[ANT-NUM] IS ' line[ant_num] "\\"
+886c986,988
+< 	page_out = DUPL('*',60)
+---
 > 	text_out = DUPL('*',60)
-886a988
-> 	text_out = 'PF LINE OR PART ERROR'
-887a990
-> 	text_out = 'ST. NUM IS ' st_num
-891a995
+> 	page_out = DUPL('*',60) "\\"
+> 	text_out = 'PF LINE OR PART ERROR' "\\"
+888c990,991
+< 	page_out = 'ST. NUM IS ' st_num
+---
+> 	text_out = 'ST. NUM IS ' st_num "\\"
+> 	page_out = 'ST. NUM IS ' st_num "\\"
+892,900c995,1012
+< 	page_out = DUPL('*',60)
+< 	page_out = 'SYLL ERROR'
+< 	page_out = 'THM1 IS ' thm1
+< 	page_out = 'THM2 IS ' thm2
+< 	page_out = 'ST. NUM IS ' st_num
+< 	page_out = 'ANT1 IS ' ant1
+< 	page_out = 'CONS1 IS ' cons1
+< 	page_out = 'ANT2 IS ' ANT2
+< 	page_out = 'CONS2 IS ' cons2
+---
 > 	text_out = DUPL('*',60)
-892a997
+> 	page_out = DUPL('*',60) "\\"
 > 	text_out = 'SYLL ERROR'
-893a999
+> 	page_out = 'SYLL ERROR' "\\"
 > 	text_out = 'THM1 IS ' thm1
-894a1001
+> 	page_out = 'THM1 IS ' thm1 "\\"
 > 	text_out = 'THM2 IS ' thm2
-895a1003
+> 	page_out = 'THM2 IS ' thm2 "\\"
 > 	text_out = 'ST. NUM IS ' st_num
-896a1005
+> 	page_out = 'ST. NUM IS ' st_num "\\"
 > 	text_out = 'ANT1 IS ' ant1
-897a1007
+> 	page_out = 'ANT1 IS ' ant1 "\\"
 > 	text_out = 'CONS1 IS ' cons1
-898a1009
+> 	page_out = 'CONS1 IS ' cons1 "\\"
 > 	text_out = 'ANT2 IS ' ANT2
-899a1011
+> 	page_out = 'ANT2 IS ' ANT2 "\\"
 > 	text_out = 'CONS2 IS ' cons2
-903a1016
+> 	page_out = 'CONS2 IS ' cons2 "\\"
+904,910c1016,1029
+< 	page_out = DUPL('*',60)
+< 	page_out = 'SE ERROR'
+< 	page_out = 'ST. NUM IS ' st_num
+< 	page_out = 'LINE IS ' LINE[LINE_NUM]
+< 	page_out = 'LINE NUMBER IS ' LINE_NUM
+< 	page_out = 'LHS ' lhs	
+< 	page_out = 'RHS ' rhs	
+---
 > 	text_out = DUPL('*',60)
-904a1018
+> 	page_out = DUPL('*',60) "\\"
 > 	text_out = 'SE ERROR'
-905a1020
+> 	page_out = 'SE ERROR' "\\"
 > 	text_out = 'ST. NUM IS ' st_num
-906a1022
+> 	page_out = 'ST. NUM IS ' st_num  "\\"
 > 	text_out = 'LINE IS ' LINE[LINE_NUM]
-907a1024
+> 	page_out = 'LINE IS ' LINE[LINE_NUM] "\\"
 > 	text_out = 'LINE NUMBER IS ' LINE_NUM
-908a1026
+> 	page_out = 'LINE NUMBER IS ' LINE_NUM "\\"
 > 	text_out = 'LHS ' lhs	
-909a1028
+> 	page_out = 'LHS ' lhs "\\"	
 > 	text_out = 'RHS ' rhs	
-913a1033
+> 	page_out = 'RHS ' rhs "\\"	
+914,915c1033,1037
+< 	page_out = DUPL('*',60)
+< 	page_out = 'SE ERROR'
+---
 > 	text_out = DUPL('*',60)
-914a1035
+> 	page_out = DUPL('*',60) "\\"
 > 	text_out = 'SE ERROR'
-915a1037
+> 	page_out = 'SE ERROR' "\\"
 > 	text_out = 'PART IS ' part[part_num]
-916a1039
-> 	text_out = 'S1 IS ' s1
-917a1041
-> 	text_out = 'S2 IS ' s2
-918a1043
-> 	text_out = 'LHS ' lhs	
-919a1045
-> 	text_out = 'RHS ' rhs	
-921,922c1047,1051
+917,923c1039,1052
+< 	page_out = 'S1 IS ' s1
+< 	page_out = 'S2 IS ' s2
+< 	page_out = 'LHS ' lhs	
+< 	page_out = 'RHS ' rhs	
 < 	page_out = 'SUB_LHS IS ' sub_lhs
 < 	page_out = 'SUB_RHS IS ' sub_rhs
+< 	page_out = 'ST. NUM IS ' st_num
 ---
+> 	text_out = 'S1 IS ' s1
+> 	page_out = 'S1 IS ' s1 "\\"
+> 	text_out = 'S2 IS ' s2
+> 	page_out = 'S2 IS ' s2 "\\"
+> 	text_out = 'LHS ' lhs	
+> 	page_out = 'LHS ' lhs "\\"	
+> 	text_out = 'RHS ' rhs	
+> 	page_out = 'RHS ' rhs "\\"	
 > 	text_out = 'SUB-LHS IS ' sub_lhs
-> 	page_out = 'SUB-LHS IS ' sub_lhs
+> 	page_out = 'SUB-LHS IS ' sub_lhs "\\"
 > 	text_out = 'SUB-RHS IS ' sub_rhs
-> 	page_out = 'SUB-RHS IS ' sub_rhs
+> 	page_out = 'SUB-RHS IS ' sub_rhs "\\"
 > 	text_out = 'ST. NUM IS ' st_num
-926a1056
+> 	page_out = 'ST. NUM IS ' st_num "\\"
+927,931c1056,1065
+< 	page_out = DUPL('*',60)
+< 	page_out = 'CONJ ERROR'
+< 	page_out = 'THM1 IS ' thm1 
+< 	page_out = 'THM2 IS ' thm2 
+< 	page_out = 'ST. NUM IS ' st_num
+---
 > 	text_out = DUPL('*',60)
-927a1058
+> 	page_out = DUPL('*',60) "\\"
 > 	text_out = 'CONJ ERROR'
-928a1060
+> 	page_out = 'CONJ ERROR' "\\"
 > 	text_out = 'THM1 IS ' thm1 
-929a1062
+> 	page_out = 'THM1 IS ' thm1  "\\"
 > 	text_out = 'THM2 IS ' thm2 
-930a1064
+> 	page_out = 'THM2 IS ' thm2  "\\"
 > 	text_out = 'ST. NUM IS ' st_num
-934a1069
+> 	page_out = 'ST. NUM IS ' st_num "\\"
+935,941c1069,1082
+< 	page_out = DUPL('*',60)
+< 	page_out = 'SE (EQUIV.) ERROR'
+< 	page_out = 'PART IS ' part[part_num]
+< 	page_out = 'S1 IS ' s1
+< 	page_out = 'S2 IS ' s2
+< 	page_out = 'THM IS ' THM
+< 	page_out = 'ST. NUM IS ' st_num
+---
 > 	text_out = DUPL('*',60)
-935a1071
+> 	page_out = DUPL('*',60) "\\"
 > 	text_out = 'SE (EQUIV.) ERROR'
-936a1073
+> 	page_out = 'SE (EQUIV.) ERROR' "\\"
 > 	text_out = 'PART IS ' part[part_num]
-937a1075
+> 	page_out = 'PART IS ' part[part_num] "\\"
 > 	text_out = 'S1 IS ' s1
-938a1077
+> 	page_out = 'S1 IS ' s1 "\\"
 > 	text_out = 'S2 IS ' s2
-939a1079
+> 	page_out = 'S2 IS ' s2 "\\"
 > 	text_out = 'THM IS ' THM
-940a1081
+> 	page_out = 'THM IS ' THM "\\"
 > 	text_out = 'ST. NUM IS ' st_num
-944a1086
+> 	page_out = 'ST. NUM IS ' st_num "\\"
+945,950c1086,1097
+< 	page_out = DUPL('*',60)
+< 	page_out = 'DE OR DER ERROR'
+< 	page_out = 'PART IS ' part[part_num]
+< 	page_out = 'S1 IS ' s1
+< 	page_out = 'S2 IS ' s2
+< 	page_out = 'ST. NUM IS ' st_num
+---
 > 	text_out = DUPL('*',60)
-945a1088
+> 	page_out = DUPL('*',60) "\\"
 > 	text_out = 'DE OR DER ERROR'
-946a1090
+> 	page_out = 'DE OR DER ERROR' "\\"
 > 	text_out = 'PART IS ' part[part_num]
-947a1092
+> 	page_out = 'PART IS ' part[part_num] "\\"
 > 	text_out = 'S1 IS ' s1
-948a1094
+> 	page_out = 'S1 IS ' s1 "\\"
 > 	text_out = 'S2 IS ' s2
-949a1096
+> 	page_out = 'S2 IS ' s2 "\\"
 > 	text_out = 'ST. NUM IS ' st_num
+> 	page_out = 'ST. NUM IS ' st_num "\\"
 952,957c1099,1107
 < 
 < INITIO1	INPUT('INPUT',5,4096,'data_in00.txt')

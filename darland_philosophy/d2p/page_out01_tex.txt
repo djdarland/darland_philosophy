@@ -753,34 +753,25 @@ For propositions where PM used parentheses, I am entering both the PM version wi
 
 
 
-                           	Principia Mathematica Data
-                           	PROGRAM BY Dan J. O'Leary
-                      	Copyright (c) 1982 Daniel J. O'Leary
-                            	Re-entered with changes
-                              	by Dennis J. Darland
-                          Copyright (C) 2017 Dennis J. Darland
-            This file is part of Dan J. O'Leary's proof checker for PM
-            It is free software: you can redistribute it and/or modify
-       it under the terms of the GNU General Public License as published by
-         the Free Software Foundation, either version 3 of the License, or
-                        (at your option) any later version.
-               It is distributed in the hope that it will be useful,
-          but WITHOUT ANY WARRANTY; without even the implied warranty of
-           MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-                   GNU General Public License for more details.
-         You should have received a copy of the GNU General Public License
-            along with it.  If not, see <http://www.gnu.org/licenses/>.
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.01
-                                                  
+                           	Principia Mathematica Data\\
+                           	PROGRAM BY Dan J. O'Leary\\
+                      	Copyright (c) 1982 Daniel J. O'Leary\\
+                            	Re-entered with changes\\
+                              	by Dennis J. Darland\\
+                          Copyright (C) 2017 Dennis J. Darland\\
+            This file is part of Dan J. O'Leary's proof checker for PM\\
+            It is free software: you can redistribute it and/or modify\\
+       it under the terms of the GNU General Public License as published by\\
+         the Free Software Foundation, either version 3 of the License, or\\
+                        (at your option) any later version.\\
+               It is distributed in the hope that it will be useful,\\
+          but WITHOUT ANY WARRANTY; without even the implied warranty of\\
+           MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\\
+                   GNU General Public License for more details.\\
+         You should have received a copy of the GNU General Public License\\
+            along with it.  If not, see <http://www.gnu.org/licenses/>.\\
 *1.01 Cpq=ANpq Df. \\
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.1
-                                                  
 *1.1 Anything implied by a true elementary proposition is true.  Pp.\\
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.11
-                                                  
 *1.11 When Ux can be asserted, where x is a real variable, and\\
 CUxVx can be asserted, where x is a real variablr, then Vx can\\
 be asserted, where x is a real variable.  Pp.\\
@@ -816,9 +807,6 @@ $\pmast 1 \pmcdot 2 \pmthm  C    A   p   p   p  $
 
 *1.2-  CAppp Taut
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.2
-                                                  
 *1.2 CAppp Pp. (Taut)\\
 %PROOFOFF
 
@@ -839,9 +827,6 @@ $\pmast 1 \pmcdot 3 \pmthm  C   q    A   p   q  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.3
-                                                  
 *1.3 CqApq Pp. (Add)\\
 %PROOFOFF
 
@@ -862,13 +847,7 @@ $\pmast 1 \pmcdot 4 \pmthm  C    A   p   q    A   q   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.4
-                                                  
 *1.4 CApqAqp Pp. (Perm)\\
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.4.1
-                                                  
 *1.4.1 CCApqArqCApqAqr \\
 PROOF ABBREVIATION\\
 *1.4.1+Prop\\
@@ -876,9 +855,6 @@ PROOF\\
  1 CCApqArqCApqAqr   *1.4.1   \\
 
 This is here to make *3.48 work.
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.4.2
-                                                  
 *1.4.2 CCAqrAsrCAqrArs \\
 PROOF ABBREVIATION\\
 *1.4.2+Prop\\
@@ -911,9 +887,6 @@ $\pmast 1 \pmcdot 5 \pmthm  C    A   p    A   q   r    A   q    A   p   r  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.5
-                                                  
 *1.5 CApAqrAqApr Pp. (Assoc)\\
 %PROOFOFF
 
@@ -954,23 +927,11 @@ $\pmast 1 \pmcdot 6 \pmthm  C    C   q   r    C    A   p   q    A   p   r   $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.6
-                                                  
 *1.6 CCqrCApqApr Pp. (Sum)\\
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.7
-                                                  
 *1.7 If p is an elementary proposition, then Np is an elementary\\
 proposition.  Pp.\\
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.71
-                                                  
 *1.71 If p and q are elementary propositions, Apq is an elementary\\
 proposition.  Pp.\\
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.72
-                                                  
 *1.72 If Up and Vp are elementary propositional functions which\\
 take elementary propositions as arguments, AUpVp is an elementary\\
 propositional function.  Pp.\\
@@ -993,9 +954,6 @@ $\pmast 2 \pmcdot 01 \pmthm  C    C   p    N   p    N   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.01
-                                                  
 *2.01 CCpNpNp (Abs)\\
 PROOF ABBREVIATION\\
 *1.2 p/Np+(1)\\
@@ -1027,9 +985,6 @@ $\pmast 2 \pmcdot 02 \pmthm  C   q    C   p   q  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.02
-                                                  
 *2.02 CqCpq (Simp)\\
 PROOF ABBREVIATION\\
 *1.3 p/Np+(1)\\
@@ -1061,9 +1016,6 @@ $\pmast 2 \pmcdot 03 \pmthm  C    C   p    N   q    C   q    N   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.03
-                                                  
 *2.03 CCpNqCqNp (Transp)\\
 PROOF ABBREVIATION\\
 *1.4 p/Np, q/Nq+(1)\\
@@ -1099,9 +1051,6 @@ $\pmast 2 \pmcdot 04 \pmthm  C    C   p    C   q   r    C   q    C   p   r  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.04
-                                                  
 *2.04 CCpCqrCqCpr (Comm)\\
 PROOF ABBREVIATION\\
 *1.5 p/Np, q/Nq+(1)\\
@@ -1147,9 +1096,6 @@ $\pmast 2 \pmcdot 05 \pmthm  C    C   q   r    C    C   p   q    C   p   r  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.05
-                                                  
 *2.05 CCqrCCpqCpr (Syll)\\
 PROOF ABBREVIATION\\
 *1.6 p/Np+(1)\\
@@ -1183,9 +1129,6 @@ $\pmast 2 \pmcdot 06 \pmthm  C    C   p   q    C    C   q   r    C   p   r  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.06
-                                                  
 *2.06 CCpqCCqrCpr (Syll)\\
 PROOF ABBREVIATION\\
 *2.04 p/Cqr, q/Cpq, r/Cpr+(1)\\
@@ -1216,17 +1159,14 @@ $\pmast 2 \pmcdot 07 \pmthm  C   p    A   p   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.3
-                                                  
 *1.3 q/p+*2.07 (Add)\\
 PROOF ABBREVIATION\\
 *2.07- CpApp\\
 PROOF\\
  1    *2.07   \\
-************************************************************
+************************************************************\\
 PF LINE OR PART ERROR
-ST. NUM IS 223
+ST. NUM IS 218\\
 %PROOFOFF
 
 
@@ -1246,22 +1186,16 @@ $\pmast 2 \pmcdot 08 \pmthm  C   p   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *1.3
-                                                  
 *1.3 q/p+*2.07 (Add)\\
 PROOF ABBREVIATION\\
 *2.07 CpApp\\
 PROOF\\
-************************************************************
+************************************************************\\
 PF LINE OR PART ERROR
-ST. NUM IS 223
+ST. NUM IS 218\\
  This introduces a typographical convention which is
  explained in PM following the demonstration.
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.08
-                                                  
 *2.08 Cpp (Id)\\
 PROOF ABBREVIATION\\
 *2.05 q/App, r/p+(1)\\
@@ -1281,7 +1215,7 @@ PROOF\\
 which was read in do not agree!\\
 The program takes the thesis which was\\
 read in to be correct;\\
-************************************************************
+************************************************************\\
 %PROOFOFF
 
 
@@ -1301,9 +1235,6 @@ $\pmast 2 \pmcdot 1 \pmthm  A    N   p   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.1
-                                                  
 *2.1 ANpp \\
 PROOF ABBREVIATION\\
 *2.08+*1.01 q/p;*2.1\\
@@ -1332,9 +1263,6 @@ $\pmast 2 \pmcdot 11 \pmthm  A   p    N   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.11
-                                                  
 *2.11 ApNp \\
 PROOF ABBREVIATION\\
 *1.4 p/Np, q/p+(1)\\
@@ -1372,9 +1300,6 @@ $\pmast 2 \pmcdot 12 \pmthm  C   p    N    N   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.12
-                                                  
 *2.12 CpNNp \\
 PROOF ABBREVIATION\\
 *2.11 p/Np+(1)\\
@@ -1432,9 +1357,6 @@ $\pmast 2 \pmcdot 13 \pmthm  A   p    N    N    N   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.13
-                                                  
 *2.13 ApNNNp \\
 PROOF ABBREVIATION\\
 *1.6 q/Np, r/NNNp+(1)\\
@@ -1494,9 +1416,6 @@ $\pmast 2 \pmcdot 14 \pmthm  C    N    N   p   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.14
-                                                  
 *2.14 CNNpp \\
 PROOF ABBREVIATION\\
 *1.4 q/NNNp+(1)\\
@@ -1551,9 +1470,6 @@ $\pmast 2 \pmcdot 15 \pmthm  C    C    N   p   q    C    N   q   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.15
-                                                  
 *2.15 CCNpqCNqp \\
 PROOF ABBREVIATION\\
 *2.05 p/Np, r/NNq+(1)\\
@@ -1617,9 +1533,6 @@ $\pmast 2 \pmcdot 16 \pmthm  C    C   p   q    C    N   q    N   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.16
-                                                  
 *2.16 CCpqCNqNp \\
 PROOF ABBREVIATION\\
 *2.05 r/NNq+C*2.12 p/q-(1)\\
@@ -1680,9 +1593,6 @@ $\pmast 2 \pmcdot 17 \pmthm  C    C    N   q    N   p    C   p   q  $
  This is the first use of Syll as a typographical convention.
  Syll in square brackets is applied to (1) and (2).
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.17
-                                                  
 *2.17 CCNqNpCpq (Transp)\\
 PROOF ABBREVIATION\\
 *2.03 p/Nq, q/p+(1)\\
@@ -1727,9 +1637,6 @@ $\pmast 2 \pmcdot 18 \pmthm  C    C    N   p   p   p  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.18
-                                                  
 *2.18 CCNppp \\
 PROOF ABBREVIATION\\
 *2.05 p/Np, q/p, r/NNp+C*2.12-(1)\\
@@ -1777,9 +1684,6 @@ $\pmast 2 \pmcdot 2 \pmthm  C   p    A   p   q  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.2
-                                                  
 *2.2 CpApq \\
 PROOF ABBREVIATION\\
 *1.3 p/q, q/p+(1)\\
@@ -1795,13 +1699,13 @@ PROOF\\
         5 CCpqCCqrCpr   *2.06   (Syll)\\
              q/Aqp, r/Apq\\
         6 CCpAqpCCAqpApqCpApq    SUB\\
-************************************************************
-MODUS PONENS ERROR
-ST. NUM IS 319
-IMP-NUM IS 1
-LINE[IMP-NUM] IS q/p+*2.07
-ANT-NUM IS 2
-LINE[ANT-NUM] IS p/q+*p.0v
+************************************************************\\
+MODUS PONENS ERROR\\
+ST. NUM IS 314\\
+IMP-NUM IS 1\\
+LINE[IMP-NUM] IS q/p+*2.07\\
+ANT-NUM IS 2\\
+LINE[ANT-NUM] IS p/q+*p.0v\\
 %PROOFOFF
 
 
@@ -1821,9 +1725,6 @@ $\pmast 2 \pmcdot 21 \pmthm  C    N   p    C   p   q  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.21
-                                                  
 *2.21 CNpCpq \\
 PROOF ABBREVIATION\\
 *2.2 p/Np+*1.01;Prop\\
@@ -1854,9 +1755,6 @@ $\pmast 2 \pmcdot 24 \pmthm  C   p    C    N   p   q    $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.24
-                                                  
 *2.24 CpCNpq \\
 PROOF ABBREVIATION\\
 *2.04 p/Np, q/p, r/q+C*2.21-Prop\\
@@ -1885,9 +1783,6 @@ $\pmast 2 \pmcdot 25 \pmthm  A   p    C    A   p   q   q    $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.25
-                                                  
 *2.25 ApCApqq \\
 PROOF ABBREVIATION\\
 *1.5 p/NApq, q/p, r/q+C*2.1 p/Apq-*1.01 p/Apq;Prop\\
@@ -1925,9 +1820,6 @@ $\pmast 2 \pmcdot 26 \pmthm  A    N   p    C    C   p   q   q    $
 
  This introduces a proof paradigm.
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.26
-                                                  
 *2.26 ANpCCpqq \\
 PROOF ABBREVIATION\\
 *2.25 p/Np+*1.01;Prop\\
@@ -1956,9 +1848,6 @@ $\pmast 2 \pmcdot 27 \pmthm  C   p    C    C   p   q   q    $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.27
-                                                  
 *2.27 CpCCpqq \\
 PROOF ABBREVIATION\\
 *2.26+*1.01 q/CCpqq;Prop\\
@@ -1991,9 +1880,6 @@ $\pmast 2 \pmcdot 3 \pmthm  C    A   p    A   q   r    A   p    A   r   q  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.3
-                                                  
 *2.3 CApAqrApArq \\
 PROOF ABBREVIATION\\
 *1.6 q/Aqr, r/Arq+C*1.4 p/q, q/r-Prop\\
@@ -2147,9 +2033,6 @@ $\pmast 2 \pmcdot 32 \pmthm  C    A    A   p   q   r    A   p    A   q   r  $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.32
-                                                  
 *2.32 CAApqrApAqr \\
 PROOF ABBREVIATION\\
 *2.06 p/AApqr, q/ArApq, r/ApArq+(1)\\
@@ -2210,9 +2093,6 @@ $\pmast 2 \pmcdot 32 \pmthm  C    A    A   p   q   r    A   p    A   q   r    $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.33
-                                                  
 *2.33 REDUNDANT  Pp.\\
 
 This definition is redundant in the notation system used here.
@@ -2239,9 +2119,6 @@ $\pmast 2 \pmcdot 36 \pmthm  C    C   q   r    C    A   p   q    A   r   p      
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.36
-                                                  
 *2.36 CCqrCApqArp \\
 PROOF ABBREVIATION\\
 *2.05 p/Apq, q/Apr, r/Arp+C*1.4 q/r-(1)\\
@@ -2285,9 +2162,6 @@ $\pmast 2 \pmcdot 37 \pmthm  C    C   q   r    C    A   q   p    A   p   r      
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.37
-                                                  
 *2.37 CCqrCAqpApr \\
 PROOF ABBREVIATION\\
 *2.06 p/Aqp, q/Apq, r/Apr+C*1.4 p/q, q/p-(1)\\
@@ -2331,9 +2205,6 @@ $\pmast 2 \pmcdot 38 \pmthm  C    C   q   r    C    A   q   p    A   r   p      
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.38
-                                                  
 *2.38 CCqrCAqpArp \\
 PROOF ABBREVIATION\\
 *2.05 p/Aqp, q/Apr, r/Arp+C*1.4 q/r-(1)\\
@@ -2386,9 +2257,6 @@ $\pmast 2 \pmcdot 4 \pmthm  C    A   p    A   p   q    A   p   q    $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.4
-                                                  
 *2.4 CApApqApq \\
 PROOF ABBREVIATION\\
 *2.06 p/ApApq, q/AAppq, r/Apq+(1)\\
@@ -2409,13 +2277,13 @@ PROOF\\
         7 CCApppCAAppqApq    SUB\\
         8 CAppp   *1.2   (Taut)\\
    (4)  9 CAAppqApq   MP: 7, 8\\
-************************************************************
-MODUS PONENS ERROR
-ST. NUM IS 319
-IMP-NUM IS 1
-LINE[IMP-NUM] IS CCpqCCqrCpr
-ANT-NUM IS 9
-LINE[ANT-NUM] IS CAAppqApq
+************************************************************\\
+MODUS PONENS ERROR\\
+ST. NUM IS 314\\
+IMP-NUM IS 1\\
+LINE[IMP-NUM] IS CCpqCCqrCpr\\
+ANT-NUM IS 9\\
+LINE[ANT-NUM] IS CAAppqApq\\
 %PROOFOFF
 
 
@@ -2435,9 +2303,6 @@ $\pmast 2 \pmcdot 41 \pmthm  C    A   q    A   p   q    A   p   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.41
-                                                  
 *2.41 CAqApqApq \\
 PROOF ABBREVIATION\\
 *2.06 p/AqApq, q/ApAqq, r/Apq+(1)\\
@@ -2480,9 +2345,6 @@ $\pmast 2 \pmcdot 42 \pmthm  C    A    N   p    C   p   q    C   p   q          
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.42
-                                                  
 *2.42 CANpCpqCpq \\
 PROOF ABBREVIATION\\
 *2.4 p/Np+*1.01;*1.01;Prop\\
@@ -2513,9 +2375,6 @@ $\pmast 2 \pmcdot 43 \pmthm  C    C   p    C   p   q    C   p   q      $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.43
-                                                  
 *2.43 CCpCpqCpq \\
 PROOF ABBREVIATION\\
 *2.42+*1.01 q/Cpq;Prop\\
@@ -2548,9 +2407,6 @@ $\pmast 2 \pmcdot 45 \pmthm  C    N    A   p   q    N   p       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.45
-                                                  
 *2.45 CNApqNp \\
 PROOF ABBREVIATION\\
 *2.16 q/Apq+C*2.2-Prop\\
@@ -2605,9 +2461,6 @@ $\pmast 2 \pmcdot 46 \pmthm  C    N    A   p   q    N   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.46
-                                                  
 *2.46 CNApqNq \\
 PROOF ABBREVIATION\\
 *2.16 p/q, q/Apq+C*1.3-Prop\\
@@ -2616,13 +2469,13 @@ PROOF\\
       p/q, q/Apq\\
  2 CCqApqCNApqNq    SUB\\
  3 q/p+*2.07   *1.3   (Add)\\
-************************************************************
-MODUS PONENS ERROR
-ST. NUM IS 319
-IMP-NUM IS 1
-LINE[IMP-NUM] IS CCpqCNqNp
-ANT-NUM IS 3
-LINE[ANT-NUM] IS q/p+*2.07
+************************************************************\\
+MODUS PONENS ERROR\\
+ST. NUM IS 314\\
+IMP-NUM IS 1\\
+LINE[IMP-NUM] IS CCpqCNqNp\\
+ANT-NUM IS 3\\
+LINE[ANT-NUM] IS q/p+*2.07\\
 %PROOFOFF
 
 
@@ -2666,9 +2519,6 @@ $\pmast 2 \pmcdot 47 \pmthm  C    N    A   p   q    A    N   p   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.47
-                                                  
 *2.47 CNApqANpq \\
 PROOF ABBREVIATION\\
 *2.45+(1)\\
@@ -2727,9 +2577,6 @@ $\pmast 2 \pmcdot 48 \pmthm  C    N    A   p   q    A   p    N   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.48
-                                                  
 *2.48 CNApqApNq \\
 PROOF ABBREVIATION\\
 *2.46+(1)\\
@@ -2744,13 +2591,13 @@ PROOF\\
              p/NApq, q/Nq, r/ApNq\\
         5 CCNApqNqCCNqApNqCNApqApNq    SUB\\
         6 CCNqApNqCNApqApNq   MP: 5, 1\\
-************************************************************
-MODUS PONENS ERROR
-ST. NUM IS 319
-IMP-NUM IS 1
-LINE[IMP-NUM] IS CNApqNq
-ANT-NUM IS 3
-LINE[ANT-NUM] IS Nq/p+*Nq.0v
+************************************************************\\
+MODUS PONENS ERROR\\
+ST. NUM IS 314\\
+IMP-NUM IS 1\\
+LINE[IMP-NUM] IS CNApqNq\\
+ANT-NUM IS 3\\
+LINE[ANT-NUM] IS Nq/p+*Nq.0v\\
 %PROOFOFF
 
 
@@ -2796,9 +2643,6 @@ $\pmast 2 \pmcdot 49 \pmthm  C    N    A   p   q    A    N   p    N   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.49
-                                                  
 *2.49 CNApqANpNq \\
 PROOF ABBREVIATION\\
 *2.45+(1)\\
@@ -2859,9 +2703,6 @@ $\pmast 2 \pmcdot 5 \pmthm  C    N    C   p   q    C    N   p   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.5
-                                                  
 *2.5 CNCpqCNpq \\
 PROOF ABBREVIATION\\
 *2.47 p/Np+*1.01;*1.01 p/Np;Prop\\
@@ -2920,9 +2761,6 @@ $\pmast 2 \pmcdot 51 \pmthm  C    N    C   p   q    C   p    N   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.51
-                                                  
 *2.51 CNCpqCpNq \\
 PROOF ABBREVIATION\\
 *2.48 p/Np+*1.01;*1.01 q/Nq;Prop\\
@@ -2979,9 +2817,6 @@ $\pmast 2 \pmcdot 52 \pmthm  C    N    C   p   q    C    N   p    N   q       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.52
-                                                  
 *2.52 CNCpqCNpNq \\
 PROOF ABBREVIATION\\
 *2.49 p/Np+*1.01;*1.01 p/Np, q/Nq;Prop\\
@@ -3042,9 +2877,6 @@ $\pmast 2 \pmcdot 521 \pmthm  C    N    C   p   q    C   q   p       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.521
-                                                  
 *2.521 CNCpqCqp \\
 PROOF ABBREVIATION\\
 *2.52+(1)\\
@@ -3105,9 +2937,6 @@ $\pmast 2 \pmcdot 53 \pmthm  C    A   p   q    C    N   p   q      $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.53
-                                                  
 *2.53 CApqCNpq \\
 PROOF ABBREVIATION\\
 *2.38 p/q, q/p, r/NNp+C*2.12;*1.01 p/Np;Prop\\
@@ -3143,9 +2972,6 @@ $\pmast 2 \pmcdot 54 \pmthm  C    C    N   p   q    A   p   q      $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.54
-                                                  
 *2.54 CCNpqApq \\
 PROOF ABBREVIATION\\
 *2.38 p/q, q/NNp, r/p+C*2.14-*1.01 p/Np;Prop\\
@@ -3178,9 +3004,6 @@ $\pmast 2 \pmcdot 55 \pmthm  C    N   p    C    A   p   q   q     $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.55
-                                                  
 *2.55 CNpCApqq \\
 PROOF ABBREVIATION\\
 *2.04 p/Apq, q/Np, r/q+C*2.53-Prop\\
@@ -3209,9 +3032,6 @@ $\pmast 2 \pmcdot 56 \pmthm  C    N   q    C    A   p   q   p       $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.56
-                                                  
 *2.56 CNqCApqp \\
 PROOF ABBREVIATION\\
 *2.55 p/q, q/p+SE(*1.4:*1.4 p/q, q/p);Prop\\
@@ -3249,9 +3069,6 @@ $\pmast 2 \pmcdot 6 \pmthm  C    C    N   p   q    C    C   p   q   q     $
 
 
 
-                                 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
-                                                  *2.6
-                                                  
 *2.6 CCNpqCCpqq \\
 PROOF ABBREVIATION\\
 *2.38 p/q, q/Np, r/q+(1)\\
@@ -5949,9 +5766,6 @@ I don't understand W and R's intent in *5.75
 
 
 
-                       SUMMARY OF THEOREMS AND DEFINITIONS
-                                                   
-                                                  
 *1.01   Cpq=ANpq   
 *1.2    CAppp   (Taut)
 *1.3    q/p+*2.07   (Add)
@@ -6002,8 +5816,6 @@ I don't understand W and R's intent in *5.75
 *2.521  CNCpqCqp   
 *2.53   CApqCNpq   
 *2.54   CCNpqApq   
-                       SUMMARY OF THEOREMS AND DEFINITIONS
-                                                   (CONT.)
 *2.55   CNpCApqq   
 *2.56   CNqCApqp   
 *2.6    CCNpqCCpqq   
