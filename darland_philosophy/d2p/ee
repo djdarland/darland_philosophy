@@ -25,6 +25,7 @@ echo "13 Edit PM01_out01.txt - SNOBOL LISTING"
 echo "14 Edit err_out01.txt - SNOBOL stderr"
 echo "16 Edit text_out01.txt - Dans original output form"
 echo "17 Edit process_out01.txt - input filtered for SNOBOL"
+echo "18 Run Unicon, SNOBOL4 and display PDF"
 echo "44 Edit djd2 - Unicon stderror"
 echo "55 Edit dbg.txt - Unicon debugging"
 echo "66 Edit dbg2.txt - more Unicon debugging"
@@ -60,6 +61,7 @@ case $select in
 15) $EDITOR summary_out01.txt ;;
 16) $EDITOR text_out01.txt ;;
 17) $EDITOR process_out01.txt;;
+18) ./combined_min.sh;;
 44) $EDITOR djd2;;
 55) $EDITOR dbg.txt;;
 66) $EDITOR dbg2.txt;;
@@ -91,6 +93,7 @@ echo "13 Edit PM01_out01.txt - SNOBOL LISTING"
 echo "14 Edit err_out01.txt - SNOBOL stderr"
 echo "16 Edit text_out01.txt - Dans original output form"
 echo "17 Edit process_out01.txt - input filtered for SNOBOL"
+echo "18 Run Unicon, SNOBOL4 and display PDF"
 echo "44 Edit djd2 - Unicon stderror"
 echo "55 Edit dbg.txt - Unicon debugging"
 echo "66 Edit dbg2.txt - more Unicon debugging"

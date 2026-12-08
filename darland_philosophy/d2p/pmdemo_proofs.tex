@@ -720,6 +720,8 @@ For each proposition is given:
 
 4: the Polish notation from Dan O'Leary's translation for comparison
 
+5: (Often) Matter from Dan O'Leary's work on proofs.
+
 ---------------------------------------------------------------
 According to PM to *56, page 9.
 ``The use of dots. Dots on the line of the symbols have two uses, one to bracket off propositions, the other to indicate the logical product of two propositions. Dots immediately preceded or followed by ``$\pmor$'' or ``$\pmimp$'' or ``$\pmiff$'' or ``$\pmthm$'' or by ``$\pmall{x}$'', ``$\pmall{x,y},'' ``\pmall{x,y,z}$'' ... or ``$\pmsome{x},''$
@@ -728,6 +730,7 @@ $``\pmsome{x,y},'' ``\pmsome{x,y,z}$''... or ``[$\pmdsc{x}(\pmpf{\phi}{x})$]'' o
 I've added a rule for dots following a negation. The scope of the negation goes until an equal or greater number of dots is reached.
 
 For propositions where PM used parentheses, I am entering both the PM version with parentheses and an alternate vesion using dots.
+
 
 %PROOFON
 	Principia Mathematica Data
@@ -753,12 +756,39 @@ For propositions where PM used parentheses, I am entering both the PM version wi
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-
   You should have received a copy of the GNU General Public License
   along with it.  If not, see <http://www.gnu.org/licenses/>.
-
-
-
+  Notes on Dan O'Leary's notation for entry of proofs.
+  The following is my understanding of interpretting Dan's proofs.
+  First, because of conflicts with LaTeX, I changed pound signs to !
+  and ampersand s to @.
+  N@ in the top of a proof indicates that
+  it is followed by N lines of proof
+  the last of which is the conclusion of the proof.
+Otherwise the proof is that line followed by the conclusion.
+DEF goes before a definition.
+INF goes before information not in symbolic form.
+AX goes before an axiom
++ starts a line that is a comment.
+I think +(1) at the end of a line indicates
+the resulting proposition will be referred to as (1)
++ in a line indicates conjunction.
+; indicates rhs follows from lhs.
+lhs being left hand side and rhs right hand side.
+Prop refers to the proposition being proven.
+There are the following rules used in proofs
+Rule ASSUMP Places an assumption on proof line
+Rule *3.03 Conjunction
+I.e if P and Q then KPQ
+Rule Syll or SYLL given formulas of form CPQ and CQR give result CPR
+I.e if  P implies Q and Q implies R then P implies R
+Rule C = MODUS PONENS
+Rule SE = Substivity of equivalence
+p/Np indicates to substitute Np for p in the proposition in question, etc.
+Rule DE Given EPQ infer CPQ
+I.e if P is equivalent to Q then P implies Q
+Rule DER Given EPQ infer CQP 
+I.e if P is equivalent to Q then Q implies P
 END-OF-TITLE
 PRINCIPIA MATHEMATICA   Pt. 1 Sec. A
 DEF
@@ -918,9 +948,9 @@ $\pmast 2 \pmcdot 06 \pmthm \pmdottt p \pmimp q \pmdot \pmimp \pmdott q \pmimp r
 
 $\pmast 2 \pmcdot 07 \pmthm \pmdott p \pmdot \pmimp \pmdot p \pmor p $
 
+*2.07- CpApp
 
 %PROOFON
-*2.07- CpApp
 *1.3 q/p+*2.07
 *2.07 CpApp
 %PROOFOFF
@@ -3754,9 +3784,9 @@ $\pmast 5 \pmcdot 62 \pmthm \pmdottt p \pmand q \pmdot \pmor \pmdot \pmnot q \pm
 
 $\pmast 5 \pmcdot 63 \pmthm \pmdottt p \pmor q \pmdot \pmiff \pmdott p \pmdot \pmor \pmdot \pmnot p \pmand q   $
 
-%PROOFON
 *5.63- EApqApKNpq
 
+%PROOFON
 3@*5.62 p/q, q/Np+SE(*4.13);SE(*4.13);(!1)
 (!1);SE(*4.31 p/KqNp, q/p);SE(*4.31);(!2)
 (!2);SE(*4.3 p/q, q/Np);SE(*4.21 p/ApKNpq, q/Apq);Prop

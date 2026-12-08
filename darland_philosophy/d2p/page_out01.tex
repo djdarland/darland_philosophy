@@ -735,6 +735,10 @@ For each proposition is given:
 
 
 
+5: (Often) Matter from Dan O'Leary's work on proofs.
+
+
+
 ---------------------------------------------------------------
 
 According to PM to *56, page 9.
@@ -750,6 +754,8 @@ I've added a rule for dots following a negation. The scope of the negation goes 
 
 
 For propositions where PM used parentheses, I am entering both the PM version with parentheses and an alternate vesion using dots.
+
+
 
 
 
@@ -770,6 +776,37 @@ For propositions where PM used parentheses, I am entering both the PM version wi
                    GNU General Public License for more details.\\
          You should have received a copy of the GNU General Public License\\
             along with it.  If not, see <http://www.gnu.org/licenses/>.\\
+               Notes on Dan O'Leary's notation for entry of proofs.\\
+         The following is my understanding of interpretting Dan's proofs.\\
+        First, because of conflicts with LaTeX, I changed pound signs to !\\
+                               and ampersand s to @.\\
+                      N@ in the top of a proof indicates that\\
+                        it is followed by N lines of proof\\
+                 the last of which is the conclusion of the proof.\\
+          Otherwise the proof is that line followed by the conclusion.\\
+                          DEF goes before a definition.\\
+                INF goes before information not in symbolic form.\\
+                             AX goes before an axiom\\
+                       + starts a line that is a comment.\\
+                   I think +(1) at the end of a line indicates\\
+              the resulting proposition will be referred to as (1)\\
+                       + in a line indicates conjunction.\\
+                        ; indicates rhs follows from lhs.\\
+                lhs being left hand side and rhs right hand side.\\
+                  Prop refers to the proposition being proven.\\
+                  There are the following rules used in proofs\\
+                 Rule ASSUMP Places an assumption on proof line\\
+                             Rule *3.03 Conjunction\\
+                             I.e if P and Q then KPQ\\
+      Rule Syll or SYLL given formulas of form CPQ and CQR give result CPR\\
+              I.e if  P implies Q and Q implies R then P implies R\\
+                              Rule C = MODUS PONENS\\
+                       Rule SE = Substivity of equivalence\\
+   p/Np indicates to substitute Np for p in the proposition in question, etc.\\
+                           Rule DE Given EPQ infer CPQ\\
+                  I.e if P is equivalent to Q then P implies Q\\
+                          Rule DER Given EPQ infer CQP\\
+                  I.e if P is equivalent to Q then Q implies P\\
 *1.01 Cpq=ANpq Df. \\
 *1.1 Anything implied by a true elementary proposition is true.  Pp.\\
 *1.11 When Ux can be asserted, where x is a real variable, and\\
@@ -1157,16 +1194,17 @@ $\pmast 2 \pmcdot 07 \pmthm  C   p    A   p   p  $
 
 
 
+*2.07- CpApp
 
 
-*1.3 q/p+*2.07 (Add)\\
+
+*2.07 CpApp \\
 PROOF ABBREVIATION\\
-*2.07- CpApp\\
+*1.3 q/p+*2.07\\
 PROOF\\
- 1    *2.07   \\
-************************************************************\\
-PF LINE OR PART ERROR
-ST. NUM IS 218\\
+ 1 CqApq   *1.3   (Add)\\
+      q/p\\
+ 2 CpApp    SUB\\
 %PROOFOFF
 
 
@@ -1186,13 +1224,7 @@ $\pmast 2 \pmcdot 08 \pmthm  C   p   p  $
 
 
 
-*1.3 q/p+*2.07 (Add)\\
-PROOF ABBREVIATION\\
-*2.07 CpApp\\
-PROOF\\
-************************************************************\\
-PF LINE OR PART ERROR
-ST. NUM IS 218\\
+
  This introduces a typographical convention which is
  explained in PM following the demonstration.
 
@@ -1209,13 +1241,8 @@ PROOF\\
    (1)  2 CCApppCCpAppCpp    SUB\\
    (2)  3 CAppp   *1.2   (Taut)\\
    (3)  4 CCpAppCpp   MP: 2, 3\\
-   (4)  5    *2.07   \\
-        6 CpAppCpp   MP: 4, 5\\
-************************************************************\\
-which was read in do not agree!\\
-The program takes the thesis which was\\
-read in to be correct;\\
-************************************************************\\
+   (4)  5 CpApp   *2.07   \\
+        6 Cpp   MP: 4, 5\\
 %PROOFOFF
 
 
@@ -1690,22 +1717,17 @@ PROOF ABBREVIATION\\
 *1.4 p/q, q/p+(2)\\
 *2.06 q/Aqp, r/Apq+C(1)-C(2)-Prop\\
 PROOF\\
-        1 q/p+*2.07   *1.3   (Add)\\
+        1 CqApq   *1.3   (Add)\\
              p/q, q/p\\
-   (1)  2 p/q+*p.0v    SUB\\
+   (1)  2 CpAqp    SUB\\
         3 CApqAqp   *1.4   (Perm)\\
              p/q, q/p\\
    (2)  4 CAqpApq    SUB\\
         5 CCpqCCqrCpr   *2.06   (Syll)\\
              q/Aqp, r/Apq\\
         6 CCpAqpCCAqpApqCpApq    SUB\\
-************************************************************\\
-MODUS PONENS ERROR\\
-ST. NUM IS 314\\
-IMP-NUM IS 1\\
-LINE[IMP-NUM] IS q/p+*2.07\\
-ANT-NUM IS 2\\
-LINE[ANT-NUM] IS p/q+*p.0v\\
+        7 CCAqpApqCpApq   MP: 6, 2\\
+        8 CpApq   MP: 7, 4\\
 %PROOFOFF
 
 
@@ -2468,14 +2490,8 @@ PROOF\\
  1 CCpqCNqNp   *2.16   \\
       p/q, q/Apq\\
  2 CCqApqCNApqNq    SUB\\
- 3 q/p+*2.07   *1.3   (Add)\\
-************************************************************\\
-MODUS PONENS ERROR\\
-ST. NUM IS 314\\
-IMP-NUM IS 1\\
-LINE[IMP-NUM] IS CCpqCNqNp\\
-ANT-NUM IS 3\\
-LINE[ANT-NUM] IS q/p+*2.07\\
+ 3 CqApq   *1.3   (Add)\\
+ 4 CNApqNq   MP: 2, 3\\
 %PROOFOFF
 
 
@@ -2584,20 +2600,14 @@ PROOF ABBREVIATION\\
 *2.06 p/NApq, q/Nq, r/ApNq+C(1)-C(2)-Prop\\
 PROOF\\
    (1)  1 CNApqNq   *2.46   \\
-        2 q/p+*2.07   *1.3   (Add)\\
+        2 CqApq   *1.3   (Add)\\
              q/Nq\\
-   (2)  3 Nq/p+*Nq.0v    SUB\\
+   (2)  3 CNqApNq    SUB\\
         4 CCpqCCqrCpr   *2.06   (Syll)\\
              p/NApq, q/Nq, r/ApNq\\
         5 CCNApqNqCCNqApNqCNApqApNq    SUB\\
         6 CCNqApNqCNApqApNq   MP: 5, 1\\
-************************************************************\\
-MODUS PONENS ERROR\\
-ST. NUM IS 314\\
-IMP-NUM IS 1\\
-LINE[IMP-NUM] IS CNApqNq\\
-ANT-NUM IS 3\\
-LINE[ANT-NUM] IS Nq/p+*Nq.0v\\
+        7 CNApqApNq   MP: 6, 3\\
 %PROOFOFF
 
 
@@ -3816,14 +3826,43 @@ PROOF\\
         1 CCpqCCqrCpr   *2.06   (Syll)\\
              p/q, q/Apq\\
         2 CCqApqCCApqrCqr    SUB\\
-        3 q/p+*2.07   *1.3   (Add)\\
+        3 CqApq   *1.3   (Add)\\
+   (1)  4 CCApqrCqr   MP: 2, 3\\
+        5 CCpqCCqrCpr   *2.06   (Syll)\\
+             p/Np, q/CAprr, r/CCApqAprCApqr\\
+ (2.1)  6 CCNpCAprrCCCAprrCCApqAprCApqrCNpCCApqAprCApqr    SUB\\
+        7 CNpCApqq   *2.55   \\
+             q/r\\
+ (2.2)  8 CNpCAprr    SUB\\
+ (2.3)  9 CCCAprrCCApqAprCApqrCNpCCApqAprCApqr   MP: 6, 8\\
+       10 CCqrCCpqCpr   *2.05   (Syll)\\
+             p/Apq, q/Apr\\
+ (2.4) 11 CCAprrCCApqAprCApqr    SUB\\
+ (2.5) 12 CNpCCApqAprCApqr   MP: 9, 11\\
+       13 CCpqCCqrCpr   *2.06   (Syll)\\
+             p/Np, q/CCApqAprCApqr, r/CCApqAprCqr\\
+ (2.6) 14 CCNpCCApqAprCApqrCCCCApqAprCApqrCCApqAprCqrCNpCCApqAprCqr    SUB\\
+ (2.7) 15 CCCCApqAprCApqrCCApqAprCqrCNpCCApqAprCqr   MP: 14, 12\\
+ (2.8) 16    *2.85.0   \\
+   (2) 17 CCCApqAprCApqrCCApqAprCqrCNpCCApqAprCqr   MP: 15, 16\\
+       18 CCpqCCqrCpr   *2.06   (Syll)\\
+             p/CApqApr, q/CNpCqr, r/ApCqr\\
+ (3.1) 19 CCCApqAprCNpCqrCCCNpCqrApCqrCCApqAprApCqr    SUB\\
+       20 CCpCqrCqCpr   *2.04   (Comm)\\
+             p/Np, q/CApqApr, r/Cqr\\
+       21 CCNpCCApqAprCqrCCApqAprCNpCqr    SUB\\
+ (3.2) 22    MP: 15, 17\\
+ (3.3) 23 CNpCCApqAprCqrCCApqAprCNpCqr   MP: 21, 22\\
+       24 CCNpqApq   *2.54   \\
+             q/Cqr\\
+ (3.4) 25 CCNpCqrApCqr    SUB\\
 ************************************************************\\
 MODUS PONENS ERROR\\
 ST. NUM IS 314\\
 IMP-NUM IS 1\\
 LINE[IMP-NUM] IS CCpqCCqrCpr\\
-ANT-NUM IS 3\\
-LINE[ANT-NUM] IS q/p+*2.07\\
+ANT-NUM IS 25\\
+LINE[ANT-NUM] IS CCNpCqrApCqr\\
 
 Note the use of *2.85.0
 
@@ -3896,6 +3935,7 @@ PROOF\\
    (1)  4 AANUpNVpNANUpNVp    SUB\\
         5 CAApqrApAqr   *2.32   \\
              p/NUp, q/NVp, r/NANUpNVp\\
+PM01.sno:65: GC 4.289 ms 8100656 free
         6 CAANUpNVpNANUpNVpANUpANVpNANUpNVp    SUB\\
         7 ANUpANVpNANUpNVp   MP: 6, 4\\
              Cpq=ANpq Df. *1.01   \\
@@ -4180,7 +4220,6 @@ PROOF ABBREVIATION\\
 PROOF\\
         1 AANpNqKpq   *3.12   \\
               *2.31 : CAApqrApAqr *2.32\\
-PM01.sno:80: GC 4.596 ms 8101360 free
                 p/Np, q/Nq, r/Kpq : p/Np, q/Nq, r/Kpq\\
               : CAANpNqKpqANpANqKpq\\
 ************************************************************\\
@@ -5782,24 +5821,15 @@ PROOF ABBREVIATION\\
 *1.2+(2)\\
 *3.03 (1), (2)+*4.01 q/App;Prop\\
 PROOF\\
-        1 q/p+*2.07   *1.3   (Add)\\
+        1 CqApq   *1.3   (Add)\\
              q/p\\
-   (1)  2 p/p+*p.0v    SUB\\
+   (1)  2 CpApp    SUB\\
    (2)  3 CAppp   *1.2   (Taut)\\
-        4 Kp/p+*p.0vCAppp   *3.03: 2, 3\\
+        4 KCpAppCAppp   *3.03: 2, 3\\
              Epq=KCpqCqp Df. *4.01   \\
                 q/App\\
              EpApp=KCpAppCAppp Df.\\
-************************************************************\\
-REPLACEMENT ERROR\\
-P/N 2 q/App\\
-DEF *4.01 Epq=KCpqCqp\\
-TEMP EpApp=KCpAppCAppp\\
-RHS EpApp\\
-LHS KCpAppCAppp\\
-REPLACEMENT SPOT 1\\
-SPOT \\
-ST. NUM IS 355\\
+        5 EpApp   REP \\
 %PROOFOFF
 
 
@@ -6179,6 +6209,7 @@ PROOF\\
   (!3) 10 CKCprKCqsKCsqCrpEKpqKrs   SE\\
              EKKpqrKpKqr   *4.32\\
                 p/Cqs, q/Csq, r/Crp\\
+PM01.sno:81: GC 4.246 ms 8087648 free
              EKKCqsCsqCrpKCqsKCsqCrp\\
   (!4) 11 CKCprKKCqsCsqCrpEKpqKrs   SE\\
              Epq=KCpqCqp Df. *4.01   \\
@@ -6289,7 +6320,6 @@ PROOF\\
    (1) 12 CpCAqrAKpqKpr   MP: 9, 11\\
        13 CCpCqrCKpqr   *3.31   (Imp)\\
              q/Aqr, r/AKpqKpr\\
-PM01.sno:65: GC 4.243 ms 8086880 free
        14 CCpCAqrAKpqKprCKpAqrAKpqKpr    SUB\\
    (2) 15 CKpAqrAKpqKpr   MP: 14, 12\\
   (!5) 16 CKpqp   *3.26   (Simp)\\
@@ -8488,6 +8518,7 @@ PROOF\\
         6 CKCpqKCqpCpNqKCpqCpNq   SE\\
              EKKpqrKpKqr   *4.32\\
                 p/Cpq, q/Cqp, r/CpNq\\
+PM01.sno:65: GC 4.358 ms 8074192 free
              EKKCpqCqpCpNqKCpqKCqpCpNq\\
         7 CKKCpqCqpCpNqKCpqCpNq   SE\\
              Epq=KCpqCqp Df. *4.01   \\
@@ -8527,7 +8558,6 @@ PROOF\\
 (3.21) 31 KCKEpqCpNqNpCKEpqCpNqNq   *3.03: 12, 28\\
        32 CKCpqCprCpKqr   *3.43   (Comp)\\
              p/KEpqCpNq, q/Np, r/Nq\\
-PM01.sno:65: GC 4.308 ms 8073744 free
        33 CKCKEpqCpNqNpCKEpqCpNqNqCKEpqCpNqKNpNq    SUB\\
  (3.2) 34 CKEpqCpNqKNpNq   MP: 33, 31\\
  (3.3) 35 CCKNpNqNCNqpCKEpqCpNqNCNqp   MP: 30, 34\\
@@ -9632,35 +9662,38 @@ $\pmast 5 \pmcdot 63 \pmthm  E    A   p   q    A   p    K    N   p   q    $
 
 
 
-*5.62 @*5.62 (p/q, q/Np+SE(*4.13);SE(*4.13);(!1))\\
+*5.63- EApqApKNpq
+
+
+
+*5.63 EApqApKNpq \\
 PROOF ABBREVIATION\\
-*5.63- EApqApKNpq\\
-PROOF\\
- 1    *5.63   \\
-************************************************************\\
-PF LINE OR PART ERROR
-ST. NUM IS 218\\
-(*4.3 ;SE(*4.3 (p/q, q/Np);SE(*4.21 p/ApKNpq, q/Apq);Prop)\\
-PROOF ABBREVIATION\\
+*5.62 p/q, q/Np+SE(*4.13);SE(*4.13);(!1)\\
 (!1);SE(*4.31 p/KqNp, q/p);SE(*4.31);(!2)\\
+(!2);SE(*4.3 p/q, q/Np);SE(*4.21 p/ApKNpq, q/Apq);Prop\\
 PROOF\\
-      EApqAqp   *4.31\\
-         p/KqNp, q/p\\
-      EAKqNppApKqNp\\
-************************************************************\\
-SE (EQUIV.) ERROR\\
-PART IS SE(*4.31 p/KqNp, q/p)\\
-S1 IS AKqNpp\\
-S2 IS ApKqNp\\
-THM IS AKqNpp!ApKqNp\\
-ST. NUM IS 458\\
-*4.31 EApqAqp \\
-PROOF ABBREVIATION\\
-*5.63 EApqApKNpq\\
-PROOF\\
-************************************************************\\
-PF LINE OR PART ERROR
-ST. NUM IS 218\\
+        1 EAKpqNqApNq   *5.62   \\
+             p/q, q/Np\\
+        2 EAKqNpNNpAqNNp    SUB\\
+             EpNNp   *4.13\\
+        3 EAKqNppAqNNp   SE\\
+             EpNNp   *4.13\\
+  (!1)  4 EAKqNppAqp   SE\\
+             EApqAqp   *4.31\\
+                p/KqNp, q/p\\
+             EAKqNppApKqNp\\
+        5 EApKqNpAqp   SE\\
+             EApqAqp   *4.31\\
+  (!2)  6 EApKqNpApq   SE\\
+             EKpqKqp   *4.3\\
+                p/q, q/Np\\
+             EKqNpKNpq\\
+        7 EApKNpqApq   SE\\
+             EEpqEqp   *4.21\\
+                p/ApKNpq, q/Apq\\
+             EEApKNpqApqEApqApKNpq\\
+        8 EApqApKNpq   SE\\
+
 The notes say that this proof comes from Debra Brown
 
 %PROOFOFF
@@ -9931,7 +9964,7 @@ I don't understand W and R's intent in *5.75
 
 *1.01   Cpq=ANpq   
 *1.2    CAppp   (Taut)
-*1.3    q/p+*2.07   (Add)
+*1.3    CqApq   (Add)
 *1.4    CApqAqp   (Perm)
 *1.4.1  CCApqArqCApqAqr   
 *1.4.2  CCAqrAsrCAqrArs   
@@ -9943,6 +9976,7 @@ I don't understand W and R's intent in *5.75
 *2.04   CCpCqrCqCpr   (Comm)
 *2.05   CCqrCCpqCpr   (Syll)
 *2.06   CCpqCCqrCpr   (Syll)
+*2.07   CpApp   
 *2.08   Cpp   (Id)
 *2.1    ANpp   
 *2.11   ApNp   
@@ -10132,7 +10166,8 @@ I don't understand W and R's intent in *5.75
 *5.6    ECKpNqrCpAqr   
 *5.6.1  CKCrNqEpAqrCKpNqr   
 *5.61   EKApqNqKpNq   
-*5.62   @*5.62   (p/q, q/Np+SE(*4.13);SE(*4.13);(!1))
+*5.62   EAKpqNqApNq   
+*5.63   EApqApKNpq   
 *5.7    EEAprAqrArEpq   
 *5.71   CqNrEApKqrKpr   
 *5.74   ECpEqrECpqCpr   
